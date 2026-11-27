@@ -1,24 +1,26 @@
-# Saif
+# Saif & Sanad — Koala Science Journeys
 
-English Koala Science study hub for Grades 5–6.
+Open the GitHub Pages homepage and choose a learner.
 
-## Study features
+| Page | Level | Contents |
+| --- | --- | --- |
+| `saif.html` | Grades 5–6, KSO C | Existing study hub: 46 learning cards, 140 original questions |
+| `sanad.html` | Grades 7–8, KSO D | 56 learning cards, 140 original questions and 15 research resources |
 
-- Seven daily study sessions and an exam-day checklist
-- Five science lessons plus a review lesson
-- 140 original questions: diagnostic, three timed simulations and lesson practice
-- Mistake notebook, readiness criteria, and progress export/import
+Both hubs include a diagnostic test, seven study days, an exam-day checklist, three timed 25-question simulations, a mistake notebook, readiness criteria and progress export/import. All content is in English.
 
-## GitHub Pages
+## Publishing
 
-In repository **Settings → Pages**, choose **Deploy from a branch**, then **main** and **/ (root)**. The entry point is `index.html`. No build tools or external dependencies are required.
+GitHub Pages uses the `main` branch and `/ (root)`. `index.html` is the learner selector. No build tools or external scripts are required.
 
-## Keep your progress
+## Progress compatibility
 
-Progress is stored in this browser on this device. To move progress from the downloaded HTML to the website, export a JSON backup from the old page and import it on the website under **Sources & Settings**. Progress does not automatically synchronise across devices or browsers.
+Saif keeps the existing browser storage key, so progress from the previous homepage remains available on `saif.html` at the same origin. Sanad uses a separate key. Backup files carry a learner profile; a backup for the other learner is rejected. Legacy unlabelled Saif backups remain supported by Saif’s page.
 
-No learner results are stored in this repository. Answers are included in the browser as part of a study tool, not a secure exam platform.
+Progress is stored on the current browser and device. To move devices, export a JSON backup and import it in the same learner’s **Sources & Settings**. There is no automatic cross-device sync. No learner results are committed to this repository.
 
-## Sources
+## Research and scope
 
-The hub includes its source comparison under **Sources & Settings**. This is independent preparation, not an official Koala exam or a guarantee of rank.
+Sanad’s course maps all 50 questions from the two supplied Level D papers and includes verified educational references from Koala, ACARA, ACS, NASA, NHGRI and USGS. References and the source comparison are available in **Sources & Settings**. Questions in the hub are newly written; original copyrighted papers are not republished.
+
+The site is independent preparation, not an official Koala exam or a guarantee of rank. Answers are present in client-side study material; this is not a secure examination platform.
