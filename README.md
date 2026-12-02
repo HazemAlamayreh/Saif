@@ -4,10 +4,10 @@ Open the GitHub Pages homepage and choose a learner.
 
 | Page | Level | Contents |
 | --- | --- | --- |
-| `saif.html` | Grades 5–6, KSO C | Existing study hub: 46 learning cards, 140 original questions |
-| `sanad.html` | Grades 7–8, KSO D | 56 learning cards, 140 original questions and 15 research resources |
+| `saif.html` | Grades 5–6, KSO C | Existing study hub: 46 learning cards, 210 original questions |
+| `sanad.html` | Grades 7–8, KSO D | 56 learning cards, 210 original questions and 15 research resources |
 
-Both hubs include a diagnostic test, seven study days, an exam-day checklist, three timed 25-question simulations, a mistake notebook, readiness criteria and progress export/import. All content is in English.
+Both hubs include a diagnostic test, seven study days, an exam-day checklist, three core and two advanced timed 25-question simulations, two required Monster Level challenges (10 questions and 20 minutes each), a mistake notebook, readiness criteria and progress export/import. The three core simulations still determine simulation scores for My Readiness. Monster Level completion is tracked alongside that score. Worked review is available after submission. All content is in English.
 
 ## Publishing
 
