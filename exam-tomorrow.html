@@ -115,6 +115,12 @@ saif2:[
 {q:"A student says heavier objects always sink in water. Which comparison shows why this statement is incomplete?",o:["A large wooden block may float while a small metal object sinks","Every metal object sinks regardless of its shape","All objects with equal mass must float at the same level","Water supports objects only when they are very light"],a:0,e:"Floating depends on density and upthrust, not mass alone. A large object can have a lower average density than water and float."},
 {q:"A student wants to improve the reliability of an investigation comparing paper towel absorbency. What should be done?",o:["Repeat each towel test several times and compare the results","Use a different water volume for each repeat","Choose the single result that supports the prediction","Change the towel size each time to test more conditions"],a:0,e:"Repeating each test helps identify unusual results and gives a more reliable comparison between towel types."}
 ]};
+// Rotate answer choices so the correct option is not always in the same position.
+Object.entries(banks).forEach(([id,questions])=>questions.forEach((q,i)=>{
+  const shift=(i*3 + id.length)%4;
+  q.o=q.o.slice(shift).concat(q.o.slice(0,shift));
+  q.a=(q.a-shift+4)%4;
+}));
 let current='',index=0,score=0,answers=[];
 function start(id){if(!banks[id])return;current=id;index=0;score=0;answers=[];document.getElementById('select').classList.add('hidden');document.getElementById('exam').classList.remove('hidden');const labels={sanad1:'Sanad — Grade 8 • Exam 1',sanad2:'Sanad — Grade 8 • Exam 2',saif1:'Saif — Grade 6 • Exam 1',saif2:'Saif — Grade 6 • Exam 2'};document.getElementById('who').textContent=labels[id];render();window.scrollTo(0,0)}
 function home(){document.getElementById('exam').classList.add('hidden');document.getElementById('select').classList.remove('hidden');history.replaceState(null,'',location.pathname);window.scrollTo(0,0)}
