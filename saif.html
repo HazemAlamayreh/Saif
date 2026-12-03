@@ -124,6 +124,14 @@ function tests(){
   </section>
   <div class="grid">${Object.keys(titles).filter(set=>!isMonster(set)).map(testCard).join('')}</div>
   ${monsterSection(true)}
+
+  <div class="card" style="margin-top:18px;border:2px solid var(--orange)">
+    <span class="pill amber">Tomorrow's Exam • Advanced</span>
+    <h2 style="margin:12px 0 6px">Tomorrow's Exam</h2>
+    <p class="muted">A new, more challenging Science exam in English, with feedback and corrections after every answer.</p>
+    <a href="exam-tomorrow.html?learner=saif" style="display:inline-block;text-decoration:none;margin-top:8px">Start Tomorrow's Exam →</a>
+  </div>
+
   <div class="card" style="margin-top:18px;border:2px solid var(--line)">
     <span class="pill">Extra practice • No timer</span>
     <h2 style="margin:12px 0 6px">Science Language Practice</h2>
