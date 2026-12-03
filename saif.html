@@ -125,11 +125,15 @@ function tests(){
   <div class="grid">${Object.keys(titles).filter(set=>!isMonster(set)).map(testCard).join('')}</div>
   ${monsterSection(true)}
 
+
   <div class="card" style="margin-top:18px;border:2px solid var(--orange)">
-    <span class="pill amber">Tomorrow's Exam • Advanced</span>
-    <h2 style="margin:12px 0 6px">Tomorrow's Exam</h2>
-    <p class="muted">A new, more challenging Science exam in English, with feedback and corrections after every answer.</p>
-    <a href="exam-tomorrow.html?learner=saif" style="display:inline-block;text-decoration:none;margin-top:8px">Start Tomorrow's Exam →</a>
+    <span class="pill amber">Tomorrow's Exams • Advanced</span>
+    <h2 style="margin:12px 0 6px">Tomorrow's Exams</h2>
+    <p class="muted">Two separate advanced Science exams in English, 20 questions each, with feedback and correction after every answer.</p>
+    <div class="grid" style="margin-top:12px">
+      <div><b>Exam 1</b><p class="muted">Saif • Grade 6</p><a href="exam-tomorrow.html?test=saif1">Start Exam 1 →</a></div>
+      <div><b>Exam 2</b><p class="muted">Saif • Grade 6</p><a href="exam-tomorrow.html?test=saif2">Start Exam 2 →</a></div>
+    </div>
   </div>
 
   <div class="card" style="margin-top:18px;border:2px solid var(--line)">
