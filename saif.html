@@ -27,27 +27,36 @@ footer{font-size:12px;color:var(--muted);margin-top:28px}
 <a class="back" href="index.html">← Choose learner</a>
 <header><div><b>Saif’s Study Hub</b><small>CHOOSE YOUR SUBJECT</small></div></header>
 <section class="hero"><div class="eyebrow">WELCOME, SAIF</div><h1>Science</h1><p>Your Science lessons and practice materials.</p></section>
-<section class="cards" aria-label="Science"><article class="card science"><div class="icon">🔬</div><h2>Science</h2><p>A separate space for your Science materials. We’ll add your new lessons, notes and practice exams here as you upload them.</p><div class="hub-progress" id="science-progress">Loading your lesson progress…</div><a class="cta" href="saif-science.html">Open Science →</a></article></section>
+<section class="cards" id="subjectCards" aria-label="Assigned subjects"><p>Loading your assigned subjects…</p></section>
 <footer>Saif’s personal Science learning space.</footer>
 </main><script>
-async function renderSaifHubProgress(){
- const host=document.getElementById('science-progress');
+async function renderSaifHub(){
+ const host=document.getElementById('subjectCards');
  try{
   const rows=await lmsProgress.load('saif');
-  const ids=['7Ka','7Kb','7Kc','7Kd','7Ke'];
-  let done=0,partial=0,progressSum=0;
-  ids.forEach(id=>{
-   const read=rows.some(x=>x.kind==='lesson_read'&&x.subject==='science'&&x.activity===id);
-   const attempts=rows.filter(x=>x.kind==='assignment'&&x.subject==='science'&&x.activity===id+'-practice').sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at));
-   const latest=attempts[0],summary=(latest?.answers||[]).find(x=>x&&x.__lmsSummary)||{};
-   const submitted=Boolean(latest?.completed),qPct=summary.questionCount?Math.round((summary.answeredCount||0)/summary.questionCount*100):0;
-   const progress=submitted&&read?100:Math.min(99,(read?50:0)+(submitted?50:Math.round(qPct/2)));
-   progressSum+=progress;
-   if(progress===100)done++;else if(progress>0)partial++;
+  const catalog=window.lmsCatalog?.saif||[];
+  const groups=new Map();
+  catalog.forEach(item=>{
+   const key=item.course||item.subject;
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(item);
   });
-  const percent=assigned.length?Math.round(progressSum/assigned.length):0;
-  host.innerHTML='<b>'+done+' of '+assigned.length+' lessons completed · '+percent+'% average progress</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(assigned.length-done)+' not completed yet'+(partial?' · '+partial+' in progress':'')+'</span>';
- }catch(e){host.textContent='Your lesson progress will appear after sign-in.';}
+  if(!groups.size){host.innerHTML='<p>No subjects assigned yet.</p>';return;}
+  host.innerHTML=[...groups.entries()].map(([course,items])=>{
+   let progressSum=0,done=0,partial=0;
+   items.forEach(item=>{
+    const read=item.read?rows.some(x=>x.kind==='lesson_read'&&x.subject===item.subject&&x.activity===item.read):false;
+    const latest=rows.filter(x=>x.kind==='assignment'&&x.subject===item.subject&&x.activity===item.activity).sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at))[0];
+    const summary=(latest?.answers||[]).find(x=>x&&x.__lmsSummary)||{};
+    const qPct=summary.questionCount?Math.round((summary.answeredCount||0)/summary.questionCount*100):0;
+    const pct=latest?.completed&&(!item.read||read)?100:(item.read?Math.min(99,(read?50:0)+Math.round(qPct/2)):latest?.completed?100:qPct);
+    progressSum+=pct;if(pct===100)done++;else if(pct>0)partial++;
+   });
+   const percent=items.length?Math.round(progressSum/items.length):0;
+   const url=items[0].url||'#';
+   return '<article class="card"><div class="icon">📚</div><h2>'+course+'</h2><p>'+items.length+' assigned lessons and learning activities. Open this subject to see each lesson and its individual progress.</p><div class="hub-progress"><b>'+done+' of '+items.length+' completed · '+percent+'% average progress</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(items.length-done)+' not completed'+(partial?' · '+partial+' in progress':'')+'</span></div><a class="cta" href="'+url+'">Open '+course+' →</a></article>';
+  }).join('');
+ }catch(e){host.innerHTML='<p>Progress will appear after sign-in.</p>';}
 }
-lmsProgress.guard(['saif']);renderSaifHubProgress();
+lmsProgress.guard(['saif']);renderSaifHub();
 </script></body></html>
