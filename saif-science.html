@@ -56,7 +56,7 @@ table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{bor
 footer{font-size:11px;color:var(--muted);text-align:center;padding:25px 10px 12px}
 @media(max-width:850px){.shell{grid-template-columns:1fr;padding:14px;gap:13px}.sidebar{position:static;padding:12px}.brand{padding-bottom:10px;margin-bottom:9px}.back{margin-bottom:9px}.nav-label{margin-top:8px}.lesson-nav{display:flex;overflow-x:auto;padding-bottom:4px}.lesson-btn{min-width:max-content;flex:0 0 auto}.side-note{display:none}.hero{padding:21px}.panel{padding:16px}.section-tabs{grid-template-columns:1fr;gap:6px}.section-tab{min-height:0;padding:10px 12px}.section-tab span{display:inline;margin-left:5px}.mini-grid{grid-template-columns:1fr}}
 @media print{.sidebar,.topbar,.section-tabs,.actions,.reveal-all,.check-row,footer{display:none!important}.shell{display:block;padding:0}.hero,.panel{box-shadow:none;break-inside:avoid}.panel{border:0}.answer{display:block!important}.qa .answer{display:block!important}.hero:after{display:none}}
-</style>
+.written-answer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.fill-input,.explain-input{font:inherit;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;background:#fff;color:#172033;max-width:100%}.fill-input{flex:1;min-width:190px}.explain-input{width:100%;margin-top:10px;resize:vertical}.opt{min-height:58px;display:flex;align-items:center}.opt span{line-height:1.35}.feedback{margin-top:8px}.answer{margin-top:10px}</style>
 </head>
 <body>
 <div class="shell">
@@ -284,6 +284,32 @@ const testQuestions = [
  {q:"A 3 kg box rests on a face of area 0.015 m². Calculate pressure using 10 N/kg.",o:["200 Pa","2000 Pa","3000 Pa","4500 Pa"],a:1,e:"Weight = 3 × 10 = 30 N. Pressure = 30 ÷ 0.015 = 2000 Pa."}
 ];
 
+
+/* Mixed question formats: retain the original lesson coverage and add written recall. */
+lessons.forEach((lesson) => {
+  const p = lesson.practice;
+  if (lesson.id === "7Ka") {
+    p[2] = {type:"fill",q:"Complete the sentence: A force that acts without touching is a ______ force.",answers:["non-contact","non contact"],e:"A non-contact force acts across a distance. Gravity, magnetism and static electricity are examples."};
+    p[4] = {type:"explain",q:"Explain why a 5 kg object has a weight of about 50 N on Earth. Include the calculation and units.",e:"Weight = mass × gravitational field strength. 5 kg × 10 N/kg = 50 N. Weight is measured in newtons (N)."};
+  } else if (lesson.id === "7Kb") {
+    p[1] = {type:"fill",q:"A spring's extension is its stretched length minus its ______ length.",answers:["original","unstretched"],e:"Extension = stretched length − original length."};
+    p[4] = {type:"explain",q:"Explain how to carry out a fair test to find how force affects the extension of one spring.",e:"Measure the spring's original length. Add known forces in steps, measure the new length each time and calculate extension. Use the same spring and ruler, read at eye level and repeat readings."};
+  } else if (lesson.id === "7Kc") {
+    p[2] = {type:"fill",q:"Oil and grease are called ______ because they reduce friction between surfaces.",answers:["lubricants","a lubricant"],e:"Lubricants such as oil and grease reduce friction between moving surfaces."};
+    p[4] = {type:"explain",q:"Explain why tyre tread is important on a wet road.",e:"Tyre tread helps water escape from beneath the tyre. This helps the tyre keep contact with the road and maintain grip, reducing the chance of skidding."};
+  } else if (lesson.id === "7Kd") {
+    p[2] = {type:"fill",q:"The SI unit of pressure is the ______, symbol Pa.",answers:["pascal","pascals"],e:"Pressure is measured in pascals (Pa). 1 Pa = 1 N/m²."};
+    p[4] = {type:"explain",q:"Explain why a sharp drawing pin enters a surface more easily than a blunt one when the same force is applied.",e:"The sharp point has a smaller contact area. The same force acts over this smaller area, producing greater pressure."};
+  } else if (lesson.id === "7Ke") {
+    p[2] = {type:"fill",q:"When forces are balanced, the resultant force is ______ N.",answers:["0","zero"],e:"Balanced forces cancel, so the resultant force is zero newtons."};
+    p[4] = {type:"explain",q:"A bicycle is moving forwards. Explain what happens if the backward resistive force becomes greater than the forward driving force.",e:"The forces become unbalanced. The resultant force acts backwards, so the bicycle slows down while it is still moving forwards."};
+  }
+});
+testQuestions[2] = {type:"fill",q:"The point beyond which extension is no longer directly proportional to force is the limit of ______.",answers:["proportionality"],e:"This is called the limit of proportionality."};
+testQuestions[5] = {type:"explain",q:"Explain why doubling the contact area halves the pressure when the force stays the same.",e:"Pressure = force ÷ area. With the same force spread over twice the area, the pressure becomes half as large."};
+testQuestions[8] = {type:"fill",q:"A 6 kg object has a weight of ______ N on Earth when g = 10 N/kg.",answers:["60"],e:"Weight = mass × gravitational field strength = 6 × 10 = 60 N."};
+testQuestions[10] = {type:"explain",q:"Explain why an object can move at constant speed even when forces are acting on it.",e:"The forces can be balanced. Equal and opposite forces give a zero resultant force, so the moving object continues at constant speed in the same direction."};
+
 let activeLesson=0, activePart="explain";
 const completed=JSON.parse(localStorage.getItem("saif-7k-forces-completed")||"[]");
 const $=s=>document.querySelector(s);
@@ -321,22 +347,47 @@ function sourceHTML(l){
  return out;
 }
 function practiceHTML(qs){
- let out='<div class="panel-title"><div><h3>Extra understanding practice</h3><p>New practice questions that check explanation, application and calculations.</p></div><span class="pill">CHALLENGE</span></div><div class="practice-intro">Advanced level: apply several ideas, interpret unfamiliar situations, explain reasoning and complete multi-step calculations. Choose an answer, then press Check.</div>';
- qs.forEach((q,i)=>{out+='<article class="practice-q" data-question="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4><div class="opts">'+q.o.map((o,j)=>'<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+String.fromCharCode(65+j)+'. '+o+'</span></label>').join('')+'</div><div class="check-row"><button class="check-btn" data-check="'+i+'">Check answer</button><span class="feedback" id="feedback'+i+'"></span></div><div class="answer" id="why'+i+'" hidden><strong>Explanation</strong><p>'+q.e+'</p></div></article>'});
+ let out='<div class="panel-title"><div><h3>Extra understanding practice</h3><p>Mixed practice: multiple choice, fill in the blanks and written explanations.</p></div><span class="pill">CHALLENGE</span></div><div class="practice-intro">Advanced level: apply ideas, calculate, complete key terms and explain your reasoning. For written questions, compare your response with the model answer.</div>';
+ qs.forEach((q,i)=>{
+  out+='<article class="practice-q" data-question="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4>';
+  if(q.type==="fill"){
+   out+='<div class="written-answer"><input class="fill-input" id="fill'+i+'" type="text" autocomplete="off" placeholder="Type your answer"><button class="check-btn" data-check="'+i+'">Check answer</button></div><div class="feedback" id="feedback'+i+'"></div><div class="answer" id="why'+i+'" hidden><strong>Model answer</strong><p>'+q.e+'</p></div>';
+  }else if(q.type==="explain"){
+   out+='<textarea class="explain-input" id="explain'+i+'" rows="3" placeholder="Write your explanation here..."></textarea><div class="check-row"><button class="check-btn" data-check="'+i+'">Show model answer</button><span class="feedback" id="feedback'+i+'"></span></div><div class="answer" id="why'+i+'" hidden><strong>Model answer — check that your response includes these ideas</strong><p>'+q.e+'</p></div>';
+  }else{
+   out+='<div class="opts">'+q.o.map((o,j)=>'<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+String.fromCharCode(65+j)+'. '+o+'</span></label>').join('')+'</div><div class="check-row"><button class="check-btn" data-check="'+i+'">Check answer</button><span class="feedback" id="feedback'+i+'"></span></div><div class="answer" id="why'+i+'" hidden><strong>Explanation</strong><p>'+q.e+'</p></div>';
+  }
+  out+='</article>';
+ });
  return out;
 }
 function renderContent(){
  const target=$("#content");
  if(activeLesson===5){
   target.innerHTML=practiceHTML(testQuestions);
-  target.querySelector(".panel-title p").textContent="Ten mixed achievement-test questions based on your uploaded test pages. Choose an answer and check it.";
+  target.querySelector(".panel-title p").textContent="Mixed achievement-test questions: multiple choice, fill in the blanks and written explanations.";
  }else{
   const l=lessons[activeLesson];
   target.innerHTML=activePart==="explain"?explanationHTML(l):activePart==="source"?sourceHTML(l):practiceHTML(l.practice);
  }
  const toggle=$("#toggleAnswers");
  if(toggle)toggle.addEventListener("click",()=>{const boxes=[...target.querySelectorAll(".qa .answer")];const show=boxes.some(x=>x.hidden);boxes.forEach(x=>x.hidden=!show);toggle.textContent=show?"Hide all answers":"Show all answers"});
- target.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.check);const q=(activeLesson===5?testQuestions:lessons[activeLesson].practice)[i];const chosen=target.querySelector('input[name="q'+i+'"]:checked');const fb=$("#feedback"+i);const why=$("#why"+i);if(!chosen){fb.textContent="Choose an answer first.";fb.className="feedback bad";return}const ok=Number(chosen.value)===q.a;fb.textContent=ok?"Correct ✓":"Not quite — try again.";fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;if(!ok)why.hidden=true; if(ok){why.hidden=false;b.textContent="Checked ✓"}}));
+ target.querySelectorAll("[data-check]").forEach(btn=>btn.addEventListener("click",()=>{
+  const i=Number(btn.dataset.check), q=(activeLesson===5?testQuestions:lessons[activeLesson].practice)[i];
+  const fb=$("#feedback"+i), why=$("#why"+i);
+  if(q.type==="explain"){why.hidden=false;fb.textContent="Compare your answer with the key points.";fb.className="feedback";return}
+  if(q.type==="fill"){
+   const value=$("#fill"+i).value.trim().toLowerCase().replace(/[.\\s]/g,"");
+   const ok=q.answers.some(x=>x.toLowerCase().replace(/[.\\s]/g,"")===value);
+   fb.textContent=ok?"Correct ✓":"Not quite — check the key term and try again.";
+   fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;return;
+  }
+  const chosen=target.querySelector('input[name="q'+i+'"]:checked');
+  if(!chosen){fb.textContent="Choose an answer first.";fb.className="feedback bad";return}
+  const ok=Number(chosen.value)===q.a;
+  fb.textContent=ok?"Correct ✓":"Not quite — try again.";
+  fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;
+ }));
 }
 function renderAll(){renderNav();renderHeader();renderPartTabs();renderContent()}
 document.querySelectorAll(".section-tab").forEach(b=>b.addEventListener("click",()=>{activePart=b.dataset.part;renderPartTabs();renderContent()}));
