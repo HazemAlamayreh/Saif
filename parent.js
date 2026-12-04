@@ -99,7 +99,7 @@ function answerDetails(event) {
     const status = item.status || (item.correct === true ? 'Correct' : item.correct === false ? 'Incorrect' : 'Submitted · review written answer');
     return `<article class="answer-card">
       <p><b>Q${i + 1}. ${esc(item.question)}</b></p>
-      <p><b>Saif's answer:</b> ${esc(item.response || '—')}</p>
+      <p><b>Learner's answer:</b> ${esc(item.response || '—')}</p>
       <p><b>Expected answer:</b> ${esc(item.expected || '—')}</p>
       ${item.explanation ? `<p><b>Explanation:</b> ${esc(item.explanation)}</p>` : ''}
       <small>${esc(status)}${item.questionType ? ' · ' + esc(item.questionType) : ''}</small>
@@ -114,7 +114,7 @@ function render() {
   shownProfile = selected;
   const allSubjects = new Set([...Object.keys(subjects[selected]), ...acts.filter(event => event.kind === 'assignment').map(event => event.subject)]);
   host.innerHTML = [...allSubjects].map((subject, i) => {
-    const config = subjects[selected][subject] || {title: subject.replace(/-/g, ' ').replace(/\\b\\w/g, c => c.toUpperCase()), assignmentIds: []};
+    const config = subjects[selected][subject] || {title: subject.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' '), assignmentIds: []};
     const summary = summarize(subject, config);
     const open = preserve ? previouslyOpen.has(subject) : i === 0;
     const attempts = acts.filter(event => event.subject === subject && event.kind === 'assignment')
