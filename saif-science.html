@@ -312,6 +312,20 @@ testQuestions[8] = {type:"fill",q:"A 6 kg object has a weight of ______ N on Ear
 testQuestions[10] = {type:"explain",q:"Explain why an object can move at constant speed even when forces are acting on it.",e:"The forces can be balanced. Equal and opposite forces give a zero resultant force, so the moving object continues at constant speed in the same direction."};
 
 function scienceKey(){return "saif-science-"+(activeLesson===5?"achievement-test":lessons[activeLesson].id);}
+function finishScienceQuestions(){
+ const qs=activeLesson===5?testQuestions:lessons[activeLesson].practice;
+ const key=scienceKey(),data=JSON.parse(localStorage.getItem(key+"-answers")||"{}");
+ if(qs.some((q,i)=>!data[i]?.latest)){alert("Please answer every question before submitting.");return;}
+ const wrong=Object.values(JSON.parse(localStorage.getItem(key+"-wrong")||"{}")).filter(x=>x.correct===false);
+ lmsProgress.record("saif","assignment","science",activeLesson===5?"achievement-test":lessons[activeLesson].id+"-practice",wrong,true);
+ localStorage.setItem(key+"-questions-submitted","true");
+ if(activeLesson<5&&localStorage.getItem("saif-science-"+lessons[activeLesson].id+"-read")==="true"){
+  if(!completed.includes(lessons[activeLesson].id))completed.push(lessons[activeLesson].id);
+  localStorage.setItem("saif-7k-forces-completed",JSON.stringify(completed));
+ }
+ const status=$("#submitStatus");if(status)status.textContent="Saved on this device. Incorrect answers submitted for review.";
+ renderHeader();renderNav();
+}
 function saveScienceAnswer(i,entry){
  const key=scienceKey(),data=JSON.parse(localStorage.getItem(key+"-answers")||"{}");
  if(!data[i])data[i]={attempts:[]};data[i].attempts.push({...entry,at:new Date().toISOString()});data[i].latest=entry;
@@ -367,6 +381,7 @@ function practiceHTML(qs){
   }
   out+='</article>';
  });
+ out+='<div class="check-row"><button class="check-btn" id="submitPractice">Submit answers ✓</button><span class="feedback" id="submitStatus"></span></div>';
  return out;
 }
 function renderContent(){
@@ -378,6 +393,7 @@ function renderContent(){
   const l=lessons[activeLesson];
   target.innerHTML=activePart==="explain"?explanationHTML(l):activePart==="source"?sourceHTML(l):practiceHTML(l.practice);
  }
+ const submit=$("#submitPractice");if(submit)submit.addEventListener("click",finishScienceQuestions);
  const toggle=$("#toggleAnswers");
  if(toggle)toggle.addEventListener("click",()=>{const boxes=[...target.querySelectorAll(".qa .answer")];const show=boxes.some(x=>x.hidden);boxes.forEach(x=>x.hidden=!show);toggle.textContent=show?"Hide all answers":"Show all answers"});
  target.querySelectorAll("[data-check]").forEach(btn=>btn.addEventListener("click",()=>{
