@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Saif's Grade 6 Science learning space for 7K Forces: lesson explanations, source-based questions, model answers and extra practice.">
 <title>Saif | Science – 7K Forces</title>
+<script src="progress-config.js"></script><script src="progress.js"></script>
 <style>
 :root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db;--gold:#eea23b;--blue:#eaf1f7;--white:#fff;--shadow:0 10px 28px #173c360b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Arial,Helvetica,sans-serif}
@@ -375,18 +376,28 @@ function renderContent(){
  target.querySelectorAll("[data-check]").forEach(btn=>btn.addEventListener("click",()=>{
   const i=Number(btn.dataset.check), q=(activeLesson===5?testQuestions:lessons[activeLesson].practice)[i];
   const fb=$("#feedback"+i), why=$("#why"+i);
-  if(q.type==="explain"){why.hidden=false;fb.textContent="Compare your answer with the key points.";fb.className="feedback";return}
+  if(q.type==="explain"){
+   const response=$("#explain"+i).value.trim();
+   if(!response){fb.textContent="Write your answer before submitting.";fb.className="feedback bad";return}
+   why.hidden=false;fb.textContent="Submitted · compare your answer with the key points.";fb.className="feedback";
+   lmsProgress.record("saif","assignment","science",(activeLesson===5?"achievement-test":lessons[activeLesson].id+"-practice"),[{topic:activeLesson===5?"7K Forces":lessons[activeLesson].id,question:q.q,response,expected:q.e,status:"Submitted · written answer needs review",questionType:"Explain",correct:null,explanation:q.e}],true);
+   btn.disabled=true;return
+  }
   if(q.type==="fill"){
    const value=$("#fill"+i).value.trim().toLowerCase().replace(/[.\\s]/g,"");
    const ok=q.answers.some(x=>x.toLowerCase().replace(/[.\\s]/g,"")===value);
    fb.textContent=ok?"Correct ✓":"Not quite — check the key term and try again.";
-   fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;return;
+   fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;
+   lmsProgress.record("saif","assignment","science",(activeLesson===5?"achievement-test":lessons[activeLesson].id+"-practice"),[{topic:activeLesson===5?"7K Forces":lessons[activeLesson].id,question:q.q,response:$("#fill"+i).value.trim(),expected:q.answers.join(" / "),status:ok?"Correct":"Incorrect",questionType:"Fill in the blank",correct:ok,explanation:q.e}],true);
+   btn.disabled=true;return;
   }
   const chosen=target.querySelector('input[name="q'+i+'"]:checked');
   if(!chosen){fb.textContent="Choose an answer first.";fb.className="feedback bad";return}
   const ok=Number(chosen.value)===q.a;
   fb.textContent=ok?"Correct ✓":"Not quite — try again.";
   fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;
+  lmsProgress.record("saif","assignment","science",(activeLesson===5?"achievement-test":lessons[activeLesson].id+"-practice"),[{topic:activeLesson===5?"7K Forces":lessons[activeLesson].id,question:q.q,response:q.o[Number(chosen.value)],expected:q.o[q.a],status:ok?"Correct":"Incorrect",questionType:"Multiple choice",correct:ok,explanation:q.e}],true);
+  btn.disabled=true;
  }));
 }
 function renderAll(){renderNav();renderHeader();renderPartTabs();renderContent()}
@@ -394,4 +405,5 @@ document.querySelectorAll(".section-tab").forEach(b=>b.addEventListener("click",
 $("#markDone").addEventListener("click",()=>{if(activeLesson<5){const id=lessons[activeLesson].id;if(!completed.includes(id))completed.push(id);localStorage.setItem("saif-7k-forces-completed",JSON.stringify(completed));renderAll()}});
 renderAll();
 </script>
+<script>lmsProgress.guard(["saif"]);</script>
 </body></html>
