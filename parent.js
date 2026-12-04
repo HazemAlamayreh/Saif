@@ -6,7 +6,8 @@ const sharedView = ['saif','sanad'].includes(requestedLearner);
 let selected = sharedView ? requestedLearner : 'saif';
 let revision = 0, acts = [];
 
-// Assigned activities are defined in lms-catalog.js so student and admin pages share one source.\nfunction isQuestion(item) {
+// Assigned activities are defined in lms-catalog.js so student and admin pages share one source.
+function isQuestion(item) {
  return item && !item.__lmsSummary && typeof item === 'object' && Boolean(item.question);
 }
 function answersOf(entry) {
