@@ -2,16 +2,342 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saif | Science</title>
+<meta name="description" content="Saif's Grade 6 Science learning space for 7K Forces: lesson explanations, source-based questions, model answers and extra practice.">
+<title>Saif | Science – 7K Forces</title>
 <style>
-:root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.7}
-main{max-width:850px;margin:auto;padding:28px 20px}.back{color:var(--green);font-weight:bold;text-decoration:none}
-.card{margin-top:22px;background:white;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:20px;padding:30px}
-h1{font-size:36px;margin:10px 0}p{color:var(--muted)}.tag{display:inline-block;background:var(--mint);color:var(--green);padding:5px 12px;border-radius:30px;font-size:12px;font-weight:bold}
-</style></head>
-<body><main><a class="back" href="saif.html">← Back to Saif’s subjects</a>
-<section class="card"><span class="tag">SAIF · SCIENCE</span><h1>Science</h1>
-<p>This is Saif’s new Science space. It is separate from the existing Koala materials.</p>
-<p><strong>Ready for new material:</strong> Once you upload the Science pages or files, we can organise the topics and build practice questions and interactive exams here.</p>
-</section></main></body></html>
+:root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db;--gold:#eea23b;--blue:#eaf1f7;--white:#fff;--shadow:0 10px 28px #173c360b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Arial,Helvetica,sans-serif}
+a{color:var(--green)}button{font:inherit;cursor:pointer}
+.shell{max-width:1450px;margin:auto;padding:22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.sidebar{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:18px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 3px 16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:22px}
+.brand strong{display:block;font-size:17px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.back{display:block;text-decoration:none;font-weight:bold;font-size:13px;margin:0 0 17px}
+.nav-label{font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:bold;margin:14px 7px 8px}
+.lesson-nav{display:grid;gap:6px}
+.lesson-btn{border:1px solid transparent;background:transparent;color:var(--ink);text-align:left;border-radius:11px;padding:10px 11px;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.lesson-btn .code{min-width:42px;padding:4px 5px;border-radius:7px;background:#f1f4ef;text-align:center;color:var(--green);font-size:11px}
+.lesson-btn:hover{background:#f5f8f3}.lesson-btn.active{background:var(--mint);border-color:#c8dfcf;color:#124f3d}
+.lesson-btn.test .code{background:#fff1d7;color:#89540c}.lesson-btn.test.active{background:#fff6e5;border-color:#f0d6a6;color:#75470b}
+.side-note{border-top:1px solid var(--line);margin-top:15px;padding:13px 5px 0;color:var(--muted);font-size:11px}
+main{min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1px 0 16px}
+.crumb{color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.small-btn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700}
+.small-btn:hover{border-color:#9bbbaa;background:#fbfdfb}
+.hero{background:linear-gradient(120deg,#e3eee3,#eef3e8);border:1px solid #d9e7d9;border-radius:20px;padding:25px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:22px solid #bfd4c355;border-radius:50%;right:-55px;top:-68px}
+.eyebrow{color:#668879;font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,4vw,38px);line-height:1.17;margin:8px 0 8px;letter-spacing:-.7px}.hero p{color:#5f7369;margin:0;max-width:780px}
+.progressline{display:flex;align-items:center;gap:10px;margin-top:17px;max-width:540px}.track{height:7px;background:#d1dfd2;border-radius:20px;overflow:hidden;flex:1}.fill{height:100%;width:0;background:var(--green);border-radius:20px;transition:width .2s}.progress-text{font-size:11px;color:var(--muted);white-space:nowrap}
+.lesson-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:19px 3px 12px}.lesson-head h2{font-size:21px;margin:0}.lesson-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.section-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.section-tab{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;color:var(--ink);font-weight:800;font-size:13px;min-height:64px}
+.section-tab span{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:2px}
+.section-tab.active{background:var(--green);border-color:var(--green);color:white;box-shadow:0 6px 16px #17675120}
+.section-tab.active span{color:#dcebe3}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);min-height:450px}
+.panel-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+.panel-title h3{font-size:20px;line-height:1.25;margin:0}.panel-title p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.pill{background:var(--mint);color:var(--green);padding:4px 9px;border-radius:30px;font-size:10px;font-weight:800;white-space:nowrap}
+.topic-card{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0;background:#fff}
+.topic-card h4{margin:0 0 6px;font-size:16px}.topic-card p{margin:5px 0;color:#425d52}
+.callout{background:#f2f7f1;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;margin:12px 0;color:#315247}
+.example{background:#fbfaf4;border:1px solid #eee7d5;border-radius:11px;padding:13px 15px;margin:10px 0}
+.example b{color:#77510e}.formula{font-family:Arial,sans-serif;background:#edf5ef;border:1px dashed #9fbea9;padding:10px 13px;border-radius:9px;font-weight:800;display:inline-block;margin:6px 0;letter-spacing:.2px}
+ol.steps{padding-left:21px;margin:8px 0}ol.steps li{padding:3px 0}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mini{background:#f8faf7;border:1px solid var(--line);border-radius:11px;padding:12px}.mini strong{display:block;font-size:13px;margin-bottom:3px}.mini small{color:var(--muted)}
+.qa{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.qhead{padding:13px 14px;display:flex;gap:10px;align-items:flex-start}.qnum{background:var(--mint);color:var(--green);border-radius:7px;min-width:28px;height:28px;display:grid;place-items:center;font-weight:800;font-size:12px}.qtext{font-weight:700;flex:1}.answer{border-top:1px solid var(--line);padding:12px 14px;background:#f8fbf8}.answer strong{color:var(--green)}.answer p{margin:4px 0;color:#3f5b50}.reveal{border:0;background:transparent;color:var(--green);font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:0}
+.mcq{padding:0 14px 12px 52px;display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px}.mcq span{background:#f3f5f2;border-radius:7px;padding:4px 8px}
+.practice-intro{background:#fff6e6;border:1px solid #f1dfbd;border-radius:11px;padding:12px 14px;color:#76501b;font-size:12px;margin-bottom:13px}
+.practice-q{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0}.practice-q h4{margin:0 0 10px;font-size:14px}.opts{display:grid;gap:7px}.opt{display:flex;gap:9px;align-items:flex-start;background:#f8faf7;border:1px solid var(--line);padding:9px 11px;border-radius:9px;font-size:13px}.opt input{margin-top:4px;accent-color:var(--green)}.check-row{display:flex;align-items:center;gap:10px;margin-top:11px}.check-btn{background:var(--green);color:white;border:0;border-radius:8px;padding:8px 13px;font-weight:700;font-size:12px}.feedback{font-size:12px;font-weight:700}.feedback.good{color:#176751}.feedback.bad{color:#a34c25}
+.reveal-all{display:flex;justify-content:flex-end;margin-bottom:7px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{border:1px solid var(--line);padding:9px;text-align:center}th{background:#eef4ee}
+footer{font-size:11px;color:var(--muted);text-align:center;padding:25px 10px 12px}
+@media(max-width:850px){.shell{grid-template-columns:1fr;padding:14px;gap:13px}.sidebar{position:static;padding:12px}.brand{padding-bottom:10px;margin-bottom:9px}.back{margin-bottom:9px}.nav-label{margin-top:8px}.lesson-nav{display:flex;overflow-x:auto;padding-bottom:4px}.lesson-btn{min-width:max-content;flex:0 0 auto}.side-note{display:none}.hero{padding:21px}.panel{padding:16px}.section-tabs{grid-template-columns:1fr;gap:6px}.section-tab{min-height:0;padding:10px 12px}.section-tab span{display:inline;margin-left:5px}.mini-grid{grid-template-columns:1fr}}
+@media print{.sidebar,.topbar,.section-tabs,.actions,.reveal-all,.check-row,footer{display:none!important}.shell{display:block;padding:0}.hero,.panel{box-shadow:none;break-inside:avoid}.panel{border:0}.answer{display:block!important}.qa .answer{display:block!important}.hero:after{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-icon">🔬</div><div><strong>Saif | Science</strong><small>7K FORCES STUDY HUB</small></div></div>
+  <a class="back" href="saif.html">← Back to Saif's subjects</a>
+  <div class="nav-label">LESSONS · ORIGINAL BOOK ORDER</div>
+  <nav class="lesson-nav" id="lessonNav" aria-label="Science lessons"></nav>
+  <div class="side-note">Each lesson has three parts: simple explanation, source-based questions with model answers, and extra understanding practice.</div>
+</aside>
+<main>
+  <div class="topbar"><div class="crumb">Saif's Study Hub / Science / <strong>7K Forces</strong></div><div class="actions"><button class="small-btn" onclick="window.print()">Print this section</button><button class="small-btn" id="markDone">Mark lesson complete ✓</button></div></div>
+  <section class="hero">
+    <div class="eyebrow">GRADE 6 · SCIENCE</div><h1>7K Forces</h1>
+    <p>Learn the ideas in small steps, connect them to everyday life, then practise the questions and check your understanding.</p>
+    <div class="progressline"><div class="track"><div class="fill" id="progressFill"></div></div><div class="progress-text" id="progressText">0 of 5 lessons complete</div></div>
+  </section>
+  <div class="lesson-head"><div><h2 id="lessonName">7Ka · Different Forces</h2><p id="lessonSub">Start with what a force is and what it can do.</p></div><span class="pill" id="lessonTag">LESSON 1 OF 5</span></div>
+  <div class="section-tabs" role="tablist" aria-label="Lesson parts">
+    <button class="section-tab active" data-part="explain" role="tab" aria-selected="true">1 · Explanation & examples<span>Simple ideas + everyday examples</span></button>
+    <button class="section-tab" data-part="source" role="tab" aria-selected="false">2 · Lesson questions<span>Workbook-based questions + model answers</span></button>
+    <button class="section-tab" data-part="practice" role="tab" aria-selected="false">3 · Extra practice<span>New questions to test deeper understanding</span></button>
+  </div>
+  <section class="panel" id="content" aria-live="polite"></section>
+  <footer>Saif's personal Science space · Original-book lesson order · Progress is saved in this browser</footer>
+</main>
+</div>
+<script>
+const lessons = [
+{
+ id:"7Ka",name:"Different Forces",sub:"What forces are, how they affect objects, and how to recognise different types.",tag:"LESSON 1 OF 5",
+ explain:[
+  ["What is a force?","A force is a push or a pull. A force can act when objects touch, or it can act from a distance.","Push a shopping trolley to make it move. Pull a drawer to open it."],
+  ["What can a force do?","A force can change an object's shape or size, change its speed (make it faster or slower), or change the direction in which it moves.","Squeezing a sponge changes its shape. Kicking a moving ball can change its speed and direction."],
+  ["Contact forces","Contact forces act only when two objects or materials are touching. Examples in this unit are friction, air resistance, water resistance and upthrust.","Your hand pushes a book because your hand touches it. Water pushes upwards on a floating boat."],
+  ["Non-contact forces","Non-contact forces can act across a distance without touching. Gravity pulls objects downwards. Magnetism acts on magnetic materials. Static electricity can attract or repel objects after materials are rubbed together.","A dropped pencil falls because of gravity. A magnet can attract a paper clip without touching it."],
+  ["Force arrows","Arrows show the direction of a force. A longer arrow represents a bigger force. Opposite arrows can be compared to see which force is stronger.","If a forward arrow is longer than a backward arrow, the resultant force is forwards."],
+  ["Mass and weight","Mass is the amount of matter in an object. It is measured in kilograms (kg) or grams (g). Weight is the force of gravity pulling on an object. It is measured in newtons (N).","Your mass stays the same if you travel to the Moon, but your weight is lower because the Moon's gravity is weaker."],
+  ["Calculating weight","For this course, use gravitational field strength of about 10 newtons per kilogram on Earth.","A mass of 4 kg has a weight of 4 × 10 = 40 N."]
+ ],
+ extra:[
+  ["Contact or non-contact?","Friction, air resistance, water resistance and upthrust are contact forces in this lesson. Gravity, magnetism and static electricity are non-contact forces."],
+  ["Why mass and weight are different","Mass tells us how much matter there is. Weight is a force, so it depends on the strength of gravity where the object is."],
+  ["A quick way to read arrows","Compare arrows pointing in opposite directions. The longer arrow shows the direction of the larger force. If they are equal, the forces in that direction balance."]
+ ],
+ source:[
+  ["Name three ways a force can affect a moving ball.","A force can change the ball's speed, change its direction, or change its shape."],
+  ["Give one example of what friction can do.","Friction can stop tyres slipping on the road, help a rope stay in your hands, or make brakes work."],
+  ["Give one example of what upthrust can do.","Upthrust is an upward force from water or air. It can help ships and balloons float."],
+  ["State one effect of gravity.","Gravity pulls objects downwards and makes unsupported objects fall."],
+  ["State one effect of magnetism.","Magnetism can attract objects made from magnetic materials, such as iron."],
+  ["What can static electricity do?","It can attract or repel objects. It can be produced when certain materials are rubbed together."],
+  ["Name three non-contact forces from this unit.","Gravity, magnetism and static electricity."],
+  ["A car diagram has a longer force arrow pointing towards the front of the car than the arrow pointing backwards. What does this show?","The forward force is larger, so the resultant force is forwards and the car accelerates forwards."],
+  ["What is weight? Give its unit.","Weight is the force of gravity pulling on an object. Its unit is the newton (N)."],
+  ["What is mass? Give its units.","Mass is the amount of matter in an object. It is measured in kilograms (kg) or grams (g)."],
+  ["Why does a person weigh less on the Moon than on Earth?","The Moon's gravity is weaker than Earth's gravity, so it pulls on the person with a smaller force."],
+  ["Give one way a person's mass can change, and explain what happens to their weight.","A person's mass can change by gaining or losing matter. Their weight changes too because weight depends on mass as well as gravity."]
+ ],
+ practice:[
+  {q:"A football is moving to the left. A player kicks it so it moves to the right. What has the force changed?",o:["Its mass","Its direction","Its material","Its temperature"],a:1,e:"The kick changes the direction of the moving ball."},
+  {q:"Which is a non-contact force?",o:["Friction","Water resistance","Gravity","Upthrust"],a:2,e:"Gravity acts without objects needing to touch."},
+  {q:"A student squeezes modelling clay. Which effect of a force is shown?",o:["A change in shape","A change in mass","A change in gravity","A change in material"],a:0,e:"The push changes the clay's shape."},
+  {q:"A bag has a mass of 6 kg. Using 10 N/kg, what is its weight on Earth?",o:["6 N","16 N","60 N","600 N"],a:2,e:"Weight = mass × 10 = 6 × 10 = 60 N."},
+  {q:"Which statement is correct?",o:["Mass is measured in newtons","Weight is measured in kilograms","Weight is a force","Mass changes on the Moon"],a:2,e:"Weight is the force of gravity and is measured in newtons."},
+  {q:"A magnet attracts a paper clip from a short distance. Which force is acting?",o:["Air resistance","Magnetism","Friction","Upthrust"],a:1,e:"Magnetism can act across a distance."}
+ ]
+},
+{
+ id:"7Kb",name:"Springs",sub:"Stretching, compression, elastic and plastic materials, force meters and Hooke's law.",tag:"LESSON 2 OF 5",
+ explain:[
+  ["Stretching and compression","A force can stretch an object (make it longer) or compress it (make it shorter). How much it changes depends on the material and the size of the force.","Pulling a spring makes it longer. Pressing a soft foam pad makes it shorter."],
+  ["Elastic materials","An elastic material changes shape when a force acts on it, then returns to its original shape when the force is removed.","A spring stretches when a weight is added and returns towards its original length when the weight is removed."],
+  ["Plastic materials","A plastic material does not return to its original shape after the force is removed. The change remains.","Modelling clay can be pressed into a new shape and stays that way."],
+  ["Extension","Extension is how much longer a spring becomes compared with its original, unstretched length.","If a spring starts at 16 cm and becomes 21 cm, its extension is 21 − 16 = 5 cm."],
+  ["How a force meter works","A force meter contains a spring. When a weight is first hung on it, the weight pulls down and the spring begins to stretch. As the spring stretches, it pulls upwards with a larger force. Eventually the upward spring force balances the weight. The scale then shows the weight of the object.","A force meter measures force in newtons (N). A larger weight makes a larger extension, within the spring's safe working range."],
+  ["Hooke's law","For some elastic materials, extension is proportional to the applied force up to a certain point called the limit of proportionality. This means equal increases in force produce equal increases in extension.","If 1 N produces 0.6 cm extension, 2 N produces 1.2 cm and 3 N produces 1.8 cm, while the relationship remains proportional."],
+  ["Two important limits","At the limit of proportionality, the graph stops being a straight-line relationship. If a spring is stretched beyond its elastic limit, it may not return to its original length when the force is removed.","Do not assume a spring keeps obeying Hooke's law for every possible force."],
+  ["Investigating a spring","Measure the spring's original length. Add known weights one at a time. Measure the new length each time and calculate extension. Record results in a table and plot extension against force.","Keep the same spring and ruler, read the scale at eye level, and repeat measurements to improve reliability."]
+ ],
+ source:[
+  ["What is the difference between original length and stretched length called?","It is called the extension."],
+  ["What type of material does not return to its original shape when a force is removed?","A plastic material."],
+  ["A spring has an original length of 16 cm and a stretched length of 21 cm. Calculate its extension.","Extension = stretched length − original length = 21 − 16 = 5 cm."],
+  ["A force meter first has a weight added. Why does the spring start to stretch?","At first, the weight pulls down with a larger force than the spring pulls up, so the forces are not balanced."],
+  ["What happens as the spring stretches further?","The spring produces a larger upward force."],
+  ["What happens when the spring force becomes equal to the weight?","The forces are balanced, the spring stops extending further, and the meter shows the object's weight."],
+  ["How should you investigate how extension changes with force?","Measure the original spring length. Add known weights in steps, measure the stretched length each time, calculate extension, and record the results."],
+  ["What does the limit of proportionality mean?","It is the point beyond which extension is no longer directly proportional to the applied force; the graph is no longer a straight line."],
+  ["What is the elastic limit?","It is the limit beyond which the material may not return to its original shape when the force is removed."],
+  ["A material's graph is a straight line through the origin. What does this tell you?","Extension is proportional to force over the range shown."],
+  ["In the spring investigation table, what is the expected extension at 4 N if the spring extends 0.6 cm per newton?","The expected extension is 4 × 0.6 = 2.4 cm. A recorded value of 2.7 cm is away from the pattern and is anomalous."],
+  ["How can a student make spring results more reliable?","Repeat each measurement or the whole test, then compare the results and calculate a mean where appropriate."]
+ ],
+ practice:[
+  {q:"A spring is 12 cm long before a weight is added and 17 cm long afterwards. What is the extension?",o:["5 cm","12 cm","17 cm","29 cm"],a:0,e:"Extension = 17 − 12 = 5 cm."},
+  {q:"A spring extends 0.8 cm for every 1 N. What extension would you expect at 4 N if it stays proportional?",o:["1.2 cm","2.4 cm","3.2 cm","4.8 cm"],a:2,e:"4 × 0.8 = 3.2 cm."},
+  {q:"Which material is best described as plastic?",o:["A spring that returns to its length","Clay that keeps its new shape","A rubber band returning after release","A ruler that does not bend"],a:1,e:"Plastic materials do not return to their original shape after the force is removed."},
+  {q:"A graph of extension against force is straight at first and then curves. What has happened?",o:["The mass has disappeared","The spring has reached its limit of proportionality","Gravity has stopped","The force is zero"],a:1,e:"The extension is no longer proportional to force after the limit of proportionality."},
+  {q:"A spring is stretched too far and stays longer after the weight is removed. What does this show?",o:["It stayed within its elastic limit","It passed its elastic limit","Its mass increased","Its weight became zero"],a:1,e:"It no longer returns to its original length, so it was stretched beyond its elastic limit."},
+  {q:"Which is the best way to improve reliability?",o:["Use only one reading","Change the spring each time","Repeat readings and compare them","Ignore unusual results without checking"],a:2,e:"Repeating measurements helps identify variation and makes the result more reliable."}
+ ],
+ dataTable:[["Force (N)","Extension (cm)"],["0","0.0"],["1","0.6"],["2","1.2"],["3","1.8"],["4","2.7*"],["5","3.0"],["6","3.6"]]
+},
+{
+ id:"7Kc",name:"Friction",sub:"When friction helps, when it causes problems, and how it can be increased or reduced.",tag:"LESSON 3 OF 5",
+ explain:[
+  ["What is friction?","Friction is a contact force between surfaces that touch and rub against each other. It acts against sliding movement.","When you slide a book across a desk, friction acts between the book and the desk."],
+  ["What friction can do","Friction can slow objects down, make surfaces wear away, produce heat and cause noise.","Rubbing your hands together creates warmth. Brake pads and tyres wear as they rub."],
+  ["When friction is useful","Friction helps shoes grip the ground, tyres grip the road, and brakes slow a bicycle or car. Climbing shoes use rubber to provide a good grip.","Without enough friction, shoes could slip and tyres might slide instead of gripping the road."],
+  ["When friction is not helpful","Friction can wear brake pads, tyres and clothes. Too much friction between moving engine parts can produce heat and damage the engine.","Oil in an engine reduces friction between moving parts."],
+  ["Increasing friction","Rough surfaces and grippy materials, such as rubber, can increase friction.","The rough soles of shoes help a person grip the floor."],
+  ["Reducing friction","Smooth surfaces and lubricants such as oil or grease can reduce friction between moving surfaces.","Oil on a bicycle chain makes the chain move more easily. However, oil on brake contact surfaces can stop the brakes working properly."],
+  ["Air and water resistance","Air resistance and water resistance are types of friction that act when objects move through air or water. Smooth shapes can reduce these resistive forces.","A streamlined shape helps a vehicle or swimmer move through a fluid with less resistance."],
+  ["Tyres on wet roads","Tyre treads help water escape from underneath the tyre. Water between a tyre and road can act like a lubricant and reduce friction, increasing the chance of skidding.","Good tyre tread helps the tyre maintain grip on a wet road."]
+ ],
+ source:[
+  ["Which materials or surfaces are likely to have high friction: rubber, oil, wax or sandpaper?","Rubber and sandpaper are high-friction examples. Oil and wax are low-friction examples because they can make surfaces slide more easily."],
+  ["Why might a bicycle chain be oiled?","Oil reduces friction in the moving chain parts, helping the bicycle move more easily."],
+  ["Why should oil not get onto bicycle brake contact surfaces?","Oil reduces friction between the brake blocks and the wheel rim or disc, so the brakes may not work properly."],
+  ["How can rain affect the friction needed by bicycle or car tyres?","Water can act like a lubricant between tyres and the road, reducing grip and making skidding more likely."],
+  ["State two ways friction can be useful.","It helps tyres grip the road and allows brakes to slow or stop a vehicle. It also helps shoes grip the ground."],
+  ["State two ways friction can be unhelpful.","It can wear surfaces away and produce unwanted heat or noise."],
+  ["How can friction be reduced between moving solid surfaces?","Use smoother surfaces or a lubricant such as oil or grease."],
+  ["How can air or water resistance be reduced?","Use a smooth, streamlined shape so the object moves through air or water more easily."],
+  ["Why are climbing shoes made with grippy rubber?","The rubber increases friction and helps the climber keep a good grip."],
+  ["Why do car tyres need tread?","Tread helps water escape from underneath the tyre so the tyre can keep better contact and grip with the road."]
+ ],
+ practice:[
+  {q:"A student wants a box to slide more easily across a floor. Which change would help?",o:["Make the surfaces rougher","Add a suitable lubricant where safe","Add sandpaper","Increase rubbing"],a:1,e:"A lubricant reduces friction between moving surfaces."},
+  {q:"Why do bicycle brakes need friction?",o:["To make the bicycle faster","To slow the wheel down","To reduce the bicycle's mass","To increase air resistance"],a:1,e:"Brake pads create friction against the wheel or disc to slow it down."},
+  {q:"A cyclist rides through water. What is water resistance?",o:["A non-contact force","A type of friction from water","A magnetic force","The cyclist's weight"],a:1,e:"Water resistance acts against movement through water."},
+  {q:"Why is oil dangerous on brake pads?",o:["It makes friction too large","It removes gravity","It reduces the friction needed for braking","It increases the tyre area"],a:2,e:"Brakes need friction. Oil reduces friction between the brake surfaces."},
+  {q:"Which feature helps a racing cyclist reduce air resistance?",o:["A rough, wide shape","A streamlined position","Loose material flapping in the wind","A larger frontal area"],a:1,e:"A streamlined position reduces the area and shape effects that create air resistance."},
+  {q:"A tyre has worn smooth. Why can this be risky in rain?",o:["It makes water escape better","It can reduce grip because water may remain between the tyre and road","It increases the car's mass","It removes gravity"],a:1,e:"Tread helps water escape. Worn smooth tyres may have less grip on wet roads."}
+ ]
+},
+{
+ id:"7Kd",name:"Pressure",sub:"How force and area affect pressure, with formulas, units and worked calculations.",tag:"LESSON 4 OF 5",
+ explain:[
+  ["What is pressure?","Pressure describes how much force acts on each unit of area. For the same force, a smaller contact area produces greater pressure.","A sharp drawing pin has a tiny point, so the same push produces high pressure at the point."],
+  ["How area changes pressure","If force stays the same, increasing the contact area lowers pressure. Decreasing the contact area raises pressure.","Snowshoes spread a person's weight over a larger area, so the pressure on snow is lower."],
+  ["How force changes pressure","If area stays the same, a larger force produces higher pressure. A smaller force produces lower pressure.","Pushing harder on the same small area produces more pressure."],
+  ["Pressure formula","Pressure equals force divided by area. Rearrange the formula when asked to calculate force or area.","Use the formula triangle: P = F ÷ A; F = P × A; A = F ÷ P."],
+  ["Units","Force is measured in newtons (N). Area in the SI formula is measured in square metres (m²). Pressure is measured in N/m², also called pascals (Pa). One pascal equals one newton per square metre.","1 Pa = 1 N/m². Keep units consistent before calculating."],
+  ["Converting centimetres to metres","To convert a length from centimetres to metres, divide by 100. Convert both dimensions before finding area in m².","5 cm = 0.05 m and 4 cm = 0.04 m. Area = 0.05 × 0.04 = 0.002 m²."],
+  ["Worked example: pressure","A 50 N force acts on an area of 20 cm². Pressure = force ÷ area = 50 ÷ 20 = 2.5 N/cm².","This example uses cm², so the pressure unit is N/cm², not Pa."],
+  ["Worked example: pressure in pascals","The same area is 5 cm × 4 cm = 0.05 m × 0.04 m = 0.002 m². Then P = 50 ÷ 0.002 = 25,000 Pa.","Convert the area to m² before using N/m² or Pa."]
+ ],
+ source:[
+  ["Complete the rule: if force stays the same, what happens to pressure when area becomes larger?","Pressure becomes lower because the same force is spread over a larger area."],
+  ["Complete the rule: if force stays the same, what happens to pressure when area becomes smaller?","Pressure becomes higher because the same force acts over a smaller area."],
+  ["If area stays the same, what happens to pressure when force increases?","Pressure increases."],
+  ["If area stays the same, what happens to pressure when force decreases?","Pressure decreases."],
+  ["Write the unit and symbol for pressure.","The unit is the pascal; its symbol is Pa. One Pa is equal to 1 N/m²."],
+  ["Why is a drawing pin easier to push into a wall when its point is sharp?","A sharp point has a very small area. The force acts over that small area and creates high pressure, helping it enter the wall."],
+  ["Why is the head of a drawing pin wide?","The wide head spreads the push over a larger area, reducing pressure on the finger that pushes it."],
+  ["A box has a weight of 6 N and a contact area of 1.5 cm². Calculate its pressure.","P = F ÷ A = 6 ÷ 1.5 = 4 N/cm²."],
+  ["A box has a weight of 9000 N and a contact area of 3 m². Calculate its pressure.","P = 9000 ÷ 3 = 3000 N/m²."],
+  ["A box has a weight of 6 N and a contact area of 20 cm². Calculate its pressure.","P = 6 ÷ 20 = 0.3 N/cm²."],
+  ["A box has a weight of 200 N and a contact area of 0.5 m². Calculate its pressure.","P = 200 ÷ 0.5 = 400 N/m²."],
+  ["Calculate the force needed to make 80 N/m² on an area of 5 m².","F = P × A = 80 × 5 = 400 N."],
+  ["Calculate the area when a 500 N force produces 25 N/m².","A = F ÷ P = 500 ÷ 25 = 20 m²."]
+ ],
+ practice:[
+  {q:"A force of 40 N acts over an area of 2 m². What is the pressure?",o:["10 Pa","20 Pa","42 Pa","80 Pa"],a:1,e:"P = F ÷ A = 40 ÷ 2 = 20 N/m² = 20 Pa."},
+  {q:"A force of 60 N produces a pressure of 15 Pa. What area is used?",o:["4 m²","45 m²","75 m²","900 m²"],a:0,e:"A = F ÷ P = 60 ÷ 15 = 4 m²."},
+  {q:"A pressure of 200 Pa acts over 3 m². What force acts?",o:["66.7 N","203 N","600 N","6000 N"],a:2,e:"F = P × A = 200 × 3 = 600 N."},
+  {q:"Why do snowshoes have a large surface area?",o:["To increase pressure on snow","To reduce pressure on snow","To increase gravity","To make the person heavier"],a:1,e:"A larger area spreads the same weight and lowers pressure, reducing sinking."},
+  {q:"A 5 cm by 4 cm surface is used. What is its area in m²?",o:["0.2 m²","0.02 m²","0.002 m²","0.0002 m²"],a:2,e:"5 cm = 0.05 m and 4 cm = 0.04 m. Area = 0.05 × 0.04 = 0.002 m²."},
+  {q:"A 30 N force acts on 10 cm². What is the pressure?",o:["0.3 N/cm²","3 N/cm²","20 N/cm²","300 N/cm²"],a:1,e:"P = 30 ÷ 10 = 3 N/cm². Keep the area units in cm²."}
+ ],
+ dataTable:[["Box","Weight","Area","Pressure","Unit"],["A","6 N","1.5 cm²","4","N/cm²"],["B","9000 N","3 m²","3000","N/m²"],["C","6 N","20 cm²","0.3","N/cm²"],["D","200 N","0.5 m²","400","N/m²"]]
+},
+{
+ id:"7Ke",name:"Balanced and Unbalanced",sub:"How the size and direction of forces affect whether an object stays still, moves steadily or changes speed.",tag:"LESSON 5 OF 5",
+ explain:[
+  ["Balanced forces","Forces are balanced when they are equal in size and act in opposite directions. The resultant force is zero.","A motorbike moving at a steady speed has forward engine force balanced by backward air resistance and friction."],
+  ["Balanced forces on a stationary object","If a stationary object has balanced forces, it stays stationary.","A book resting on a table stays still because the upward support force balances its weight."],
+  ["Balanced forces on a moving object","If a moving object has balanced forces, it continues at the same speed and in the same direction. This is steady or constant speed.","A vehicle can keep moving at steady speed when its forward driving force balances resistance."],
+  ["Unbalanced forces","Forces are unbalanced when the forces do not cancel. The resultant force is not zero. The object accelerates in the direction of the resultant force.","If the engine force is greater than friction and air resistance, a motorbike speeds up."],
+  ["Unbalanced forces on a stationary object","A stationary object starts to move when an unbalanced force acts on it.","A cart starts moving when the forward push is bigger than the backward friction."],
+  ["Unbalanced forces on a moving object","An unbalanced force changes speed or direction. A resultant force forwards makes it speed up; a resultant force backwards makes it slow down if it is moving forwards.","Applying bicycle brakes increases the backward friction force, so the bicycle slows down."],
+  ["Resultant force","For two forces in opposite directions, subtract the smaller force from the larger force. The resultant points in the direction of the larger force.","A 15 N push right and 10 N friction left gives a resultant of 5 N to the right."],
+  ["Vertical forces","An object resting on a level surface usually has weight acting downwards and a support force from the ground acting upwards. If it does not accelerate vertically, these forces balance.","A stationary 2 kg cart has weight 2 × 10 = 20 N downward, balanced by a 20 N upward support force."]
+ ],
+ source:[
+  ["What happens to a stationary object when unbalanced forces act on it?","It starts to move in the direction of the resultant force."],
+  ["What happens to a moving object when unbalanced forces act on it?","Its speed or direction changes."],
+  ["What happens to a stationary object when balanced forces act on it?","It stays stationary."],
+  ["What happens to a moving object when balanced forces act on it?","It continues moving at the same speed and in the same direction."],
+  ["A cyclist has a forward force bigger than the backward force. Are the forces balanced? What happens?","The forces are unbalanced. The bicycle speeds up."],
+  ["A cyclist has equal forward and backward forces. What happens to the bicycle's speed?","The forces are balanced, so the bicycle stays at the same speed if it is already moving."],
+  ["A bicycle is moving forwards and the backward force becomes larger than the forward force. What happens?","The resultant force is backwards, so the bicycle slows down."],
+  ["Why does a bicycle eventually reach a top speed when the rider pedals hard?","As the bicycle goes faster, friction and air resistance increase. Eventually they balance the force from the pedals, so the bicycle continues at a steady speed."],
+  ["A rope is pulled equally by a person and a mule. Why does it not move?","The pulling forces are equal and opposite, so they are balanced."],
+  ["What happens if the mule pulls harder than the person?","The forces become unbalanced and the rope moves in the direction of the mule's larger pull."],
+  ["A sled slows down when the dogs become tired. Why?","The pulling force becomes smaller than the friction force, so the resultant force acts backwards and the sled slows down."],
+  ["A child pushes a cart forwards with 10 N, but the cart remains still. What is the friction force and the resultant force?","Friction is 10 N backwards. The forces balance, so the resultant force is 0 N."],
+  ["A cart has a mass of 2 kg. Calculate its weight on Earth using 10 N/kg.","Weight = mass × 10 = 2 × 10 = 20 N downward."]
+ ],
+ practice:[
+  {q:"A trolley is stationary. A 12 N force acts right and an 8 N force acts left. What is the resultant force?",o:["20 N right","4 N right","4 N left","0 N"],a:1,e:"12 − 8 = 4 N. The larger force is to the right."},
+  {q:"A car moves forwards at constant speed. What is true about the horizontal forces?",o:["Forward force is bigger","Backward force is bigger","They are balanced","There are no forces"],a:2,e:"Constant speed in a straight line means the horizontal forces are balanced."},
+  {q:"A moving bicycle has 30 N driving force forwards and 42 N resistance backwards. What happens?",o:["It speeds up","It slows down","It stays at constant speed","It starts moving from rest"],a:1,e:"The resultant is 12 N backwards, so it slows down if moving forwards."},
+  {q:"A 3 kg object is on a level table and is not accelerating vertically. What is its weight and the support force?",o:["3 N down and 3 N up","30 N down and 30 N up","30 N down and 3 N up","3 N down and 30 N up"],a:1,e:"Weight = 3 × 10 = 30 N down. The support force is 30 N up to balance it."},
+  {q:"A car is moving forwards. The engine force is 500 N forwards and the resistance is 500 N backwards. What is its motion?",o:["It must stop","It speeds up","It continues at steady speed","It reverses"],a:2,e:"The resultant force is zero, so its current motion stays unchanged."},
+  {q:"A force diagram has a 20 N arrow left and a 10 N arrow right. What is the resultant?",o:["30 N left","10 N left","10 N right","0 N"],a:1,e:"Subtract 10 N from 20 N. The resultant is 10 N to the left."}
+ ]
+}
+];
+
+const testQuestions = [
+ {q:"A car faces left. The left-pointing force arrow is longer than the right-pointing arrow. What does this show?",o:["It accelerates backwards","It accelerates forwards","It decelerates","It moves at steady speed"],a:1,e:"The car's front is facing left, so the larger force is forwards. The resultant is forwards and the car accelerates forwards."},
+ {q:"A car has a mass of 1200 kg. What is its weight on Earth using 10 N/kg?",o:["120 N","1200 kg","1200 N","12000 N"],a:3,e:"Weight = mass × 10 = 1200 × 10 = 12000 N."},
+ {q:"A spring is 14 cm long without a load and 16 cm long with a 3 N load. What is its extension?",o:["2 cm","3 cm","14 cm","16 cm"],a:0,e:"Extension = stretched length − original length = 16 − 14 = 2 cm."},
+ {q:"A force meter pointer is at 4 on a scale marked in newtons. What is the reading?",o:["4 kg","4 cm","4 N","40 N"],a:2,e:"A force meter measures force in newtons (N)."},
+ {q:"A spring extends 3 cm when a 5 N weight is added. If extension stays proportional, how far will it extend at 15 N?",o:["3 cm","6 cm","9 cm","15 cm"],a:2,e:"15 N is three times 5 N, so extension is 3 × 3 = 9 cm."},
+ {q:"In a spring investigation, one reading is far from the straight-line pattern. What is it called?",o:["A balanced force","An anomalous result","A unit","An elastic material"],a:1,e:"A result that does not fit the overall pattern is anomalous."},
+ {q:"A child pushes a cart right with 10 N. The cart does not move. What is the friction force?",o:["0 N right","10 N left","20 N left","10 N right"],a:1,e:"The cart is stationary, so the horizontal forces balance. Friction is 10 N to the left."},
+ {q:"What is the resultant force on the stationary cart in the previous question?",o:["0 N","10 N","20 N","100 N"],a:0,e:"Equal and opposite forces give a resultant of zero."},
+ {q:"A box has a force of 90 N over an area of 3 m². What is the pressure?",o:["30 Pa","93 Pa","270 Pa","300 Pa"],a:0,e:"P = F ÷ A = 90 ÷ 3 = 30 Pa."},
+ {q:"Why does a sharp drawing pin enter a wall more easily than a blunt one?",o:["It has a larger contact area","It has a smaller contact area and higher pressure","It has less mass","It removes the force"],a:1,e:"The same push over a smaller area produces greater pressure."}
+];
+
+let activeLesson=0, activePart="explain";
+const completed=JSON.parse(localStorage.getItem("saif-7k-forces-completed")||"[]");
+const $=s=>document.querySelector(s);
+function renderNav(){
+ $("#lessonNav").innerHTML=lessons.map((l,i)=>'<button class="lesson-btn '+(i===activeLesson?'active':'')+'" data-lesson="'+i+'"><span class="code">'+l.id+'</span><span>'+l.name+'</span>'+(completed.includes(l.id)?'<span aria-label="complete">✓</span>':'')+'</button>').join('')+
+ '<button class="lesson-btn test '+(activeLesson===5?'active':'')+'" data-lesson="5"><span class="code">TEST</span><span>Achievement Test</span></button>';
+ document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>{activeLesson=Number(b.dataset.lesson);activePart=activeLesson===5?"practice":"explain";renderAll()}));
+}
+function renderHeader(){
+ if(activeLesson===5){$("#lessonName").textContent="Achievement Test";$("#lessonSub").textContent="A mixed review built from the achievement-test pages you uploaded.";$("#lessonTag").textContent="FINAL REVIEW"}
+ else{const l=lessons[activeLesson];$("#lessonName").textContent=l.id+" · "+l.name;$("#lessonSub").textContent=l.sub;$("#lessonTag").textContent=l.tag}
+ $("#progressFill").style.width=(completed.length/5*100)+"%";$("#progressText").textContent=completed.length+" of 5 lessons complete";
+ $("#markDone").textContent=activeLesson===5?"Review complete ✓":(completed.includes(lessons[activeLesson].id)?"Completed ✓":"Mark lesson complete ✓");
+ $("#markDone").disabled=activeLesson===5;
+}
+function renderPartTabs(){
+ document.querySelectorAll(".section-tab").forEach(b=>{b.classList.toggle("active",b.dataset.part===activePart);b.setAttribute("aria-selected",b.dataset.part===activePart?"true":"false")});
+}
+function explanationHTML(l){
+ let out='<div class="panel-title"><div><h3>Explanation & practical examples</h3><p>Simple explanations first, then examples from everyday life.</p></div><span class="pill">LEARN</span></div>';
+ l.explain.forEach((x,i)=>{out+='<article class="topic-card"><h4>'+(i+1)+'. '+x[0]+'</h4><p>'+x[1]+'</p><div class="example"><b>Practical example:</b> '+x[2]+'</div></article>'});
+ if(l.id==="7Kb"){out+='<div class="topic-card"><h4>Spring investigation data</h4><p>The table below follows the values shown on the uploaded study page. The 4 N reading is marked as anomalous.</p>'+tableHTML(l.dataTable)+'</div>'}
+ if(l.id==="7Kd"){out+='<div class="topic-card"><h4>Pressure table from the lesson</h4><p>Use P = F ÷ A. Keep the area unit and pressure unit consistent.</p>'+tableHTML(l.dataTable)+'</div>'}
+ out+='<div class="callout"><strong>Remember:</strong> Learn the key definition, practise the example, and then try the questions in Part 2 without looking at the answers.</div>';
+ return out;
+}
+function tableHTML(data){return '<table><tbody>'+data.map((r,i)=>'<tr>'+r.map(c=>(i===0?'<th>':'<td>')+c+(i===0?'</th>':'</td>')).join('')+'</tr>').join('')+'</tbody></table>'}
+function sourceHTML(l){
+ let out='<div class="panel-title"><div><h3>Lesson questions & model answers</h3><p>Questions are reconstructed in fresh wording from the uploaded lesson and workbook pages. The model answers cover the same skills and facts.</p></div><span class="pill">SOURCE-BASED</span></div><div class="reveal-all"><button class="small-btn" id="toggleAnswers">Show all answers</button></div>';
+ l.source.forEach((x,i)=>{out+='<article class="qa"><div class="qhead"><span class="qnum">'+(i+1)+'</span><div class="qtext">'+x[0]+'</div></div><div class="answer" hidden><strong>Model answer</strong><p>'+x[1]+'</p></div></article>'});
+ if(l.id==="7Kb") out+='<div class="callout"><strong>Graph reminder:</strong> Plot force on the horizontal axis and extension on the vertical axis. Draw a line of best fit and identify the point that does not follow the pattern.</div>';
+ if(l.id==="7Kd") out+='<div class="callout"><strong>Calculation reminder:</strong> Write the formula, substitute the numbers, calculate, then add the correct unit.</div>';
+ out+='<div class="callout"><strong>Study tip:</strong> Try answering each question aloud before opening its model answer.</div>';
+ return out;
+}
+function practiceHTML(qs){
+ let out='<div class="panel-title"><div><h3>Extra understanding practice</h3><p>New practice questions that check explanation, application and calculations.</p></div><span class="pill">CHALLENGE</span></div><div class="practice-intro">Choose one answer for each question, then press Check. The explanation will tell you why the answer is correct.</div>';
+ qs.forEach((q,i)=>{out+='<article class="practice-q" data-question="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4><div class="opts">'+q.o.map((o,j)=>'<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+String.fromCharCode(65+j)+'. '+o+'</span></label>').join('')+'</div><div class="check-row"><button class="check-btn" data-check="'+i+'">Check answer</button><span class="feedback" id="feedback'+i+'"></span></div><div class="answer" id="why'+i+'" hidden><strong>Explanation</strong><p>'+q.e+'</p></div></article>'});
+ return out;
+}
+function renderContent(){
+ const target=$("#content");
+ if(activeLesson===5){
+  target.innerHTML=practiceHTML(testQuestions);
+  target.querySelector(".panel-title p").textContent="Ten mixed achievement-test questions based on your uploaded test pages. Choose an answer and check it.";
+ }else{
+  const l=lessons[activeLesson];
+  target.innerHTML=activePart==="explain"?explanationHTML(l):activePart==="source"?sourceHTML(l):practiceHTML(l.practice);
+ }
+ const toggle=$("#toggleAnswers");
+ if(toggle)toggle.addEventListener("click",()=>{const boxes=[...target.querySelectorAll(".qa .answer")];const show=boxes.some(x=>x.hidden);boxes.forEach(x=>x.hidden=!show);toggle.textContent=show?"Hide all answers":"Show all answers"});
+ target.querySelectorAll("[data-check]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.check);const q=(activeLesson===5?testQuestions:lessons[activeLesson].practice)[i];const chosen=target.querySelector('input[name="q'+i+'"]:checked');const fb=$("#feedback"+i);const why=$("#why"+i);if(!chosen){fb.textContent="Choose an answer first.";fb.className="feedback bad";return}const ok=Number(chosen.value)===q.a;fb.textContent=ok?"Correct ✓":"Not quite — try again.";fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;if(!ok)why.hidden=true; if(ok){why.hidden=false;b.textContent="Checked ✓"}}));
+}
+function renderAll(){renderNav();renderHeader();renderPartTabs();renderContent()}
+document.querySelectorAll(".section-tab").forEach(b=>b.addEventListener("click",()=>{activePart=b.dataset.part;renderPartTabs();renderContent()}));
+$("#markDone").addEventListener("click",()=>{if(activeLesson<5){const id=lessons[activeLesson].id;if(!completed.includes(id))completed.push(id);localStorage.setItem("saif-7k-forces-completed",JSON.stringify(completed));renderAll()}});
+renderAll();
+</script>
+</body></html>
