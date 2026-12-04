@@ -154,7 +154,7 @@ const LABELS={simple:"Simple",medium:"Medium",advanced:"Advanced"};
 let progressRecorded=false;
 let level=null,index=0,results=[],selected=null,locked=false,currentChoices=[];
 const $=id=>document.getElementById(id);
-function start(l){progressRecorded=false;level=l;lmsProgress.record('sanad','assignment','math',l,[],false);index=0;results=[];selected=null;locked=false;$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();}
+function start(l){progressRecorded=false;level=l;index=0;results=[];selected=null;locked=false;try{const saved=JSON.parse(localStorage.getItem('sanad-math-session-'+l)||'null');if(saved&&saved.results&&saved.results.length===BANK[l].length){results=saved.results;}}catch(e){}$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();}
 function render(){
  const q=BANK[level][index];locked=false;selected=null;
  $('levelTag').textContent=LABELS[level];$('counter').textContent='Question '+(index+1)+' of '+BANK[level].length;
@@ -178,17 +178,21 @@ function checkAnswer(){
  if(locked)return;const q=BANK[level][index];let correct=false,answer='';
  if(q[0]==='mcq'){if(selected===null){alert('Choose an answer first.');return;}answer=currentChoices[selected];correct=answer===q[3];}
  else{answer=$('freeAnswer').value.trim();if(!answer){alert('Type your answer first.');return;}correct=equivalent(answer,q[3]);}
- locked=true;results.push({topic:q[1],correct:correct,expected:q[3],entered:answer});
+ locked=true;const result={topic:q[1],question:q[2],correct:correct,expected:q[3],entered:answer,response:answer,explanation:q[5]};results[index]=result;
+ try{const key='sanad-math-attempts-'+level;const history=JSON.parse(localStorage.getItem(key)||'[]');history.push({questionIndex:index+1,...result,attemptedAt:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(history));localStorage.setItem('sanad-math-session-'+level,JSON.stringify({results:results,updatedAt:new Date().toISOString()}));}catch(e){}
  const fb=$('feedback');fb.className='feedback '+(correct?'good':'bad');
  fb.innerHTML='<strong>'+(correct?'Correct! ✓':'Not quite — keep learning')+'</strong><div>'+(correct?'Your answer is correct.':'Correct answer: '+q[3])+'</div><div style="margin-top:7px">'+q[5]+'</div>';
- $('checkBtn').classList.add('hidden');$('nextBtn').textContent=index===BANK[level].length-1?'Finish exam and view score':'Next question →';$('nextBtn').classList.remove('hidden');
+ $('checkBtn').classList.add('hidden');$('nextBtn').textContent=correct?(index===BANK[level].length-1?'Submit exam and view score':'Next question →'):'Try Again ↻';$('nextBtn').onclick=correct?nextQuestion:retryCurrent;$('nextBtn').classList.remove('hidden');
  document.querySelectorAll('.choice').forEach(b=>b.disabled=true);if($('freeAnswer'))$('freeAnswer').disabled=true;
 }
+function retryCurrent(){render();}
 function nextQuestion(){index++;if(index>=BANK[level].length){showReport();return;}render();}
 function showReport(){
  if(!progressRecorded && results.length===BANK[level].length){
   progressRecorded=true;
-  lmsProgress.record('sanad','assignment','math',level,results.map(result=>[result.topic,result.correct]));
+  const incorrect=results.filter(result=>result&&!result.correct).map(result=>({topic:result.topic,question:result.question,response:result.response,expected:result.expected,explanation:result.explanation,correct:false}));
+  lmsProgress.record('sanad','assignment','math',level,incorrect,true);
+  try{localStorage.setItem('sanad-math-completed-'+level,JSON.stringify({completed:true,at:new Date().toISOString(),score:results.filter(x=>x&&x.correct).length,total:results.length}));localStorage.removeItem('sanad-math-session-'+level);}catch(e){}
  }
  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
  const total=results.filter(x=>x.correct).length, count=results.length, percent=Math.round(total/count*100);
