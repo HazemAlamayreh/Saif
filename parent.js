@@ -44,10 +44,10 @@ function summarize(subject, config) {
   const sorted = acts.filter(event => event.subject === subject)
     .sort((a, b) => a.happened_at.localeCompare(b.happened_at) || a.id.localeCompare(b.id));
   for (const event of sorted) {
-    if (event.kind === 'lesson' && config.lessons?.includes(event.activity)) {
+    if (event.kind === 'lesson') {
       latestLessons.set(event.activity, event.completed);
     }
-    if (event.kind === 'assignment' && config.assignmentIds.includes(event.activity)) {
+    if (event.kind === 'assignment') {
       started.add(event.activity);
       if (event.completed) latestAssignments.set(event.activity, event);
     }
