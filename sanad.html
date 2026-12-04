@@ -13,7 +13,7 @@ h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:10px 0}p{color:var(--mu
 .cards{display:grid;grid-template-columns:1fr;gap:20px}
 .card{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;min-height:260px;box-shadow:0 8px 28px #173c3608}
 .card.math{border-top:4px solid var(--green)}
-.icon{font-size:34px}.card h2{font-size:27px;margin:16px 0 5px}.card p{margin:0 0 22px}
+.icon{font-size:34px}.card h2{font-size:27px;margin:16px 0 5px}.card p{margin:0 0 22px}.hub-progress{font-size:12px;color:var(--muted);margin-top:auto!important;margin-bottom:14px!important}.hub-track{height:7px;background:#e8eee7;border-radius:10px;overflow:hidden;margin-top:6px}.hub-track i{display:block;height:100%;background:var(--green)}
 a.cta{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--green);color:white;padding:13px 16px;border-radius:11px;font-weight:bold}
 a.cta:hover{filter:brightness(.94)}.back{display:inline-block;margin:0 0 18px;color:var(--green);font-weight:bold;text-decoration:none}
 footer{font-size:12px;color:var(--muted);margin-top:28px}
@@ -23,6 +23,18 @@ footer{font-size:12px;color:var(--muted);margin-top:28px}
 <a class="back" href="index.html">← Choose learner</a>
 <header><div><b>عمايرة LMS</b><small>SANAD’S STUDY HUB</small></div></header>
 <section class="hero"><div class="eyebrow">WELCOME, SANAD</div><h1>Math</h1><p>Your Mathematics learning space.</p></section>
-<section class="cards" aria-label="Math"><article class="card math"><div class="icon">➗</div><h2>Math</h2><p>A separate space for Mathematics. Your question sets and interactive exams will be added here.</p><a class="cta" href="sanad-math.html">Open Math →</a></article></section>
+<section class="cards" aria-label="Math"><article class="card math"><div class="icon">➗</div><h2>Math</h2><p>A separate space for Mathematics. Your question sets and interactive exams will be added here.</p><div class="hub-progress" id="math-progress">Loading your exam progress…</div><a class="cta" href="sanad-math.html">Open Math →</a></article></section>
 <footer>Sanad’s personal Math learning space.</footer>
-</main><script>lmsProgress.guard(["sanad"]);</script></body></html>
+</main><script>
+async function renderSanadHubProgress(){
+ const host=document.getElementById('math-progress');
+ try{
+  const rows=await lmsProgress.load('sanad');
+  const levels=['simple','medium','advanced'];
+  const latest=levels.map(level=>rows.filter(x=>x.kind==='assignment'&&x.subject==='math'&&x.activity===level).sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at))[0]);
+  const done=latest.filter(x=>x?.completed).length,percent=Math.round(done/levels.length*100);
+  host.innerHTML='<b>'+done+' of '+levels.length+' exam levels completed · '+percent+'%</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(levels.length-done)+' not completed yet</span>';
+ }catch(e){host.textContent='Your exam progress will appear after sign-in.';}
+}
+lmsProgress.guard(["sanad"]);renderSanadHubProgress();
+</script></body></html>
