@@ -21,6 +21,16 @@ a{color:var(--green)}button{font:inherit;cursor:pointer}
 .lesson-btn .code{min-width:42px;padding:4px 5px;border-radius:7px;background:#f1f4ef;text-align:center;color:var(--green);font-size:11px}
 .lesson-btn:hover{background:#f5f8f3}.lesson-btn.active{background:var(--mint);border-color:#c8dfcf;color:#124f3d}
 .lesson-btn.test .code{background:#fff1d7;color:#89540c}.lesson-btn.test.active{background:#fff6e5;border-color:#f0d6a6;color:#75470b}
+.lesson-meta{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:2px}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lesson-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;flex-direction:column;min-height:190px}
+.lesson-card h3{font-size:17px;margin:6px 0}.lesson-card p{font-size:12px;color:var(--muted);margin:0 0 12px}
+.lesson-card .lesson-code{font-size:10px;letter-spacing:1.2px;color:var(--green);font-weight:800}
+.lesson-card .lesson-progress{height:7px;background:#e8eee8;border-radius:20px;overflow:hidden;margin:8px 0}
+.lesson-card .lesson-progress i{display:block;height:100%;background:var(--green)}
+.lesson-card .lesson-stats{font-size:11px;color:var(--muted);margin-top:auto}
+.lesson-card button{margin-top:12px;background:var(--green);color:white;border:0;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:800}
+.catalog-heading{margin:0 0 14px}.catalog-heading h3{font-size:20px;margin:0}.catalog-heading p{font-size:12px;color:var(--muted);margin:3px 0 0}
 .side-note{border-top:1px solid var(--line);margin-top:15px;padding:13px 5px 0;color:var(--muted);font-size:11px}
 main{min-width:0}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:1px 0 16px}
@@ -55,7 +65,7 @@ ol.steps{padding-left:21px;margin:8px 0}ol.steps li{padding:3px 0}
 .reveal-all{display:flex;justify-content:flex-end;margin-bottom:7px}
 table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}th,td{border:1px solid var(--line);padding:9px;text-align:center}th{background:#eef4ee}
 footer{font-size:11px;color:var(--muted);text-align:center;padding:25px 10px 12px}
-@media(max-width:850px){.shell{grid-template-columns:1fr;padding:14px;gap:13px}.sidebar{position:static;padding:12px}.brand{padding-bottom:10px;margin-bottom:9px}.back{margin-bottom:9px}.nav-label{margin-top:8px}.lesson-nav{display:flex;overflow-x:auto;padding-bottom:4px}.lesson-btn{min-width:max-content;flex:0 0 auto}.side-note{display:none}.hero{padding:21px}.panel{padding:16px}.section-tabs{grid-template-columns:1fr;gap:6px}.section-tab{min-height:0;padding:10px 12px}.section-tab span{display:inline;margin-left:5px}.mini-grid{grid-template-columns:1fr}}
+@media(max-width:850px){.lesson-grid{grid-template-columns:1fr}.shell{grid-template-columns:1fr;padding:14px;gap:13px}.sidebar{position:static;padding:12px}.brand{padding-bottom:10px;margin-bottom:9px}.back{margin-bottom:9px}.nav-label{margin-top:8px}.lesson-nav{display:flex;overflow-x:auto;padding-bottom:4px}.lesson-btn{min-width:max-content;flex:0 0 auto}.side-note{display:none}.hero{padding:21px}.panel{padding:16px}.section-tabs{grid-template-columns:1fr;gap:6px}.section-tab{min-height:0;padding:10px 12px}.section-tab span{display:inline;margin-left:5px}.mini-grid{grid-template-columns:1fr}}
 @media print{.sidebar,.topbar,.section-tabs,.actions,.reveal-all,.check-row,footer{display:none!important}.shell{display:block;padding:0}.hero,.panel{box-shadow:none;break-inside:avoid}.panel{border:0}.answer{display:block!important}.qa .answer{display:block!important}.hero:after{display:none}}
 .written-answer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.fill-input,.explain-input{font:inherit;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;background:#fff;color:#172033;max-width:100%}.fill-input{flex:1;min-width:190px}.explain-input{width:100%;margin-top:10px;resize:vertical}.opt{min-height:58px;display:flex;align-items:center}.opt span{line-height:1.35}.feedback{margin-top:8px}.answer{margin-top:10px}</style>
 </head>
@@ -69,7 +79,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:25px 10px 12p
   <div class="side-note">Each lesson has three parts: simple explanation, source-based questions with model answers, and extra understanding practice.</div>
 </aside>
 <main>
-  <div class="topbar"><div class="crumb">Saif's Study Hub / Science / <strong>7K Forces</strong></div><div class="actions"><button class="small-btn" onclick="window.print()">Print this section</button><button class="small-btn" id="markDone">Mark lesson complete ✓</button></div></div>
+  <div class="topbar"><div class="crumb">Saif's Study Hub / Science / <strong>7K Forces</strong></div><div class="actions"><button class="small-btn" id="showLessons">All lessons</button><button class="small-btn" onclick="window.print()">Print this section</button><button class="small-btn" id="markDone">I read ✓</button></div></div>
   <section class="hero">
     <div class="eyebrow">GRADE 6 · SCIENCE</div><h1>7K Forces</h1>
     <p>Learn the ideas in small steps, connect them to everyday life, then practise the questions and check your understanding.</p>
@@ -312,12 +322,20 @@ testQuestions[8] = {type:"fill",q:"A 6 kg object has a weight of ______ N on Ear
 testQuestions[10] = {type:"explain",q:"Explain why an object can move at constant speed even when forces are acting on it.",e:"The forces can be balanced. Equal and opposite forces give a zero resultant force, so the moving object continues at constant speed in the same direction."};
 
 function scienceKey(){return "saif-science-"+(activeLesson===5?"achievement-test":lessons[activeLesson].id);}
+function scienceActivity(){return activeLesson===5?"achievement-test":lessons[activeLesson].id+"-practice";}
+function answersForSubmission(data,qs){
+ return qs.map((q,i)=>{
+  const item=data[i],history=item?.attempts||[],latest=item?.latest||{};
+  return {...latest,firstAttemptCorrect:typeof history[0]?.correct==="boolean"?history[0].correct:null,
+   attemptCount:history.length,firstResponse:history[0]?.response??null,question:q.q};
+ });
+}
 function finishScienceQuestions(){
  const qs=activeLesson===5?testQuestions:lessons[activeLesson].practice;
  const key=scienceKey(),data=JSON.parse(localStorage.getItem(key+"-answers")||"{}");
  if(qs.some((q,i)=>!data[i]?.latest)){alert("Please answer every question before submitting.");return;}
- const wrong=Object.values(JSON.parse(localStorage.getItem(key+"-wrong")||"{}")).filter(x=>x.correct===false);
- lmsProgress.record("saif","assignment","science",activeLesson===5?"achievement-test":lessons[activeLesson].id+"-practice",wrong,true);
+ const submittedAnswers=answersForSubmission(data,qs);
+ lmsProgress.record("saif","assignment","science",scienceActivity(),submittedAnswers,true,qs.length);
  localStorage.setItem(key+"-questions-submitted","true");
  if(activeLesson<5&&localStorage.getItem("saif-science-"+lessons[activeLesson].id+"-read")==="true"){
   if(!completed.includes(lessons[activeLesson].id))completed.push(lessons[activeLesson].id);
@@ -331,24 +349,60 @@ function saveScienceAnswer(i,entry){
  if(!data[i])data[i]={attempts:[]};data[i].attempts.push({...entry,at:new Date().toISOString()});data[i].latest=entry;
  localStorage.setItem(key+"-answers",JSON.stringify(data));
  const wrong=JSON.parse(localStorage.getItem(key+"-wrong")||"{}");if(entry.correct===false)wrong[i]=entry;else if(entry.correct===true)delete wrong[i];localStorage.setItem(key+"-wrong",JSON.stringify(wrong));
+ const qs=activeLesson===5?testQuestions:lessons[activeLesson].practice;
+ const snapshot=answersForDraft(data,qs);
+ lmsProgress.record("saif","assignment","science",scienceActivity(),snapshot,false,qs.length);
 }
-let activeLesson=0, activePart="explain";
+function answersForDraft(data,qs){
+ return Object.entries(data).map(([i,item])=>{
+  const history=item.attempts||[],latest=item.latest||{};
+  return {...latest,firstAttemptCorrect:typeof history[0]?.correct==="boolean"?history[0].correct:null,
+   attemptCount:history.length,firstResponse:history[0]?.response??null,question:qs[Number(i)]?.q||latest.question};
+ });
+}
+function lessonProgress(lesson){
+ const key="saif-science-"+lesson.id,read=localStorage.getItem(key+"-read")==="true";
+ const submitted=localStorage.getItem(key+"-questions-submitted")==="true";
+ const data=JSON.parse(localStorage.getItem(key+"-answers")||"{}");
+ const answered=Object.values(data).filter(item=>item?.latest).length;
+ const questionPct=lesson.practice.length?Math.round(answered/lesson.practice.length*100):0;
+ const percent=Math.min(100,Math.round((read?50:0)+(submitted?50:questionPct/2)));
+ return {read,submitted,answered,total:lesson.practice.length,percent,complete:read&&submitted};
+}
+function overviewHTML(){
+ const cards=lessons.map((lesson,i)=>{
+  const p=lessonProgress(lesson);
+  const status=p.complete?"Completed":p.submitted?"Questions submitted":p.read?"Read":p.answered?"In progress":"Not started";
+  return '<article class="lesson-card"><span class="lesson-code">'+lesson.id+'</span><h3>'+lesson.name+'</h3><p>'+lesson.sub+'</p><div class="lesson-progress"><i style="width:'+p.percent+'%"></i></div><div class="lesson-stats">'+p.percent+'% · '+p.answered+'/'+p.total+' questions answered · '+status+'</div><button type="button" data-open-lesson="'+i+'">Open lesson →</button></article>';
+ }).join("");
+ const testKey="saif-science-achievement-test",testData=JSON.parse(localStorage.getItem(testKey+"-answers")||"{}");
+ const testAnswered=Object.values(testData).filter(item=>item?.latest).length,testSubmitted=localStorage.getItem(testKey+"-questions-submitted")==="true";
+ const testPct=Math.round(testAnswered/testQuestions.length*100);
+ return '<div class="catalog-heading"><h3>Assigned Science lessons</h3><p>Choose a lesson to continue. Each card shows its current progress.</p></div><div class="lesson-grid">'+cards+
+ '<article class="lesson-card"><span class="lesson-code">FINAL REVIEW</span><h3>Achievement Test</h3><p>Mixed questions covering the 7K Forces unit.</p><div class="lesson-progress"><i style="width:'+(testSubmitted?100:testPct)+'%"></i></div><div class="lesson-stats">'+(testSubmitted?100:testPct)+'% · '+testAnswered+'/'+testQuestions.length+' questions answered · '+(testSubmitted?"Submitted":"Not submitted")+'</div><button type="button" data-open-lesson="5">Open test →</button></article></div>';
+}
+let activeLesson=-1, activePart="explain";
 const completed=JSON.parse(localStorage.getItem("saif-7k-forces-completed")||"[]");
 const $=s=>document.querySelector(s);
 function renderNav(){
- $("#lessonNav").innerHTML=lessons.map((l,i)=>'<button class="lesson-btn '+(i===activeLesson?'active':'')+'" data-lesson="'+i+'"><span class="code">'+l.id+'</span><span>'+l.name+'</span>'+(completed.includes(l.id)?'<span aria-label="complete">✓</span>':'')+'</button>').join('')+
+ $("#lessonNav").innerHTML=lessons.map((l,i)=>{
+  const p=lessonProgress(l);
+  return '<button class="lesson-btn '+(i===activeLesson?'active':'')+'" data-lesson="'+i+'"><span class="code">'+l.id+'</span><span>'+l.name+'<small class="lesson-meta">'+p.percent+'% · '+(p.complete?'Completed':p.read?'Read':p.answered+' / '+p.total+' answered')+'</small></span>'+(p.complete?'<span aria-label="complete">✓</span>':'')+'</button>';
+ }).join('')+
  '<button class="lesson-btn test '+(activeLesson===5?'active':'')+'" data-lesson="5"><span class="code">TEST</span><span>Achievement Test</span></button>';
  document.querySelectorAll("[data-lesson]").forEach(b=>b.addEventListener("click",()=>{activeLesson=Number(b.dataset.lesson);activePart=activeLesson===5?"practice":"explain";renderAll()}));
 }
 function renderHeader(){
- if(activeLesson===5){$("#lessonName").textContent="Achievement Test";$("#lessonSub").textContent="A mixed review built from the achievement-test pages you uploaded.";$("#lessonTag").textContent="FINAL REVIEW"}
+ if(activeLesson===-1){$("#lessonName").textContent="Assigned lessons";$("#lessonSub").textContent="Choose a Science lesson or the Achievement Test.";$("#lessonTag").textContent=lessons.length+" LESSONS ASSIGNED"}
+ else if(activeLesson===5){$("#lessonName").textContent="Achievement Test";$("#lessonSub").textContent="A mixed review built from the achievement-test pages you uploaded.";$("#lessonTag").textContent="FINAL REVIEW"}
  else{const l=lessons[activeLesson];$("#lessonName").textContent=l.id+" · "+l.name;$("#lessonSub").textContent=l.sub;$("#lessonTag").textContent=l.tag}
- $("#progressFill").style.width=(completed.length/5*100)+"%";$("#progressText").textContent=completed.length+" of 5 lessons complete";
- $("#markDone").textContent=activeLesson===5?"Review complete ✓":(completed.includes(lessons[activeLesson].id)?"Completed ✓":(localStorage.getItem("saif-science-"+lessons[activeLesson].id+"-read")==="true"?"Read ✓":"I read ✓"));
- $("#markDone").disabled=activeLesson===5;
+ const done=lessons.filter(lesson=>lessonProgress(lesson).complete).length;
+ $("#progressFill").style.width=(done/lessons.length*100)+"%";$("#progressText").textContent=done+" of "+lessons.length+" lessons complete";
+ $("#markDone").textContent=activeLesson<0?"Select a lesson":activeLesson===5?"Test activity":(lessonProgress(lessons[activeLesson]).read?"Read ✓":"I read ✓");
+ $("#markDone").disabled=activeLesson<0||activeLesson===5;
 }
 function renderPartTabs(){
- document.querySelector(".section-tabs").style.display=activeLesson===5?"none":"grid";
+ document.querySelector(".section-tabs").style.display=activeLesson===-1||activeLesson===5?"none":"grid";
  document.querySelectorAll(".section-tab").forEach(b=>{b.classList.toggle("active",b.dataset.part===activePart);b.setAttribute("aria-selected",b.dataset.part===activePart?"true":"false")});
 }
 function explanationHTML(l){
@@ -386,6 +440,13 @@ function practiceHTML(qs){
 }
 function renderContent(){
  const target=$("#content");
+ if(activeLesson===-1){
+  target.innerHTML=overviewHTML();
+  target.querySelectorAll("[data-open-lesson]").forEach(button=>button.addEventListener("click",()=>{
+   activeLesson=Number(button.dataset.openLesson);activePart=activeLesson===5?"practice":"explain";renderAll();
+  }));
+  return;
+ }
  if(activeLesson===5){
   target.innerHTML=practiceHTML(testQuestions);
   target.querySelector(".panel-title p").textContent="Mixed achievement-test questions: multiple choice, fill in the blanks and written explanations.";
@@ -425,7 +486,14 @@ function renderContent(){
 }
 function renderAll(){renderNav();renderHeader();renderPartTabs();renderContent()}
 document.querySelectorAll(".section-tab").forEach(b=>b.addEventListener("click",()=>{activePart=b.dataset.part;renderPartTabs();renderContent()}));
-$("#markDone").addEventListener("click",()=>{if(activeLesson<5){const id=lessons[activeLesson].id;localStorage.setItem("saif-science-"+id+"-read","true");if(localStorage.getItem("saif-science-"+id+"-questions-submitted")==="true"&&!completed.includes(id)){completed.push(id);localStorage.setItem("saif-7k-forces-completed",JSON.stringify(completed));}renderAll()}});
+$("#showLessons").addEventListener("click",()=>{activeLesson=-1;activePart="explain";renderAll()});
+$("#markDone").addEventListener("click",()=>{if(activeLesson>=0&&activeLesson<5){
+ const id=lessons[activeLesson].id;
+ localStorage.setItem("saif-science-"+id+"-read","true");
+ lmsProgress.record("saif","lesson_read","science",id,[],true,0);
+ if(localStorage.getItem("saif-science-"+id+"-questions-submitted")==="true"&&!completed.includes(id)){completed.push(id);localStorage.setItem("saif-7k-forces-completed",JSON.stringify(completed));}
+ renderAll();
+}});
 renderAll();
 </script>
 <script>lmsProgress.guard(["saif"]);</script>
