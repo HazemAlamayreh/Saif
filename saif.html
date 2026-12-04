@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Saif's learning hub: choose Koala or Science.">
+<meta name="description" content="Saif’s Science learning hub.">
 <title>Saif | Choose a subject</title>
 <style>
 :root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db;--gold:#eea23b}
@@ -14,9 +14,9 @@ header b{font-size:18px}header small{display:block;color:var(--muted);font-size:
 .eyebrow{font-size:11px;letter-spacing:2px;color:#618574;font-weight:bold}
 h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:10px 0}
 p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:1fr;gap:20px}
 .card{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;min-height:260px;box-shadow:0 8px 28px #173c3608}
-.card.koala{border-top:4px solid var(--gold)}.card.science{border-top:4px solid var(--green)}
+.card.science{border-top:4px solid var(--green)}
 .icon{font-size:34px}.card h2{font-size:27px;margin:16px 0 5px}.card p{margin:0 0 22px}
 a.cta{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--green);color:white;padding:13px 16px;border-radius:11px;font-weight:bold}
 a.cta:hover{filter:brightness(.94)}.back{display:inline-block;margin:0 0 18px;color:var(--green);font-weight:bold;text-decoration:none}
@@ -26,10 +26,7 @@ footer{font-size:12px;color:var(--muted);margin-top:28px}
 <body><main>
 <a class="back" href="index.html">← Choose learner</a>
 <header><div><b>Saif’s Study Hub</b><small>CHOOSE YOUR SUBJECT</small></div></header>
-<section class="hero"><div class="eyebrow">WELCOME, SAIF</div><h1>What would you like to study?</h1><p>Your existing Koala study materials are together in one place. Science has its own separate space, ready for the new materials you’ll add.</p></section>
-<section class="cards" aria-label="Choose a subject">
-<article class="card koala"><div class="icon">🐨</div><h2>Koala</h2><p>All your existing Koala lessons, practice questions, simulations, progress tools and study resources in one place.</p><a class="cta" href="saif-koala.html">Open Koala →</a></article>
-<article class="card science"><div class="icon">🔬</div><h2>Science</h2><p>A separate space for your Science materials. We’ll add your new lessons, notes and practice exams here as you upload them.</p><a class="cta" href="saif-science.html">Open Science →</a></article>
-</section>
-<footer>Saif’s personal learning space · More subjects can be added here in the future.</footer>
+<section class="hero"><div class="eyebrow">WELCOME, SAIF</div><h1>Science</h1><p>Your Science lessons and practice materials.</p></section>
+<section class="cards" aria-label="Science"><article class="card science"><div class="icon">🔬</div><h2>Science</h2><p>A separate space for your Science materials. We’ll add your new lessons, notes and practice exams here as you upload them.</p><a class="cta" href="saif-science.html">Open Science →</a></article></section>
+<footer>Saif’s personal Science learning space.</footer>
 </main></body></html>
