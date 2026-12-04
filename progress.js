@@ -105,10 +105,35 @@
     }
   }
 
-  async function record(profile, kind, subject, activity, results, completed = true) {
+  async function record(profile, kind, subject, activity, results, completed = true, totalQuestions = null) {
+    const answerItems = Array.isArray(results)
+      ? results.filter(item => item && typeof item === 'object' && item.question)
+      : [];
+    const graded = answerItems.filter(item => typeof item.correct === 'boolean');
+    const firstTry = answerItems.filter(item =>
+      typeof item.firstAttemptCorrect === 'boolean' || typeof item.correct === 'boolean'
+    );
+    const firstTryCorrect = firstTry.filter(item =>
+      typeof item.firstAttemptCorrect === 'boolean' ? item.firstAttemptCorrect : item.correct
+    ).length;
+    const answeredCount = answerItems.filter(item =>
+      item.response !== undefined && item.response !== null && String(item.response).trim() !== ''
+    ).length;
+    const summary = {
+      __lmsSummary: true,
+      questionCount: Number.isFinite(Number(totalQuestions)) ? Number(totalQuestions) : answerItems.length,
+      answeredCount,
+      correctCount: graded.filter(item => item.correct === true).length,
+      wrongCount: graded.filter(item => item.correct === false).length,
+      gradedCount: graded.length,
+      firstTryCorrectCount: firstTryCorrect,
+      firstTryEvaluatedCount: firstTry.length,
+      firstTryWrongCount: firstTry.length - firstTryCorrect,
+      firstTryPercent: firstTry.length ? Math.round(firstTryCorrect / firstTry.length * 100) : null
+    };
     const row = {
       id: crypto.randomUUID(), learner: profile, kind, subject, activity,
-      answers: results, completed, happened_at: new Date().toISOString()
+      answers: [...answerItems, summary], completed, happened_at: new Date().toISOString()
     };
     try {
       const who = await ready;
