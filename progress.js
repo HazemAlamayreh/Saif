@@ -116,8 +116,9 @@
         notice('Sign in as the learner to sync this activity.');
         return;
       }
-      const key = online ? pendingKey() : localKey(profile);
+      const key = localKey(profile);
       localStorage.setItem(key + row.id, JSON.stringify(row));
+      if (online) localStorage.setItem(pendingKey() + row.id, JSON.stringify(row));
       window.dispatchEvent(new Event('lmsprogress'));
       if (online) flush();
     } catch {
