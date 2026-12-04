@@ -22,6 +22,8 @@ button{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px
 <article class="examcard"><h2>Sanad — Exam 2</h2><p class="muted">Grade 8 • Higher challenge, data and investigation skills</p><button class="primary" onclick="start('sanad2')">Start Exam 2</button></article>
 <article class="examcard"><h2>Saif — Exam 1</h2><p class="muted">Grade 6 • Challenge level, concepts and applications</p><button class="primary" onclick="start('saif1')">Start Exam 1</button></article>
 <article class="examcard"><h2>Saif — Exam 2</h2><p class="muted">Grade 6 • Higher challenge, everyday science contexts</p><button class="primary" onclick="start('saif2')">Start Exam 2</button></article>
+<article class="examcard"><h2>Saif — Speed & Distance 1</h2><p class="muted">Grade 6 • Physics and no-calculator calculations</p><button class="primary" onclick="start('saif3')">Start Exam 1</button></article>
+<article class="examcard"><h2>Saif — Speed & Distance 2</h2><p class="muted">Grade 6 • Multi-step problems and units</p><button class="primary" onclick="start('saif4')">Start Exam 2</button></article>
 </div></section>
 <section id="exam" class="card hidden"><a class="back" href="#" onclick="home();return false">← Exam selection</a><div class="top" style="margin-top:12px"><b id="who"></b><span id="count" class="muted"></span></div><div class="progress"><span id="bar"></span></div><div id="body"></div></section>
 </main>
@@ -115,6 +117,51 @@ saif2:[
 {q:"A student says heavier objects always sink in water. Which comparison shows why this statement is incomplete?",o:["A large wooden block may float while a small metal object sinks","Every metal object sinks regardless of its shape","All objects with equal mass must float at the same level","Water supports objects only when they are very light"],a:0,e:"Floating depends on density and upthrust, not mass alone. A large object can have a lower average density than water and float."},
 {q:"A student wants to improve the reliability of an investigation comparing paper towel absorbency. What should be done?",o:["Repeat each towel test several times and compare the results","Use a different water volume for each repeat","Choose the single result that supports the prediction","Change the towel size each time to test more conditions"],a:0,e:"Repeating each test helps identify unusual results and gives a more reliable comparison between towel types."}
 ]};
+
+banks.saif3=[
+["Maya walks 120 metres in 2 minutes. What is her average speed?",["60 metres per minute","40 metres per minute","122 metres per minute","240 metres per minute"],0,"120 ÷ 2 = 60 metres per minute."],
+["A scooter travels 5 metres each second for 6 seconds. How far does it travel?",["30 metres","11 metres","25 metres","36 metres"],0,"Distance = speed × time. 5 × 6 = 30 metres."],
+["A runner covers 400 metres in 100 seconds. What is the average speed?",["4 metres per second","5 metres per second","40 metres per second","300 metres per second"],0,"400 ÷ 100 = 4 metres per second."],
+["A bus leaves at 9:15 and arrives at 9:45. How long is the journey?",["30 minutes","20 minutes","35 minutes","45 minutes"],0,"From 9:15 to 9:45 is 30 minutes."],
+["A cyclist rides 3 kilometres in half an hour. What is the speed in kilometres per hour?",["6 kilometres per hour","3 kilometres per hour","1.5 kilometres per hour","9 kilometres per hour"],0,"3 km in half an hour is 6 km in one hour."],
+["A toy car moves 2 metres every second. How far does it travel in 8 seconds?",["16 metres","10 metres","12 metres","18 metres"],0,"2 × 8 = 16 metres."],
+["A student walks 150 metres in 3 minutes. What is the average speed?",["50 metres per minute","45 metres per minute","153 metres per minute","450 metres per minute"],0,"150 ÷ 3 = 50 metres per minute."],
+["Two cyclists ride for 10 minutes. One covers 2 km and the other 1 km. How do their average speeds compare?",["The first cyclist is twice as fast","The second cyclist is twice as fast","Both cyclists have equal speeds","The first cyclist is half as fast"],0,"They travel for the same time. Twice the distance means twice the average speed."],
+["A car travels 60 km in 1 hour. How far will it travel in 30 minutes at the same speed?",["30 kilometres","20 kilometres","40 kilometres","60 kilometres"],0,"30 minutes is half an hour, so it travels half of 60 km: 30 km."],
+["A train covers 90 km in 3 hours. What is its average speed?",["30 kilometres per hour","27 kilometres per hour","45 kilometres per hour","93 kilometres per hour"],0,"90 ÷ 3 = 30 km/h."],
+["A student records 2,000 metres. How many kilometres is this?",["2 kilometres","20 kilometres","200 kilometres","0.2 kilometres"],0,"1 kilometre = 1,000 metres, so 2,000 metres = 2 km."],
+["A football rolls 18 metres in 6 seconds. How far will it roll in 10 seconds at the same speed?",["30 metres","24 metres","36 metres","60 metres"],0,"18 ÷ 6 = 3 m/s. Then 3 × 10 = 30 metres."],
+["A journey takes 1 hour and 20 minutes. How many minutes is that?",["80 minutes","60 minutes","70 minutes","120 minutes"],0,"1 hour is 60 minutes. 60 + 20 = 80 minutes."],
+["A swimmer completes 4 lengths of a 25-metre pool. What distance does the swimmer cover?",["100 metres","75 metres","50 metres","125 metres"],0,"4 × 25 = 100 metres."],
+["A van travels 45 km in one hour and 45 km in the next hour. What is the total distance?",["90 kilometres","45 kilometres","80 kilometres","100 kilometres"],0,"45 + 45 = 90 kilometres."],
+["Why can a fast object sometimes travel a shorter distance than a slower object?",["It may move for a much shorter time","It must always have a smaller mass","It may have a larger surface area","It must always travel uphill"],0,"Distance depends on speed and time. A short travel time can mean a short distance even at high speed."],
+["A cyclist covers 12 km in 2 hours. How far does the cyclist travel in 1 hour at the same speed?",["6 kilometres","4 kilometres","10 kilometres","24 kilometres"],0,"12 ÷ 2 = 6 kilometres in one hour."],
+["A stopwatch starts at 35 seconds and stops at 55 seconds. How long did the activity take?",["20 seconds","15 seconds","25 seconds","90 seconds"],0,"55 − 35 = 20 seconds."],
+["A student walks 500 metres to school and 500 metres back. What is the total distance?",["1,000 metres","500 metres","750 metres","1,500 metres"],0,"500 + 500 = 1,000 metres."],
+["A car travels 100 metres in 20 seconds. What is its average speed?",["5 metres per second","20 metres per second","80 metres per second","120 metres per second"],0,"100 ÷ 20 = 5 metres per second."]
+].map(x=>({q:x[0],o:x[1],a:x[2],e:x[3]}));
+banks.saif4=[
+["A robot moves 4 metres every second. How far does it move in 7 seconds?",["28 metres","11 metres","24 metres","32 metres"],0,"4 × 7 = 28 metres."],
+["A girl cycles 24 metres in 6 seconds. What is her average speed?",["4 metres per second","6 metres per second","18 metres per second","30 metres per second"],0,"24 ÷ 6 = 4 metres per second."],
+["A car travels 3 km per minute for 5 minutes. What distance does it cover?",["15 kilometres","8 kilometres","12 kilometres","20 kilometres"],0,"3 × 5 = 15 kilometres."],
+["A trip starts at 8:40 and ends at 9:25. How long did it last?",["45 minutes","35 minutes","50 minutes","55 minutes"],0,"20 minutes to 9:00, then 25 more minutes. Total = 45 minutes."],
+["A runner completes 200 metres in 50 seconds. What is the average speed?",["4 metres per second","5 metres per second","10 metres per second","25 metres per second"],0,"200 ÷ 50 = 4 metres per second."],
+["A train travels 40 km in one hour. How far will it travel in 3 hours at the same speed?",["120 kilometres","80 kilometres","100 kilometres","160 kilometres"],0,"40 × 3 = 120 kilometres."],
+["A toy car travels 36 metres in 9 seconds. What is its average speed?",["4 metres per second","3 metres per second","9 metres per second","45 metres per second"],0,"36 ÷ 9 = 4 metres per second."],
+["A walk takes 90 minutes. How many hours and minutes is this?",["1 hour 30 minutes","1 hour 15 minutes","2 hours 30 minutes","90 hours"],0,"90 minutes = 60 minutes + 30 minutes = 1 hour 30 minutes."],
+["A cyclist travels 15 km in 3 hours. How far does the cyclist travel in 2 hours at the same speed?",["10 kilometres","8 kilometres","12 kilometres","18 kilometres"],0,"15 ÷ 3 = 5 km/h. In 2 hours: 5 × 2 = 10 km."],
+["A bus travels 20 km, stops, then travels another 15 km. What is the total distance?",["35 kilometres","5 kilometres","30 kilometres","40 kilometres"],0,"20 + 15 = 35 kilometres."],
+["A student walks 600 metres in 10 minutes. What is the average speed?",["60 metres per minute","6 metres per minute","610 metres per minute","6000 metres per minute"],0,"600 ÷ 10 = 60 metres per minute."],
+["A car travels 80 km in 2 hours. What is its average speed?",["40 kilometres per hour","20 kilometres per hour","60 kilometres per hour","160 kilometres per hour"],0,"80 ÷ 2 = 40 km/h."],
+["A timer starts at 12 seconds and stops at 47 seconds. What is the elapsed time?",["35 seconds","25 seconds","45 seconds","59 seconds"],0,"47 − 12 = 35 seconds."],
+["A student changes 3 kilometres into metres. Which value is correct?",["3,000 metres","300 metres","30 metres","30,000 metres"],0,"3 × 1,000 = 3,000 metres."],
+["Two friends walk for 5 minutes. Adam walks 300 metres and Sami 250 metres. Who has the greater average speed?",["Adam, because he covers more distance in the same time","Sami, because he covers less distance in the same time","They have equal speeds because the time is equal","There is not enough information to compare their speeds"],0,"For the same time, the person covering more distance has the greater average speed."],
+["A ball rolls 5 metres in 1 second. How far does it roll in 4 seconds at the same speed?",["20 metres","9 metres","15 metres","25 metres"],0,"5 × 4 = 20 metres."],
+["A journey is 2 km long. A student has walked 750 metres. How much farther is left?",["1,250 metres","1,150 metres","1,350 metres","1,750 metres"],0,"2 km = 2,000 m. 2,000 − 750 = 1,250 metres."],
+["A cyclist rides 10 km in 30 minutes. What is the average speed in km/h?",["20 kilometres per hour","10 kilometres per hour","15 kilometres per hour","30 kilometres per hour"],0,"30 minutes is half an hour. 10 km in half an hour equals 20 km in one hour."],
+["A car moves 50 metres in 10 seconds. How far will it travel in 5 seconds at the same speed?",["25 metres","10 metres","20 metres","30 metres"],0,"50 ÷ 10 = 5 m/s. In 5 seconds: 5 × 5 = 25 metres."],
+["Route A is 900 metres. Route B is 1 kilometre. Which is shorter and by how much?",["Route A is shorter by 100 metres","Route B is shorter by 100 metres","Route A is shorter by 10 metres","Both routes have the same length"],0,"1 km = 1,000 m. 1,000 − 900 = 100 m, so Route A is shorter."]
+].map(x=>({q:x[0],o:x[1],a:x[2],e:x[3]}));
 // Rotate answer choices so the correct option is not always in the same position.
 Object.entries(banks).forEach(([id,questions])=>questions.forEach((q,i)=>{
   const shift=(i*3 + id.length)%4;
