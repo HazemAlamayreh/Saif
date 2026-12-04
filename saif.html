@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Saif’s Science learning hub.">
+<meta name="description" content="Saif’s Science learning hub."><script src="progress-config.js"></script><script src="progress.js"></script>
 <title>Saif | Choose a subject</title>
 <style>
 :root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db;--gold:#eea23b}
@@ -17,7 +17,7 @@ p{color:var(--muted)}
 .cards{display:grid;grid-template-columns:1fr;gap:20px}
 .card{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;min-height:260px;box-shadow:0 8px 28px #173c3608}
 .card.science{border-top:4px solid var(--green)}
-.icon{font-size:34px}.card h2{font-size:27px;margin:16px 0 5px}.card p{margin:0 0 22px}
+.icon{font-size:34px}.card h2{font-size:27px;margin:16px 0 5px}.card p{margin:0 0 22px}.hub-progress{font-size:12px;color:var(--muted);margin-top:auto!important;margin-bottom:14px!important}.hub-track{height:7px;background:#e8eee7;border-radius:10px;overflow:hidden;margin-top:6px}.hub-track i{display:block;height:100%;background:var(--green)}
 a.cta{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--green);color:white;padding:13px 16px;border-radius:11px;font-weight:bold}
 a.cta:hover{filter:brightness(.94)}.back{display:inline-block;margin:0 0 18px;color:var(--green);font-weight:bold;text-decoration:none}
 footer{font-size:12px;color:var(--muted);margin-top:28px}
@@ -27,6 +27,25 @@ footer{font-size:12px;color:var(--muted);margin-top:28px}
 <a class="back" href="index.html">← Choose learner</a>
 <header><div><b>Saif’s Study Hub</b><small>CHOOSE YOUR SUBJECT</small></div></header>
 <section class="hero"><div class="eyebrow">WELCOME, SAIF</div><h1>Science</h1><p>Your Science lessons and practice materials.</p></section>
-<section class="cards" aria-label="Science"><article class="card science"><div class="icon">🔬</div><h2>Science</h2><p>A separate space for your Science materials. We’ll add your new lessons, notes and practice exams here as you upload them.</p><a class="cta" href="saif-science.html">Open Science →</a></article></section>
+<section class="cards" aria-label="Science"><article class="card science"><div class="icon">🔬</div><h2>Science</h2><p>A separate space for your Science materials. We’ll add your new lessons, notes and practice exams here as you upload them.</p><div class="hub-progress" id="science-progress">Loading your lesson progress…</div><a class="cta" href="saif-science.html">Open Science →</a></article></section>
 <footer>Saif’s personal Science learning space.</footer>
-</main></body></html>
+</main><script>
+async function renderSaifHubProgress(){
+ const host=document.getElementById('science-progress');
+ try{
+  const rows=await lmsProgress.load('saif');
+  const ids=['7Ka','7Kb','7Kc','7Kd','7Ke'];
+  let done=0,partial=0;
+  ids.forEach(id=>{
+   const read=rows.some(x=>x.kind==='lesson_read'&&x.subject==='science'&&x.activity===id);
+   const attempts=rows.filter(x=>x.kind==='assignment'&&x.subject==='science'&&x.activity===id+'-practice').sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at));
+   const submitted=Boolean(attempts[0]?.completed);
+   if(read&&submitted)done++;
+   else if(read||attempts.length)partial++;
+  });
+  const percent=Math.round(done/ids.length*100);
+  host.innerHTML='<b>'+done+' of '+ids.length+' lessons completed · '+percent+'%</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(ids.length-done)+' not completed yet'+(partial?' · '+partial+' in progress':'')+'</span>';
+ }catch(e){host.textContent='Your lesson progress will appear after sign-in.';}
+}
+lmsProgress.guard(['saif']);renderSaifHubProgress();
+</script></body></html>
