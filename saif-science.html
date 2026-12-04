@@ -373,7 +373,7 @@ function lessonProgress(lesson){
  const submitted=localSubmitted||Boolean(activity?.completed);
  const answered=Math.max(localAnswered,summary.answeredCount||0);
  const questionPct=lesson.practice.length?Math.round(answered/lesson.practice.length*100):0;
- const percent=Math.min(100,Math.round((read?50:0)+(submitted?50:questionPct/2)));
+ const percent=submitted&&read?100:Math.min(99,Math.round((read?50:0)+(submitted?50:questionPct/2)));
  return {read,submitted,answered,total:lesson.practice.length,percent,complete:read&&submitted};
 }
 function overviewHTML(){
@@ -384,7 +384,7 @@ function overviewHTML(){
  }).join("");
  const testKey="saif-science-achievement-test",testData=JSON.parse(localStorage.getItem(testKey+"-answers")||"{}");
  const testAnswered=Object.values(testData).filter(item=>item?.latest).length,testSubmitted=localStorage.getItem(testKey+"-questions-submitted")==="true";
- const testPct=Math.round(testAnswered/testQuestions.length*100);
+ const testPct=Math.min(99,Math.round(testAnswered/testQuestions.length*100));
  return '<div class="catalog-heading"><h3>Assigned Science lessons</h3><p>Choose a lesson to continue. Each card shows its current progress.</p></div><div class="lesson-grid">'+cards+
  '<article class="lesson-card"><span class="lesson-code">FINAL REVIEW</span><h3>Achievement Test</h3><p>Mixed questions covering the 7K Forces unit.</p><div class="lesson-progress"><i style="width:'+(testSubmitted?100:testPct)+'%"></i></div><div class="lesson-stats">'+(testSubmitted?100:testPct)+'% · '+testAnswered+'/'+testQuestions.length+' questions answered · '+(testSubmitted?"Submitted":"Not submitted")+'</div><button type="button" data-open-lesson="5">Open test →</button></article></div>';
 }
