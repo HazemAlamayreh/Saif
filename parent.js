@@ -54,10 +54,10 @@ function summarize(subject, config) {
   }
   const topics = new Map((config.topics ?? []).map(topic => [topic, {correct: 0, wrong: 0, skipped: 0}]));
   for (const assignment of latestAssignments.values()) {
-    for (const answer of assignment.answers) {
-      if (!Array.isArray(answer) || typeof answer[0] !== 'string') continue;
-      const [topic, correct] = answer;
-      if (correct !== true && correct !== false && correct !== null) continue;
+    for (const answer of assignment.answers || []) {
+      const topic = Array.isArray(answer) ? answer[0] : answer?.topic;
+      const correct = Array.isArray(answer) ? answer[1] : answer?.correct;
+      if (typeof topic !== 'string' || (correct !== true && correct !== false && correct !== null)) continue;
       if (!topics.has(topic)) topics.set(topic, {correct: 0, wrong: 0, skipped: 0});
       topics.get(topic)[correct === true ? 'correct' : correct === false ? 'wrong' : 'skipped']++;
     }
@@ -65,6 +65,7 @@ function summarize(subject, config) {
   return {
     lessons: [...latestLessons.values()].filter(Boolean).length,
     assignments: latestAssignments.size,
+    totalAssignments: new Set(sorted.filter(event => event.kind === 'assignment').map(event => event.activity)).size,
     started: [...started].filter(id => !latestAssignments.has(id)).length,
     topics
   };
@@ -91,20 +92,43 @@ function topicTable(topics) {
     <small>Uses the latest completed attempt per assignment. A topic needs at least 3 answers for a signal. Strength: 80% or higher. Needs review: below 70%.</small>`;
 }
 
+function answerDetails(event) {
+  const entries = (event.answers || []).filter(item => item && !Array.isArray(item) && typeof item === 'object' && item.question);
+  if (!entries.length) return '';
+  return `<div class="answer-list">${entries.map((item, i) => {
+    const status = item.status || (item.correct === true ? 'Correct' : item.correct === false ? 'Incorrect' : 'Submitted · review written answer');
+    return `<article class="answer-card">
+      <p><b>Q${i + 1}. ${esc(item.question)}</b></p>
+      <p><b>Saif's answer:</b> ${esc(item.response || '—')}</p>
+      <p><b>Expected answer:</b> ${esc(item.expected || '—')}</p>
+      ${item.explanation ? `<p><b>Explanation:</b> ${esc(item.explanation)}</p>` : ''}
+      <small>${esc(status)}${item.questionType ? ' · ' + esc(item.questionType) : ''}</small>
+    </article>`;
+  }).join('')}</div>`;
+}
+
 function render() {
   const host = $('#subjects');
   const previouslyOpen = new Set([...host.querySelectorAll('details[open]')].map(item => item.dataset.subject));
   const preserve = shownProfile === selected;
   shownProfile = selected;
-  host.innerHTML = Object.entries(subjects[selected]).map(([subject, config], i) => {
+  const allSubjects = new Set([...Object.keys(subjects[selected]), ...acts.filter(event => event.kind === 'assignment').map(event => event.subject)]);
+  host.innerHTML = [...allSubjects].map((subject, i) => {
+    const config = subjects[selected][subject] || {title: subject.replace(/-/g, ' ').replace(/\\b\\w/g, c => c.toUpperCase()), assignmentIds: []};
     const summary = summarize(subject, config);
     const open = preserve ? previouslyOpen.has(subject) : i === 0;
-    return `<details class="subject" data-subject="${subject}" ${open ? 'open' : ''}>
-      <summary>${config.title}<span class="total">${summary.assignments}/${config.assignmentIds.length} assignments complete</span></summary>
-      ${config.lessons ? `<p>${summary.lessons}/${config.lessons.length} lessons complete</p>` : ''}
-      ${summary.started ? `<p>${summary.started} started and awaiting submission.</p>` : ''}
-      ${summary.assignments ? '' : '<p>No new assignments have been submitted for this subject yet.</p>'}
-      ${topicTable(summary.topics)}</details>`;
+    const attempts = acts.filter(event => event.subject === subject && event.kind === 'assignment')
+      .sort((a, b) => b.happened_at.localeCompare(a.happened_at));
+    const detailed = attempts.filter(event => (event.answers || []).some(item => item && !Array.isArray(item) && typeof item === 'object' && item.question));
+    return `<details class="subject" data-subject="${esc(subject)}" ${open ? 'open' : ''}>
+      <summary>${esc(config.title)}<span class="total">${summary.assignments} activities completed</span></summary>
+      ${summary.lessons || config.lessons ? `<p>${summary.lessons} lesson completions recorded</p>` : ''}
+      ${summary.started ? `<p>${summary.started} activities started and awaiting completion.</p>` : ''}
+      ${summary.assignments ? '' : '<p>No submitted activities yet.</p>'}
+      ${topicTable(summary.topics)}
+      <h3>Submitted answers (${detailed.length} submissions)</h3>
+      ${detailed.length ? detailed.map(event => `<details class="attempt"><summary>${esc(event.activity)} · ${new Intl.DateTimeFormat('en-GB', {dateStyle:'medium', timeStyle:'short', timeZone:'Asia/Amman'}).format(new Date(event.happened_at))} Jordan</summary>${answerDetails(event)}</details>`).join('') : '<p>No question-level answer details have been submitted for this subject yet. New activities appear here when their pages save answer details.</p>'}
+    </details>`;
   }).join('');
 }
 
