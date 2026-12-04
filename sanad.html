@@ -32,8 +32,14 @@ async function renderSanadHubProgress(){
   const rows=await lmsProgress.load('sanad');
   const levels=['simple','medium','advanced'];
   const latest=levels.map(level=>rows.filter(x=>x.kind==='assignment'&&x.subject==='math'&&x.activity===level).sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at))[0]);
-  const done=latest.filter(x=>x?.completed).length,percent=Math.round(done/levels.length*100);
-  host.innerHTML='<b>'+done+' of '+levels.length+' exam levels completed · '+percent+'%</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(levels.length-done)+' not completed yet</span>';
+  let progressSum=0;
+  latest.forEach(row=>{
+   const summary=(row?.answers||[]).find(x=>x&&x.__lmsSummary)||{};
+   const pct=summary.questionCount?Math.round((summary.answeredCount||0)/summary.questionCount*100):0;
+   progressSum+=row?.completed?100:pct;
+  });
+  const done=latest.filter(x=>x?.completed).length,percent=Math.round(progressSum/levels.length);
+  host.innerHTML='<b>'+done+' of '+levels.length+' exam levels completed · '+percent+'% average progress</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(levels.length-done)+' not completed yet</span>';
  }catch(e){host.textContent='Your exam progress will appear after sign-in.';}
 }
 lmsProgress.guard(["sanad"]);renderSanadHubProgress();
