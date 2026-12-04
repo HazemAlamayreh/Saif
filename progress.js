@@ -9,6 +9,8 @@
   let session = null;
   let role = null;
   let socket;
+  let authStorage;
+  let authStorageKey;
   let sending = false;
 
   function read(prefix) {
@@ -42,7 +44,16 @@
 
   async function initialize() {
     const {createClient} = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');
-    socket = createClient(config.url, config.publishableKey);
+    authStorageKey = 'sb-' + new URL(config.url).hostname.split('.')[0] + '-auth-token';
+    authStorage = sessionStorage.getItem(authStorageKey) ? sessionStorage : localStorage;
+    socket = createClient(config.url, config.publishableKey, {auth: {
+      storageKey: authStorageKey,
+      storage: {
+        getItem: key => authStorage.getItem(key),
+        setItem: (key, value) => authStorage.setItem(key, value),
+        removeItem: key => authStorage.removeItem(key)
+      }
+    }});
     const auth = await socket.auth.getSession();
     if (auth.error) throw auth.error;
     session = auth.data.session;
@@ -132,6 +143,9 @@
       location.assign('index.html');
     });
     document.body.append(link);
+    for (const home of document.querySelectorAll('a[href="index.html"]')) {
+      home.href = 'index.html?choose=1';
+    }
   }
 
   async function guard(profiles) {
@@ -160,14 +174,23 @@
       dialog.querySelector('h2').textContent = 'Sign in as ' + names[profile];
       message.textContent = '';
       form.reset();
+      form.elements.remember.checked = profile !== 'parent';
       if (!dialog.open) dialog.showModal();
     }
-    const startRole = new URLSearchParams(location.search).get('profile');
+    const params = new URLSearchParams(location.search);
+    const startRole = params.get('profile');
+    const currentRole = await ready.catch(() => null);
+    if (validRoles.includes(currentRole) && (
+      startRole === currentRole || (!startRole && !params.has('choose'))
+    )) {
+      location.replace(routes[currentRole]);
+      return;
+    }
     for (const link of document.querySelectorAll('[data-lms-profile]')) {
       link.addEventListener('click', async event => {
         event.preventDefault();
         const profile = link.dataset.lmsProfile;
-        if (await ready.catch(() => null) === profile) location.assign(link.href);
+        if (currentRole === profile) location.assign(link.href);
         else pick(profile, link.href);
       });
     }
@@ -176,27 +199,34 @@
       event.preventDefault();
       const submit = form.querySelector('[type="submit"]');
       submit.disabled = true;
+      const previousStorage = authStorage;
+      const target = selected;
       try {
         await ready;
         const email = form.elements.email.value.trim();
         const password = form.elements.password.value;
+        authStorage = form.elements.remember.checked ? localStorage : sessionStorage;
         const {data, error} = await socket.auth.signInWithPassword({email, password});
+        form.elements.password.value = '';
         if (error) throw error;
         const access = await socket.from('family_lms_access').select('profile').eq('user_id', data.user.id).maybeSingle();
-        if (access.error || access.data?.profile !== selected.profile) {
+        if (access.error || access.data?.profile !== target.profile) {
           await socket.auth.signOut({scope: 'local'});
-          message.textContent = 'This account does not have access to ' + names[selected.profile] + '.';
+          message.textContent = 'This account does not have access to ' + names[target.profile] + '.';
+          authStorage = previousStorage;
           return;
         }
-        location.assign(selected.destination);
+        if (authStorage !== previousStorage) previousStorage.removeItem(authStorageKey);
+        location.assign(target.destination);
       } catch {
+        authStorage = previousStorage;
         message.textContent = 'Sign-in failed. Check the email, password and connection.';
       } finally {
         submit.disabled = false;
       }
     });
     dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
-    if (await ready.catch(() => null)) signOutButton();
+    if (currentRole) signOutButton();
   }
 
   window.lmsProgress = {online, ready, record, load, guard, chooser};

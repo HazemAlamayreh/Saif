@@ -7,6 +7,7 @@ for(const name of ['saif','sanad']){try{const s=JSON.parse(localStorage.getItem(
   <h2>Sign in</h2><form style="display:grid;gap:.75rem">
     <label>Email <input type="email" name="email" autocomplete="username" required></label>
     <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
+    <label><input type="checkbox" name="remember" checked> Keep me signed in on this browser</label>
     <div><button type="submit">Sign in</button> <button type="button" data-close>Cancel</button></div>
     <p role="status"></p>
   </form>
