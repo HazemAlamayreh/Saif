@@ -8,7 +8,7 @@ let revision = 0, acts = [];
 function wrong(item) { return item && !Array.isArray(item) && typeof item === 'object' && item.question && item.correct === false; }
 function render() {
  const host=$('#subjects'), wasOpen=new Set([...host.querySelectorAll('details[open]')].map(x=>x.dataset.subject));
- const subjects=[...new Set(acts.filter(x=>x.kind==='assignment').map(x=>x.subject))];
+ const subjects=[...new Set(acts.filter(x=>x.kind==='assignment' && x.subject!=='science-language' && (x.answers||[]).some(wrong)).map(x=>x.subject))];
  host.innerHTML=subjects.map((subject,i)=>{
   const attempts=acts.filter(e=>e.subject===subject&&e.kind==='assignment'&&(e.answers||[]).some(wrong)).sort((a,b)=>b.happened_at.localeCompare(a.happened_at));
   const count=attempts.reduce((n,e)=>n+e.answers.filter(wrong).length,0);
