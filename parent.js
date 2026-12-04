@@ -6,22 +6,7 @@ const sharedView = ['saif','sanad'].includes(requestedLearner);
 let selected = sharedView ? requestedLearner : 'saif';
 let revision = 0, acts = [];
 
-const ASSIGNED = {
- saif: [
-  {subject:'science',activity:'7Ka-practice',read:'7Ka',title:'7Ka · Different Forces'},
-  {subject:'science',activity:'7Kb-practice',read:'7Kb',title:'7Kb · Springs'},
-  {subject:'science',activity:'7Kc-practice',read:'7Kc',title:'7Kc · Friction'},
-  {subject:'science',activity:'7Kd-practice',read:'7Kd',title:'7Kd · Pressure'},
-  {subject:'science',activity:'7Ke-practice',read:'7Ke',title:'7Ke · Balanced and Unbalanced Forces'},
-  {subject:'science',activity:'achievement-test',read:null,title:'Achievement Test'}
- ],
- sanad: [
-  {subject:'math',activity:'simple',read:null,title:'Simple'},
-  {subject:'math',activity:'medium',read:null,title:'Medium'},
-  {subject:'math',activity:'advanced',read:null,title:'Advanced'}
- ]
-};
-function isQuestion(item) {
+// Assigned activities are defined in lms-catalog.js so student and admin pages share one source.\nfunction isQuestion(item) {
  return item && !item.__lmsSummary && typeof item === 'object' && Boolean(item.question);
 }
 function answersOf(entry) {
@@ -62,11 +47,11 @@ function progressFor(item,assignment,read){
  return {percent,total,answered,read:Boolean(read),submitted:Boolean(assignment?.completed),summary};
 }
 function buildActivityRows(){
- const assignments=latestBy(acts.filter(x=>x.kind==='assignment'),x=>x.subject+'|'+x.activity);
- const reads=latestBy(acts.filter(x=>x.kind==='lesson_read'),x=>x.subject+'|'+x.activity);
+ const assignments=latestBy(acts.filter(x=>x.kind==='assignment'&&x.subject!=='science-language'),x=>x.subject+'|'+x.activity);
+ const reads=latestBy(acts.filter(x=>x.kind==='lesson_read'&&x.subject!=='science-language'),x=>x.subject+'|'+x.activity);
  const assignmentMap=new Map(assignments.map(x=>[x.subject+'|'+x.activity,x]));
  const readMap=new Map(reads.map(x=>[x.subject+'|'+x.activity,x]));
- const definitions=ASSIGNED[selected]||[];
+ const definitions=(window.lmsCatalog?.[selected]||[]).filter(x=>x.subject!=='science-language');
  const rows=definitions.map(item=>{
   const assignment=assignmentMap.get(item.subject+'|'+item.activity)||null;
   const read=item.read?readMap.get(item.subject+'|'+item.read)||null:null;
