@@ -160,7 +160,13 @@
         .eq('learner', profile).order('happened_at').order('id').range(start, start + 499);
       if (error) throw error;
       all.push(...data);
-      if (data.length < 500) return all;
+      if (data.length < 500) {
+        const merged = new Map();
+        for (const row of [...all, ...read(localKey(profile))]) merged.set(row.id, row);
+        return [...merged.values()].sort((a,b) =>
+          String(a.happened_at || '').localeCompare(String(b.happened_at || ''))
+        );
+      }
     }
   }
 
