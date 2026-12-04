@@ -78,7 +78,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:25px 10px 12p
   <div class="section-tabs" role="tablist" aria-label="Lesson parts">
     <button class="section-tab active" data-part="explain" role="tab" aria-selected="true">1 · Explanation & examples<span>Simple ideas + everyday examples</span></button>
     <button class="section-tab" data-part="source" role="tab" aria-selected="false">2 · Lesson questions<span>Workbook-based questions + model answers</span></button>
-    <button class="section-tab" data-part="practice" role="tab" aria-selected="false">3 · Extra practice<span>New questions to test deeper understanding</span></button>
+    <button class="section-tab" data-part="practice" role="tab" aria-selected="false">3 · Advanced practice<span>Higher-order reasoning + multi-step questions</span></button>
   </div>
   <section class="panel" id="content" aria-live="polite"></section>
   <footer>Saif's personal Science space · Original-book lesson order · Progress is saved in this browser</footer>
@@ -117,13 +117,13 @@ const lessons = [
   ["Give one way a person's mass can change, and explain what happens to their weight.","A person's mass can change by gaining or losing matter. Their weight changes too because weight depends on mass as well as gravity."]
  ],
  practice:[
-  {q:"A football is moving to the left. A player kicks it so it moves to the right. What has the force changed?",o:["Its mass","Its direction","Its material","Its temperature"],a:1,e:"The kick changes the direction of the moving ball."},
-  {q:"Which is a non-contact force?",o:["Friction","Water resistance","Gravity","Upthrust"],a:2,e:"Gravity acts without objects needing to touch."},
-  {q:"A student squeezes modelling clay. Which effect of a force is shown?",o:["A change in shape","A change in mass","A change in gravity","A change in material"],a:0,e:"The push changes the clay's shape."},
-  {q:"A bag has a mass of 6 kg. Using 10 N/kg, what is its weight on Earth?",o:["6 N","16 N","60 N","600 N"],a:2,e:"Weight = mass × 10 = 6 × 10 = 60 N."},
-  {q:"Which statement is correct?",o:["Mass is measured in newtons","Weight is measured in kilograms","Weight is a force","Mass changes on the Moon"],a:2,e:"Weight is the force of gravity and is measured in newtons."},
-  {q:"A magnet attracts a paper clip from a short distance. Which force is acting?",o:["Air resistance","Magnetism","Friction","Upthrust"],a:1,e:"Magnetism can act across a distance."}
- ]
+{q:"A student says a 5 kg object has a weight of 5 N. Correct the statement.",o:["Mass is 5 kg; weight is about 50 N on Earth.","Mass is 50 kg; weight is 5 N.","Both are measured in kg.","Both are measured in N."],a:0,e:"Mass is measured in kg. Weight is gravitational force: 5 × 10 = 50 N."},
+{q:"A 12 N force acts right and 7 N acts left. What can be concluded?",o:["The resultant is 5 N right.","The resultant is 5 N left.","The forces balance.","The object's mass is 5 kg."],a:0,e:"12 − 7 = 5 N to the right; the larger force determines the direction."},
+{q:"A 3 kg object moves to a place where gravity is weaker. What changes?",o:["Mass only","Weight only","Both mass and weight","Neither"],a:1,e:"Mass remains the same; weight decreases because gravity is weaker."},
+{q:"A rubbed balloon attracts paper without touching it. Which force explains this?",o:["Static electricity","Upthrust","Water resistance","Weight"],a:0,e:"Rubbing can produce static electricity, a non-contact force."},
+{q:"A force changes a moving ball's direction but not its mass. What does this demonstrate?",o:["A force can change direction without changing mass.","A force must change shape.","Forces act only on stationary objects.","The ball gains matter."],a:0,e:"Changing direction is an effect of a force; mass need not change."},
+{q:"A 7 kg object is on Earth. A student writes its weight as 70 kg. Identify the error.",o:["The number is right but the unit should be N.","The weight is 7 N.","The weight is 700 N.","The mass is 70 kg."],a:0,e:"7 × 10 = 70, and weight is measured in newtons, not kilograms."}
+]
 },
 {
  id:"7Kb",name:"Springs",sub:"Stretching, compression, elastic and plastic materials, force meters and Hooke's law.",tag:"LESSON 2 OF 5",
@@ -152,13 +152,13 @@ const lessons = [
   ["How can a student make spring results more reliable?","Repeat each measurement or the whole test, then compare the results and calculate a mean where appropriate."]
  ],
  practice:[
-  {q:"A spring is 12 cm long before a weight is added and 17 cm long afterwards. What is the extension?",o:["5 cm","12 cm","17 cm","29 cm"],a:0,e:"Extension = 17 − 12 = 5 cm."},
-  {q:"A spring extends 0.8 cm for every 1 N. What extension would you expect at 4 N if it stays proportional?",o:["1.2 cm","2.4 cm","3.2 cm","4.8 cm"],a:2,e:"4 × 0.8 = 3.2 cm."},
-  {q:"Which material is best described as plastic?",o:["A spring that returns to its length","Clay that keeps its new shape","A rubber band returning after release","A ruler that does not bend"],a:1,e:"Plastic materials do not return to their original shape after the force is removed."},
-  {q:"A graph of extension against force is straight at first and then curves. What has happened?",o:["The mass has disappeared","The spring has reached its limit of proportionality","Gravity has stopped","The force is zero"],a:1,e:"The extension is no longer proportional to force after the limit of proportionality."},
-  {q:"A spring is stretched too far and stays longer after the weight is removed. What does this show?",o:["It stayed within its elastic limit","It passed its elastic limit","Its mass increased","Its weight became zero"],a:1,e:"It no longer returns to its original length, so it was stretched beyond its elastic limit."},
-  {q:"Which is the best way to improve reliability?",o:["Use only one reading","Change the spring each time","Repeat readings and compare them","Ignore unusual results without checking"],a:2,e:"Repeating measurements helps identify variation and makes the result more reliable."}
- ],
+{q:"A spring is 10 cm long. At 2 N its length is 11.2 cm and at 4 N it is 12.4 cm. Predict its length at 6 N if proportional.",o:["12.8 cm","13.0 cm","13.6 cm","14.8 cm"],a:2,e:"Each 2 N adds 1.2 cm extension. At 6 N extension is 3.6 cm; length = 10 + 3.6 = 13.6 cm."},
+{q:"A spring extends 1, 2, 3 and 4 cm at 1, 2, 3 and 4 N. At 5 N it extends 6.2 cm. What should be investigated?",o:["The 5 N result as a possible anomalous result","The spring's mass","The ruler's colour","The force unit"],a:0,e:"The pattern predicts 5 cm at 5 N. The 6.2 cm result does not fit and should be repeated and investigated."},
+{q:"Why does a force meter stop extending when a load remains attached?",o:["The spring's upward force balances the load's weight.","The load loses its weight.","The spring stops exerting force.","Gravity switches off."],a:0,e:"As the spring stretches, its upward force increases until it equals the downward weight."},
+{q:"A spring remains longer after the load is removed. What does this suggest?",o:["It was stretched beyond its elastic limit.","It stayed within its original length.","It became heavier.","Its extension was zero."],a:0,e:"Beyond the elastic limit, a spring may not return to its original length."},
+{q:"Original length is 8.5 cm and loaded length is 13 cm. A student reports extension 13 cm. Correct it.",o:["4.5 cm","8.5 cm","21.5 cm","13.5 cm"],a:0,e:"Extension = 13 − 8.5 = 4.5 cm."},
+{q:"Which method fairly tests how force affects one spring's extension?",o:["Use the same spring, add known loads in steps and measure each extension.","Change the spring for every reading.","Change the ruler every time.","Take only one final reading."],a:0,e:"Keep the same spring and measure extension at known force intervals. Repeat readings to improve reliability."}
+],
  dataTable:[["Force (N)","Extension (cm)"],["0","0.0"],["1","0.6"],["2","1.2"],["3","1.8"],["4","2.7*"],["5","3.0"],["6","3.6"]]
 },
 {
@@ -186,13 +186,13 @@ const lessons = [
   ["Why do car tyres need tread?","Tread helps water escape from underneath the tyre so the tyre can keep better contact and grip with the road."]
  ],
  practice:[
-  {q:"A student wants a box to slide more easily across a floor. Which change would help?",o:["Make the surfaces rougher","Add a suitable lubricant where safe","Add sandpaper","Increase rubbing"],a:1,e:"A lubricant reduces friction between moving surfaces."},
-  {q:"Why do bicycle brakes need friction?",o:["To make the bicycle faster","To slow the wheel down","To reduce the bicycle's mass","To increase air resistance"],a:1,e:"Brake pads create friction against the wheel or disc to slow it down."},
-  {q:"A cyclist rides through water. What is water resistance?",o:["A non-contact force","A type of friction from water","A magnetic force","The cyclist's weight"],a:1,e:"Water resistance acts against movement through water."},
-  {q:"Why is oil dangerous on brake pads?",o:["It makes friction too large","It removes gravity","It reduces the friction needed for braking","It increases the tyre area"],a:2,e:"Brakes need friction. Oil reduces friction between the brake surfaces."},
-  {q:"Which feature helps a racing cyclist reduce air resistance?",o:["A rough, wide shape","A streamlined position","Loose material flapping in the wind","A larger frontal area"],a:1,e:"A streamlined position reduces the area and shape effects that create air resistance."},
-  {q:"A tyre has worn smooth. Why can this be risky in rain?",o:["It makes water escape better","It can reduce grip because water may remain between the tyre and road","It increases the car's mass","It removes gravity"],a:1,e:"Tread helps water escape. Worn smooth tyres may have less grip on wet roads."}
- ]
+{q:"A bicycle chain needs less friction, but its brakes need grip. Where should oil be used?",o:["On the chain, never on brake contact surfaces.","On both chain and brake pads.","On the tyre tread.","On the road."],a:0,e:"Oil reduces unwanted friction in the chain. Brakes need friction to work."},
+{q:"Why is a worn smooth tyre more likely to skid on a wet road?",o:["It cannot channel water away as effectively, reducing grip.","It has greater mass.","It removes gravity.","It increases tyre tread."],a:0,e:"Tread helps water escape from beneath the tyre. Water can reduce friction."},
+{q:"A swimmer wants to reduce water resistance. Which design is best?",o:["A smooth streamlined shape","A rough wide shape","A shape with many protrusions","A larger frontal area"],a:0,e:"A streamlined shape helps water flow around the swimmer and reduces resistance."},
+{q:"Evaluate: “Friction is always harmful and should be removed completely.”",o:["False: friction is useful for grip and braking, although it can cause wear and heating.","True: friction has no useful effects.","True: friction is non-contact.","False: friction only occurs in water."],a:0,e:"Friction helps shoes and tyres grip and allows brakes to work. Unwanted friction can cause wear and heat."},
+{q:"Which two changes would reduce friction between moving solid surfaces?",o:["Smoother surfaces and suitable lubrication","Rougher surfaces and more force","Sandpaper and rubber","More rubbing and a rough coating"],a:0,e:"Smoother surfaces and lubricants such as oil or grease reduce friction."},
+{q:"Why does streamlining matter for a vehicle travelling quickly through air?",o:["It reduces air resistance.","It reduces gravity.","It increases tyre friction.","It changes the vehicle's mass."],a:0,e:"Air resistance is a resistive friction force. A streamlined shape reduces it."}
+]
 },
 {
  id:"7Kd",name:"Pressure",sub:"How force and area affect pressure, with formulas, units and worked calculations.",tag:"LESSON 4 OF 5",
@@ -222,13 +222,13 @@ const lessons = [
   ["Calculate the area when a 500 N force produces 25 N/m².","A = F ÷ P = 500 ÷ 25 = 20 m²."]
  ],
  practice:[
-  {q:"A force of 40 N acts over an area of 2 m². What is the pressure?",o:["10 Pa","20 Pa","42 Pa","80 Pa"],a:1,e:"P = F ÷ A = 40 ÷ 2 = 20 N/m² = 20 Pa."},
-  {q:"A force of 60 N produces a pressure of 15 Pa. What area is used?",o:["4 m²","45 m²","75 m²","900 m²"],a:0,e:"A = F ÷ P = 60 ÷ 15 = 4 m²."},
-  {q:"A pressure of 200 Pa acts over 3 m². What force acts?",o:["66.7 N","203 N","600 N","6000 N"],a:2,e:"F = P × A = 200 × 3 = 600 N."},
-  {q:"Why do snowshoes have a large surface area?",o:["To increase pressure on snow","To reduce pressure on snow","To increase gravity","To make the person heavier"],a:1,e:"A larger area spreads the same weight and lowers pressure, reducing sinking."},
-  {q:"A 5 cm by 4 cm surface is used. What is its area in m²?",o:["0.2 m²","0.02 m²","0.002 m²","0.0002 m²"],a:2,e:"5 cm = 0.05 m and 4 cm = 0.04 m. Area = 0.05 × 0.04 = 0.002 m²."},
-  {q:"A 30 N force acts on 10 cm². What is the pressure?",o:["0.3 N/cm²","3 N/cm²","20 N/cm²","300 N/cm²"],a:1,e:"P = 30 ÷ 10 = 3 N/cm². Keep the area units in cm²."}
- ],
+{q:"A block weighs 240 N and rests on a face 0.20 m by 0.30 m. Calculate pressure.",o:["400 Pa","800 Pa","4000 Pa","8000 Pa"],a:2,e:"Area = 0.20 × 0.30 = 0.06 m². Pressure = 240 ÷ 0.06 = 4000 Pa."},
+{q:"A 600 N force acts over 0.015 m². What is the pressure?",o:["400 Pa","4000 Pa","40,000 Pa","90,000 Pa"],a:2,e:"P = 600 ÷ 0.015 = 40,000 Pa."},
+{q:"A 180 N object rests on face A (0.03 m²) then face B (0.06 m²). Compare pressure.",o:["A 6000 Pa; B 3000 Pa","A 3000 Pa; B 6000 Pa","Both 3000 Pa","Both 6000 Pa"],a:0,e:"A: 180 ÷ 0.03 = 6000 Pa. B: 180 ÷ 0.06 = 3000 Pa. Doubling area halves pressure."},
+{q:"A pressure of 2500 Pa acts over 0.4 m². Calculate force.",o:["100 N","625 N","1000 N","10,000 N"],a:2,e:"F = P × A = 2500 × 0.4 = 1000 N."},
+{q:"A student calculates 50 N ÷ 25 cm² = 2 Pa. What is the error?",o:["The result is 2 N/cm², not 2 Pa.","Pressure is measured in kg.","Force should be multiplied by area.","The result is 25 N."],a:0,e:"The calculation gives 2 N/cm². To use Pa, convert the area into m² first."},
+{q:"A 10 cm × 5 cm face supports 100 N. Calculate pressure in Pa.",o:["200 Pa","2000 Pa","20,000 Pa","50,000 Pa"],a:2,e:"Area = 0.10 × 0.05 = 0.005 m². Pressure = 100 ÷ 0.005 = 20,000 Pa."}
+],
  dataTable:[["Box","Weight","Area","Pressure","Unit"],["A","6 N","1.5 cm²","4","N/cm²"],["B","9000 N","3 m²","3000","N/m²"],["C","6 N","20 cm²","0.3","N/cm²"],["D","200 N","0.5 m²","400","N/m²"]]
 },
 {
@@ -259,27 +259,29 @@ const lessons = [
   ["A cart has a mass of 2 kg. Calculate its weight on Earth using 10 N/kg.","Weight = mass × 10 = 2 × 10 = 20 N downward."]
  ],
  practice:[
-  {q:"A trolley is stationary. A 12 N force acts right and an 8 N force acts left. What is the resultant force?",o:["20 N right","4 N right","4 N left","0 N"],a:1,e:"12 − 8 = 4 N. The larger force is to the right."},
-  {q:"A car moves forwards at constant speed. What is true about the horizontal forces?",o:["Forward force is bigger","Backward force is bigger","They are balanced","There are no forces"],a:2,e:"Constant speed in a straight line means the horizontal forces are balanced."},
-  {q:"A moving bicycle has 30 N driving force forwards and 42 N resistance backwards. What happens?",o:["It speeds up","It slows down","It stays at constant speed","It starts moving from rest"],a:1,e:"The resultant is 12 N backwards, so it slows down if moving forwards."},
-  {q:"A 3 kg object is on a level table and is not accelerating vertically. What is its weight and the support force?",o:["3 N down and 3 N up","30 N down and 30 N up","30 N down and 3 N up","3 N down and 30 N up"],a:1,e:"Weight = 3 × 10 = 30 N down. The support force is 30 N up to balance it."},
-  {q:"A car is moving forwards. The engine force is 500 N forwards and the resistance is 500 N backwards. What is its motion?",o:["It must stop","It speeds up","It continues at steady speed","It reverses"],a:2,e:"The resultant force is zero, so its current motion stays unchanged."},
-  {q:"A force diagram has a 20 N arrow left and a 10 N arrow right. What is the resultant?",o:["30 N left","10 N left","10 N right","0 N"],a:1,e:"Subtract 10 N from 20 N. The resultant is 10 N to the left."}
- ]
+{q:"A cart moves right with 25 N right and 25 N left. A student says it must be stationary. Evaluate.",o:["Incorrect: balanced forces mean no change in motion; it may keep moving at constant speed.","Correct: zero resultant always means stationary.","Correct: balanced forces remove motion.","Incorrect: balanced forces always cause acceleration."],a:0,e:"Balanced forces mean zero resultant. A moving object continues at constant speed in the same direction."},
+{q:"A sled moves forwards. Pull = 70 N forwards; friction = 90 N backwards. Find resultant and effect.",o:["20 N forwards; speeds up","20 N backwards; slows down","160 N backwards; stops instantly","0 N; steady speed"],a:1,e:"90 − 70 = 20 N backwards, so the forward-moving sled slows down."},
+{q:"A stationary cart is pushed right with 26 N; friction is 18 N left. What is the resultant?",o:["8 N right","8 N left","44 N right","0 N"],a:0,e:"26 − 18 = 8 N to the right. The forces are unbalanced."},
+{q:"A 4 kg object rests on a level table. Calculate weight and support force using 10 N/kg.",o:["40 N down and 40 N up","4 N down and 4 N up","40 N down and 4 N up","4 N down and 40 N up"],a:0,e:"Weight = 4 × 10 = 40 N down. The support force is 40 N up because vertical forces balance."},
+{q:"A motorbike moves at constant speed. Engine force is 450 N forwards. What is total resistance?",o:["0 N","225 N","450 N backwards","900 N backwards"],a:2,e:"At constant speed the horizontal forces balance, so resistance is 450 N backwards."},
+{q:"A tug-of-war rope is stationary: 320 N pulls each way. One team increases to 350 N. What is the resultant?",o:["30 N towards the 350 N team","30 N towards the 320 N team","670 N towards the 350 N team","0 N"],a:0,e:"350 − 320 = 30 N towards the team applying the larger force."}
+]
 }
 ];
 
 const testQuestions = [
- {q:"A car faces left. The left-pointing force arrow is longer than the right-pointing arrow. What does this show?",o:["It accelerates backwards","It accelerates forwards","It decelerates","It moves at steady speed"],a:1,e:"The car's front is facing left, so the larger force is forwards. The resultant is forwards and the car accelerates forwards."},
- {q:"A car has a mass of 1200 kg. What is its weight on Earth using 10 N/kg?",o:["120 N","1200 kg","1200 N","12000 N"],a:3,e:"Weight = mass × 10 = 1200 × 10 = 12000 N."},
- {q:"A spring is 14 cm long without a load and 16 cm long with a 3 N load. What is its extension?",o:["2 cm","3 cm","14 cm","16 cm"],a:0,e:"Extension = stretched length − original length = 16 − 14 = 2 cm."},
- {q:"A force meter pointer is at 4 on a scale marked in newtons. What is the reading?",o:["4 kg","4 cm","4 N","40 N"],a:2,e:"A force meter measures force in newtons (N)."},
- {q:"A spring extends 3 cm when a 5 N weight is added. If extension stays proportional, how far will it extend at 15 N?",o:["3 cm","6 cm","9 cm","15 cm"],a:2,e:"15 N is three times 5 N, so extension is 3 × 3 = 9 cm."},
- {q:"In a spring investigation, one reading is far from the straight-line pattern. What is it called?",o:["A balanced force","An anomalous result","A unit","An elastic material"],a:1,e:"A result that does not fit the overall pattern is anomalous."},
- {q:"A child pushes a cart right with 10 N. The cart does not move. What is the friction force?",o:["0 N right","10 N left","20 N left","10 N right"],a:1,e:"The cart is stationary, so the horizontal forces balance. Friction is 10 N to the left."},
- {q:"What is the resultant force on the stationary cart in the previous question?",o:["0 N","10 N","20 N","100 N"],a:0,e:"Equal and opposite forces give a resultant of zero."},
- {q:"A box has a force of 90 N over an area of 3 m². What is the pressure?",o:["30 Pa","93 Pa","270 Pa","300 Pa"],a:0,e:"P = F ÷ A = 90 ÷ 3 = 30 Pa."},
- {q:"Why does a sharp drawing pin enter a wall more easily than a blunt one?",o:["It has a larger contact area","It has a smaller contact area and higher pressure","It has less mass","It removes the force"],a:1,e:"The same push over a smaller area produces greater pressure."}
+ {q:"A 4 kg object is taken to a place where gravity is half as strong as Earth's. What are its new mass and weight? Use 10 N/kg on Earth.",o:["2 kg and 20 N","4 kg and 20 N","4 kg and 40 N","8 kg and 20 N"],a:1,e:"Mass stays 4 kg. Earth weight is 4 × 10 = 40 N; half the gravity gives 20 N."},
+ {q:"A spring is 9 cm long. At 2 N it is 10.5 cm; at 4 N it is 12 cm. Predict its length at 6 N if proportional.",o:["12.5 cm","13 cm","13.5 cm","15 cm"],a:2,e:"Each 2 N adds 1.5 cm extension. At 6 N extension is 4.5 cm, so length = 13.5 cm."},
+ {q:"A spring's extension stops increasing in direct proportion to force. What has it reached?",o:["The limit of proportionality","Its mass limit","Zero weight","The end of gravity"],a:0,e:"The limit of proportionality is where extension is no longer directly proportional to force."},
+ {q:"Why is oil on brake contact surfaces dangerous?",o:["It reduces the friction needed for braking.","It increases gravity.","It increases the tyre's mass.","It removes air resistance."],a:0,e:"Brakes rely on friction. Oil reduces friction between brake contact surfaces."},
+ {q:"A 500 N force acts on a surface 20 cm by 25 cm. Calculate pressure in Pa.",o:["1000 Pa","5000 Pa","10,000 Pa","100,000 Pa"],a:2,e:"Area = 0.20 × 0.25 = 0.05 m². Pressure = 500 ÷ 0.05 = 10,000 Pa."},
+ {q:"A box is placed on a face with twice the area of its original face. Its weight is unchanged. What happens to pressure?",o:["It doubles.","It halves.","It stays the same.","It becomes zero."],a:1,e:"Pressure = force ÷ area. Doubling area while force stays constant halves pressure."},
+ {q:"A car moves forwards at constant speed. Engine force is 620 N forwards. What is the total backward resistance?",o:["0 N","310 N","620 N","1240 N"],a:2,e:"Constant speed means balanced horizontal forces, so resistance is 620 N backwards."},
+ {q:"A moving cart has 42 N forwards and 57 N resistance backwards. What happens?",o:["It speeds up","It slows down","It continues at constant speed","It reverses instantly"],a:1,e:"The resultant is 15 N backwards, so the cart slows down while moving forwards."},
+ {q:"A 6 kg object rests on a horizontal surface. What vertical forces balance?",o:["60 N up and 60 N down","6 N up and 6 N down","60 N up and 6 N down","6 N up and 60 N down"],a:0,e:"Weight = 6 × 10 = 60 N down; the support force is 60 N up."},
+ {q:"A spring result at 5 N is much larger than the pattern from earlier readings. What should a scientist do?",o:["Repeat the measurement and investigate a possible anomalous result.","Change earlier results to match it.","Ignore it without recording it.","Assume gravity has changed."],a:0,e:"Repeat and check the setup. An unusual result should be investigated, not silently changed."},
+ {q:"A student says a moving object with balanced forces has no forces acting on it. What is wrong?",o:["Balanced forces can both act but have zero resultant.","Balanced forces only happen in space.","Moving objects cannot have forces.","Balanced forces always cause acceleration."],a:0,e:"Balanced forces are equal and opposite. They cancel overall, but both forces are still acting."},
+ {q:"A 3 kg box rests on a face of area 0.015 m². Calculate pressure using 10 N/kg.",o:["200 Pa","2000 Pa","3000 Pa","4500 Pa"],a:1,e:"Weight = 3 × 10 = 30 N. Pressure = 30 ÷ 0.015 = 2000 Pa."}
 ];
 
 let activeLesson=0, activePart="explain";
@@ -319,7 +321,7 @@ function sourceHTML(l){
  return out;
 }
 function practiceHTML(qs){
- let out='<div class="panel-title"><div><h3>Extra understanding practice</h3><p>New practice questions that check explanation, application and calculations.</p></div><span class="pill">CHALLENGE</span></div><div class="practice-intro">Choose one answer for each question, then press Check. The explanation will tell you why the answer is correct.</div>';
+ let out='<div class="panel-title"><div><h3>Extra understanding practice</h3><p>New practice questions that check explanation, application and calculations.</p></div><span class="pill">CHALLENGE</span></div><div class="practice-intro">Advanced level: apply several ideas, interpret unfamiliar situations, explain reasoning and complete multi-step calculations. Choose an answer, then press Check.</div>';
  qs.forEach((q,i)=>{out+='<article class="practice-q" data-question="'+i+'"><h4>'+(i+1)+'. '+q.q+'</h4><div class="opts">'+q.o.map((o,j)=>'<label class="opt"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+String.fromCharCode(65+j)+'. '+o+'</span></label>').join('')+'</div><div class="check-row"><button class="check-btn" data-check="'+i+'">Check answer</button><span class="feedback" id="feedback'+i+'"></span></div><div class="answer" id="why'+i+'" hidden><strong>Explanation</strong><p>'+q.e+'</p></div></article>'});
  return out;
 }
