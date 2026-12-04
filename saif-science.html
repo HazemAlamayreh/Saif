@@ -383,8 +383,11 @@ function overviewHTML(){
   return '<article class="lesson-card"><span class="lesson-code">'+lesson.id+'</span><h3>'+lesson.name+'</h3><p>'+lesson.sub+'</p><div class="lesson-progress"><i style="width:'+p.percent+'%"></i></div><div class="lesson-stats">'+p.percent+'% · '+p.answered+'/'+p.total+' questions answered · '+status+'</div><button type="button" data-open-lesson="'+i+'">Open lesson →</button></article>';
  }).join("");
  const testKey="saif-science-achievement-test",testData=JSON.parse(localStorage.getItem(testKey+"-answers")||"{}");
- const testAnswered=Object.values(testData).filter(item=>item?.latest).length,testSubmitted=localStorage.getItem(testKey+"-questions-submitted")==="true";
- const testPct=Math.min(99,Math.round(testAnswered/testQuestions.length*100));
+ const testActivity=serverProgressRows.filter(x=>x.kind==="assignment"&&x.subject==="science"&&x.activity==="achievement-test").sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at))[0];
+ const testSummary=(testActivity?.answers||[]).find(x=>x&&x.__lmsSummary)||{};
+ const testAnswered=Math.max(Object.values(testData).filter(item=>item?.latest).length,testSummary.answeredCount||0);
+ const testSubmitted=localStorage.getItem(testKey+"-questions-submitted")==="true"||Boolean(testActivity?.completed);
+ const testPct=testSubmitted?100:Math.min(99,Math.round(testAnswered/testQuestions.length*100));
  return '<div class="catalog-heading"><h3>Assigned Science lessons</h3><p>Choose a lesson to continue. Each card shows its current progress.</p></div><div class="lesson-grid">'+cards+
  '<article class="lesson-card"><span class="lesson-code">FINAL REVIEW</span><h3>Achievement Test</h3><p>Mixed questions covering the 7K Forces unit.</p><div class="lesson-progress"><i style="width:'+(testSubmitted?100:testPct)+'%"></i></div><div class="lesson-stats">'+(testSubmitted?100:testPct)+'% · '+testAnswered+'/'+testQuestions.length+' questions answered · '+(testSubmitted?"Submitted":"Not submitted")+'</div><button type="button" data-open-lesson="5">Open test →</button></article></div>';
 }
