@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Saif’s Science learning hub."><script src="progress-config.js"></script><script src="progress.js"></script>
+<meta name="description" content="Saif’s Science learning hub."><script src="progress-config.js"></script><script src="lms-catalog.js"></script><script src="progress.js"></script>
 <title>Saif | Choose a subject</title>
 <style>
 :root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db;--gold:#eea23b}
@@ -45,8 +45,8 @@ async function renderSaifHubProgress(){
    progressSum+=progress;
    if(progress===100)done++;else if(progress>0)partial++;
   });
-  const percent=Math.round(progressSum/ids.length);
-  host.innerHTML='<b>'+done+' of '+ids.length+' lessons completed · '+percent+'% average progress</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(ids.length-done)+' not completed yet'+(partial?' · '+partial+' in progress':'')+'</span>';
+  const percent=assigned.length?Math.round(progressSum/assigned.length):0;
+  host.innerHTML='<b>'+done+' of '+assigned.length+' lessons completed · '+percent+'% average progress</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(assigned.length-done)+' not completed yet'+(partial?' · '+partial+' in progress':'')+'</span>';
  }catch(e){host.textContent='Your lesson progress will appear after sign-in.';}
 }
 lmsProgress.guard(['saif']);renderSaifHubProgress();
