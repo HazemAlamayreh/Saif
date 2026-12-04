@@ -1,4 +1,4 @@
-# Saif & Sanad — Koala Science Journeys
+# عمايرة LMS
 
 Open the GitHub Pages homepage and choose Saif, Sanad, or Parent.
 
@@ -6,7 +6,7 @@ Open the GitHub Pages homepage and choose Saif, Sanad, or Parent.
 | --- | --- | --- |
 | `saif.html` | Grades 5–6, KSO C | Existing study hub: 46 learning cards, 210 original questions |
 | `sanad-koala.html` | Grades 7–8, KSO D | Sanad’s Koala Science study hub |
-| `parent.html` | Parent | Study progress, attempt history, question feedback and practice final scores |
+| `parent.html` | Parent Koala Science Journey | Study progress, attempt history, question feedback and practice final scores |
 
 Both hubs include a diagnostic test, seven study days, an exam-day checklist, three core and two advanced timed 25-question simulations, and timed Monster Level challenges (four for Saif and two for Sanad, 10 questions and 20 minutes each), a mistake notebook, readiness criteria and progress export/import. The three core simulations still determine simulation scores for My Readiness. Monster Level completion is tracked alongside that score. Worked review is available after submission. All content is in English.
 
