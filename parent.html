@@ -3,55 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Parent Koala Science Journey | عمايرة LMS</title>
+  <title>Parent | عمايرة LMS</title>
   <style>
-    :root{color-scheme:light;--ink:#173c36;--green:#176751;--muted:#50645c;--line:#dce4db;--paper:#f6f6ef;--mint:#e3eee3;--amber:#885417}
+    :root{color-scheme:light;--ink:#173c36;--muted:#496257;--line:#dce4db;--green:#176751;--paper:#f6f6ef;--mint:#e3eee3}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}
-    main{max-width:1120px;margin:auto;padding:26px 24px 52px}nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:22px}
-    a{color:var(--green);text-underline-offset:3px}nav b{margin-right:auto}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ae6715;outline-offset:4px}
-    header{background:var(--mint);border-radius:22px;padding:24px 28px;margin-bottom:20px}h1,h2,h3,p{margin:0 0 10px}
-    h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.1;letter-spacing:-.04em}h2{font-size:1.65rem;line-height:1.2}h3{font-size:1.1rem}
-    .muted,small{color:var(--muted)}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:20px}
-    .card,.results{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
-    .card:first-child{border-top:4px solid var(--green)}.card:nth-child(2){border-top:4px solid #d99c42}
-    .scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 8px}
-    .scores div{background:#f2f6f1;border-radius:10px;padding:10px}.scores dt{color:var(--muted);font-size:.8rem}.scores dd{font-size:1.2rem;font-weight:700;margin:0}
-    button{font:inherit;font-weight:700;color:var(--green);background:white;border:1px solid #91b3a5;border-radius:9px;padding:8px 13px;cursor:pointer}
-    button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
-    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.toolbar h2{margin:0}.toolbar div{display:flex;gap:8px}
-    .exam,.question{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:10px 12px}.attempt{margin:10px 0;padding-left:10px;border-left:3px solid var(--mint)}
-    summary{cursor:pointer;font-weight:700;overflow-wrap:anywhere}.question p,.attempt p{margin:8px 0}.question summary[data-outcome=wrong]{color:#8d391f}.question summary[data-outcome=unanswered]{color:var(--amber)}
-    .exam-score{margin-left:.5rem;color:var(--green);font-size:.9rem}.import{display:grid;gap:5px;margin-top:14px}.import p{margin:0}.import input{max-width:100%}.import label{font-weight:700}
-    [role=status]{font-weight:700}.chart{overflow:auto;margin-block:8px}.chart svg{max-width:100%;height:auto}.chart table{border-collapse:collapse}.chart th,.chart td{border:1px solid var(--line);padding:4px 8px}
-    @media(max-width:650px){main{padding:16px 14px 30px}header,.card,.results{padding:16px}.summary-grid{grid-template-columns:1fr}nav b{flex-basis:100%}.scores{gap:6px}.scores div{padding:7px}}
+    main{max-width:1050px;margin:auto;padding:24px 24px 50px}nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:20px}nav b{margin-right:auto}
+    a{color:var(--green);text-underline-offset:3px}h1,h2,h3,p{margin:0 0 .6rem}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1}h2{font-size:1.4rem}
+    header{background:var(--mint);border-radius:20px;padding:24px;margin-bottom:18px}.status,small{color:var(--muted)}
+    #learners{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+    button{font:inherit;background:#fff;color:var(--green);font-weight:700;padding:.6rem 1.1rem;border:1px solid #93ab9f;border-radius:9px;cursor:pointer}
+    button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}:focus-visible{outline:3px solid #ae6715;outline-offset:4px}
+    .subject{background:#fff;border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:18px}.subject summary{cursor:pointer;display:list-item;font-weight:700;font-size:1.1rem}
+    .total{margin-left:.55rem;color:var(--green);font-weight:600;font-size:.9rem}.subject p{margin:.6rem 0}
+    .table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.95rem;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:.55rem .5rem;text-align:left}tbody th{font-weight:600}
+    .signal{white-space:nowrap}.strong{color:#14634e}.review{color:#84301c}.limit{color:#536a60}
+    @media(max-width:550px){main{padding:16px 12px 28px}header,.subject{padding:15px}td,th{padding:.35rem}.total{margin-left:.25rem}}
   </style>
+  <script src="progress-config.js"></script>
+  <script src="progress.js"></script>
   <script src="parent.js" defer></script>
 </head>
 <body>
   <main>
-    <nav aria-label="عمايرة LMS"><b>عمايرة LMS</b><a href="index.html">Home</a><a href="saif.html">Saif</a><a href="sanad.html">Sanad</a><span aria-current="page">Parent</span></nav>
+    <nav aria-label="عمايرة LMS"><b>عمايرة LMS</b><a href="index.html">Who are you?</a></nav>
     <header>
-      <h1>Parent Koala Science Journey</h1>
-      <p>Follow Saif and Sanad’s study progress and review their submitted tests.</p>
-      <div class="import">
-        <label for="backup">Import a progress backup</label>
-        <p class="muted" id="backup-help">Results are saved in this browser. To bring results from another device, download a backup in Parent there and import it here. Files from <strong>Save my progress</strong> in a learner’s journey also work.</p>
-        <input id="backup" aria-describedby="backup-help" type="file" accept=".json,application/json" disabled>
-        <div><button id="download" type="button" disabled>Download backup</button></div>
-        <p id="notice" role="status"></p>
-      </div>
+      <h1>Parent</h1>
+      <p>Choose a learner to see assignment progress and performance by topic.</p>
+      <p class="status" id="sync-status" role="status">Checking progress…</p>
     </header>
-    <section id="overview" class="summary-grid" aria-label="Learner progress"><p>Loading saved results…</p></section>
-    <section class="results" aria-labelledby="exam-heading">
-      <div class="toolbar">
-        <h2 id="exam-heading">Exam results &amp; feedback</h2>
-        <div role="group" aria-label="Learner">
-          <button type="button" data-learner="saif" aria-pressed="true">Saif</button>
-          <button type="button" data-learner="sanad" aria-pressed="false">Sanad</button>
-        </div>
-      </div>
-      <div id="exams"></div>
-    </section>
+    <div id="learners" role="group" aria-label="Choose learner">
+      <button type="button" data-learner="saif" aria-pressed="true">Saif</button>
+      <button type="button" data-learner="sanad" aria-pressed="false">Sanad</button>
+    </div>
+    <section id="subjects" aria-label="Subject progress"></section>
   </main>
 </body>
 </html>

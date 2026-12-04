@@ -31,7 +31,7 @@ button:disabled{cursor:default;opacity:.8}
 .back{display:inline-block;margin:0 0 14px;color:#2854b5;text-decoration:none;font-weight:750}
 @media(max-width:650px){.tests{grid-template-columns:1fr}header{padding:22px 18px}.qtext{font-size:16px}}
 </style>
-</head>
+<script src="progress-config.js"></script><script src="progress.js"></script></head>
 <body>
 <header><strong>عمايرة LMS</strong><h1>Science Language Practice</h1><p>Question-language training • Grade 8 • No timer</p></header>
 <main>
@@ -107,7 +107,7 @@ const tests = [
 ]}
 ];
 let testIndex=0,questionIndex=0,score=0,answered=false,results=[];
-function startTest(i){practiceStarted=Date.now();testIndex=i;questionIndex=0;score=0;answered=false;results=[];document.getElementById('home').style.display='none';document.getElementById('quiz').classList.add('active');document.getElementById('testTitle').textContent=tests[i].title;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+function startTest(i){practiceStarted=Date.now();testIndex=i;lmsProgress.record('saif','assignment','science-language','language'+(i+1),[],false);questionIndex=0;score=0;answered=false;results=[];document.getElementById('home').style.display='none';document.getElementById('quiz').classList.add('active');document.getElementById('testTitle').textContent=tests[i].title;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
 function backHome(){document.getElementById('quiz').classList.remove('active');document.getElementById('home').style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
 function renderQuestion(){
  const q=tests[testIndex].questions[questionIndex],total=tests[testIndex].questions.length;
@@ -138,4 +138,4 @@ function showResult(){
  document.getElementById('counter').textContent='COMPLETED';document.getElementById('bar').style.width='100%';
 }
 </script>
-</body></html>
+<script>lmsProgress.guard(["saif"]);</script></body></html>

@@ -16,6 +16,11 @@ function saveKoalaPractice(profile, set, started, questions, choices) {
       answers: choices
     });
     localStorage.setItem(key, JSON.stringify(history));
+    const subject = set.startsWith('language') ? 'science-language' : 'science';
+    const topic = subject === 'science-language' ? 'Understanding question wording'
+      : ['saif3', 'saif4'].includes(set) ? 'Speed and distance' : 'Mixed science practice';
+    window.lmsProgress.record(profile, 'assignment', subject, set,
+      questions.map((question, i) => [topic, choices[i] === question.a]));
     return true;
   } catch {
     return false;

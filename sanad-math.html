@@ -24,7 +24,7 @@ input.answer{width:100%;padding:14px;border:1px solid #bdcfc1;border-radius:10px
 .score{font-size:38px;font-weight:bold;line-height:1.3}.hidden{display:none!important}.levelcount{font-weight:bold;color:var(--ink);margin-bottom:12px}
 @media(max-width:720px){.levels{grid-template-columns:1fr}.level p{min-height:0}.reportgrid{grid-template-columns:1fr}.stem{font-size:19px}main{padding:18px 14px 40px}}
 </style>
-</head>
+<script src="progress-config.js"></script><script src="progress.js"></script></head>
 <body><main>
 <a class="back" href="sanad.html">← Back to Sanad’s subjects</a>
 <section class="hero">
@@ -151,9 +151,10 @@ const BANK={
 ]
 };
 const LABELS={simple:"Simple",medium:"Medium",advanced:"Advanced"};
+let progressRecorded=false;
 let level=null,index=0,results=[],selected=null,locked=false,currentChoices=[];
 const $=id=>document.getElementById(id);
-function start(l){level=l;index=0;results=[];selected=null;locked=false;$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();}
+function start(l){progressRecorded=false;level=l;lmsProgress.record('sanad','assignment','math',l,[],false);index=0;results=[];selected=null;locked=false;$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();}
 function render(){
  const q=BANK[level][index];locked=false;selected=null;
  $('levelTag').textContent=LABELS[level];$('counter').textContent='Question '+(index+1)+' of '+BANK[level].length;
@@ -185,6 +186,10 @@ function checkAnswer(){
 }
 function nextQuestion(){index++;if(index>=BANK[level].length){showReport();return;}render();}
 function showReport(){
+ if(!progressRecorded && results.length===BANK[level].length){
+  progressRecorded=true;
+  lmsProgress.record('sanad','assignment','math',level,results.map(result=>[result.topic,result.correct]));
+ }
  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
  const total=results.filter(x=>x.correct).length, count=results.length, percent=Math.round(total/count*100);
  const topics=[...new Set(results.map(x=>x.topic))];
@@ -194,4 +199,4 @@ function showReport(){
  $('result').innerHTML='<span class="tag">'+LABELS[level].toUpperCase()+' · FINAL RESULT</span><h1>Exam complete</h1><div class="score">'+total+' / '+count+'</div><p><strong>'+percent+'% correct</strong></p><div class="bar"><span style="width:'+percent+'%"></span></div><h2>Topic performance</h2><div class="reportgrid">'+rows.map(x=>'<div class="report"><b>'+x.t+'</b><span>'+x.n+' / '+x.total+' correct · '+x.p+'%</span><div class="bar"><span style="width:'+x.p+'%"></span></div><span class="small">'+(x.p>=85?'Strong performance':x.p>=70?'Developing — a little revision will help':'Improvement area — needs focused practice')+'</span></div>').join('')+'</div><h2 style="margin-top:22px">Improvement areas</h2><div class="feedback '+(weak.length?'bad':'good')+'"><strong>'+(weak.length?'Topics to work on next:':'No major gap identified in this attempt.')+'</strong>'+(weak.length?weak.map(x=>x.t+' ('+x.p+'%)').join(' · '):'Keep practising to make these skills secure.')+'</div><p class="small">This score is based on all '+count+' questions in this completed attempt. Results are saved in this browser on this device.</p><div class="actions"><button onclick="start(level)">Retake this exam</button><button class="secondary" onclick="backHome()">Choose another level</button></div>';
 }
 function backHome(){$('result').classList.add('hidden');$('home').classList.remove('hidden');}
-</script></main></body></html>
+</script></main><script>lmsProgress.guard(["sanad"]);</script></body></html>
