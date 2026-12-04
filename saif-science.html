@@ -403,6 +403,7 @@ function renderContent(){
    const response=$("#explain"+i).value.trim();
    if(!response){fb.textContent="Write your answer before submitting.";fb.className="feedback bad";return}
    why.hidden=false;fb.textContent="Submitted · compare your answer with the key points.";fb.className="feedback";
+   saveScienceAnswer(i,{topic:activeLesson===5?"7K Forces":lessons[activeLesson].id,question:q.q,response:response,expected:q.e,explanation:q.e,correct:null,questionType:"Written explanation"});
    btn.disabled=true;return
   }
   if(q.type==="fill"){
