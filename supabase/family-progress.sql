@@ -30,10 +30,10 @@ create policy "Read own role" on public.family_lms_access
   for select to authenticated
   using (user_id = (select auth.uid()));
 
-create policy "Learners read their own progress and Parent reads both" on public.family_lms_progress
+create policy "Family members read both learner histories" on public.family_lms_progress
   for select to authenticated using (
     (select profile from public.family_lms_access where user_id = (select auth.uid()))
-    in (learner, 'parent')
+    in ('saif', 'sanad', 'parent')
   );
 
 create policy "Learners submit their own progress" on public.family_lms_progress

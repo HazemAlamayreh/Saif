@@ -30,7 +30,9 @@ const subjects = {
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value).replace(/[&<>"']/g, c =>
   ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
-let selected = 'saif';
+const requestedLearner = new URLSearchParams(location.search).get('learner');
+const sharedView = Object.hasOwn(subjects, requestedLearner);
+let selected = sharedView ? requestedLearner : 'saif';
 let revision = 0;
 let acts = [];
 let shownProfile;
@@ -110,6 +112,7 @@ async function refresh() {
   const request = ++revision;
   const profile = selected;
   try {
+    if (lmsProgress.online && !viewRoles.includes(await lmsProgress.ready)) return;
     const result = await lmsProgress.load(profile);
     if (request !== revision) return;
     acts = result;
@@ -123,8 +126,21 @@ async function refresh() {
   }
 }
 
-lmsProgress.guard(['parent']);
+const viewRoles = sharedView ? ['parent', 'saif', 'sanad'] : ['parent'];
+lmsProgress.guard(viewRoles);
+if (sharedView) {
+  document.title = 'Family progress | عمايرة LMS';
+  $('h1').textContent = 'Family progress';
+  lmsProgress.ready.then(role => {
+    if (!['saif', 'sanad'].includes(role)) return;
+    const link = document.createElement('a');
+    link.href = role + '.html';
+    link.textContent = 'Open my learning page';
+    $('nav').append(link);
+  }).catch(() => {});
+}
 for (const button of document.querySelectorAll('[data-learner]')) {
+  button.setAttribute('aria-pressed', selected === button.dataset.learner);
   button.addEventListener('click', () => {
     if (selected === button.dataset.learner) return;
     selected = button.dataset.learner;

@@ -6,6 +6,14 @@
   const names = {saif: 'Saif', sanad: 'Sanad', parent: 'Parent'};
   const routes = {saif: 'saif.html', sanad: 'sanad.html', parent: 'parent.html'};
   const validRoles = Object.keys(routes);
+  const isLearner = profile => profile === 'saif' || profile === 'sanad';
+  const progressRoute = profile => 'parent.html?learner=' + profile;
+
+  function sessionDestination(who, profile, destination) {
+    if (who === profile) return destination;
+    if (isLearner(who) && isLearner(profile)) return progressRoute(profile);
+    return null;
+  }
   let session = null;
   let role = null;
   let socket;
@@ -119,7 +127,7 @@
 
   async function load(profile) {
     if (!online) return read(localKey(profile));
-    if (await ready !== 'parent') throw new Error('Sign in to open Parent.');
+    if (!validRoles.includes(await ready)) throw new Error('Sign in to view progress.');
     const all = [];
     for (let start = 0; ; start += 500) {
       const {data, error} = await socket.from('family_lms_progress').select('*')
@@ -154,7 +162,8 @@
       const who = await ready;
       if (!profiles.includes(who)) {
         const pick = profiles.length === 1 ? '?profile=' + profiles[0] : '';
-        location.replace('index.html' + pick);
+        location.replace(profiles.length === 1 && isLearner(who) && isLearner(profiles[0])
+          ? progressRoute(profiles[0]) : 'index.html' + pick);
         return;
       }
       signOutButton();
@@ -180,17 +189,19 @@
     const params = new URLSearchParams(location.search);
     const startRole = params.get('profile');
     const currentRole = await ready.catch(() => null);
-    if (validRoles.includes(currentRole) && (
-      startRole === currentRole || (!startRole && !params.has('choose'))
-    )) {
-      location.replace(routes[currentRole]);
+    const resume = startRole
+      ? sessionDestination(currentRole, startRole, routes[startRole])
+      : !params.has('choose') && validRoles.includes(currentRole) ? routes[currentRole] : null;
+    if (resume) {
+      location.replace(resume);
       return;
     }
     for (const link of document.querySelectorAll('[data-lms-profile]')) {
       link.addEventListener('click', async event => {
         event.preventDefault();
         const profile = link.dataset.lmsProfile;
-        if (currentRole === profile) location.assign(link.href);
+        const destination = sessionDestination(currentRole, profile, link.href);
+        if (destination) location.assign(destination);
         else pick(profile, link.href);
       });
     }
@@ -210,14 +221,19 @@
         form.elements.password.value = '';
         if (error) throw error;
         const access = await socket.from('family_lms_access').select('profile').eq('user_id', data.user.id).maybeSingle();
-        if (access.error || access.data?.profile !== target.profile) {
+        if (access.error) throw access.error;
+        const accountRole = access.data?.profile;
+        const destination = sessionDestination(accountRole, target.profile, target.destination);
+        if (!destination) {
           await socket.auth.signOut({scope: 'local'});
-          message.textContent = 'This account does not have access to ' + names[target.profile] + '.';
+          message.textContent = accountRole
+            ? 'Choose the profile that matches this account.'
+            : 'Sign-in succeeded. Ask Parent to link this account to a profile.';
           authStorage = previousStorage;
           return;
         }
         if (authStorage !== previousStorage) previousStorage.removeItem(authStorageKey);
-        location.assign(target.destination);
+        location.assign(destination);
       } catch {
         authStorage = previousStorage;
         message.textContent = 'Sign-in failed. Check the email, password and connection.';
