@@ -10,9 +10,9 @@ main{max-width:1050px;margin:auto;padding:30px 22px 45px}
 header{display:flex;align-items:center;gap:12px;margin-bottom:30px}header b{font-size:18px}header small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
 .hero{background:#e3eee3;border-radius:22px;padding:30px;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:2px;color:#618574;font-weight:bold}
 h1{font-size:clamp(30px,5vw,44px);line-height:1.2;margin:10px 0}p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cards{display:grid;grid-template-columns:1fr;gap:20px}
 .card{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;min-height:260px;box-shadow:0 8px 28px #173c3608}
-.card.koala{border-top:4px solid var(--gold)}.card.math{border-top:4px solid var(--green)}
+.card.math{border-top:4px solid var(--green)}
 .icon{font-size:34px}.card h2{font-size:27px;margin:16px 0 5px}.card p{margin:0 0 22px}
 a.cta{margin-top:auto;display:block;text-align:center;text-decoration:none;background:var(--green);color:white;padding:13px 16px;border-radius:11px;font-weight:bold}
 a.cta:hover{filter:brightness(.94)}.back{display:inline-block;margin:0 0 18px;color:var(--green);font-weight:bold;text-decoration:none}
@@ -22,10 +22,7 @@ footer{font-size:12px;color:var(--muted);margin-top:28px}
 <body><main>
 <a class="back" href="index.html">← Choose learner</a>
 <header><div><b>عمايرة LMS</b><small>SANAD’S STUDY HUB</small></div></header>
-<section class="hero"><div class="eyebrow">WELCOME, SANAD</div><h1>What would you like to study?</h1><p>Your Koala resources are together in one place. Math is ready for the questions and exams we’ll add next.</p></section>
-<section class="cards" aria-label="Choose a subject">
-<article class="card koala"><div class="icon">🐨</div><h2>Koala</h2><p>All your existing Koala lessons, practice questions, simulations, progress and study tools in one place.</p><a class="cta" href="sanad-koala.html">Open Koala →</a></article>
-<article class="card math"><div class="icon">➗</div><h2>Math</h2><p>A separate space for Mathematics. Your question sets and interactive exams will be added here.</p><a class="cta" href="sanad-math.html">Open Math →</a></article>
-</section>
-<footer>Sanad’s personal learning space · Koala and Math are kept separate.</footer>
+<section class="hero"><div class="eyebrow">WELCOME, SANAD</div><h1>Math</h1><p>Your Mathematics learning space.</p></section>
+<section class="cards" aria-label="Math"><article class="card math"><div class="icon">➗</div><h2>Math</h2><p>A separate space for Mathematics. Your question sets and interactive exams will be added here.</p><a class="cta" href="sanad-math.html">Open Math →</a></article></section>
+<footer>Sanad’s personal Math learning space.</footer>
 </main><script>lmsProgress.guard(["sanad"]);</script></body></html>
