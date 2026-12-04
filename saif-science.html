@@ -330,7 +330,7 @@ function saveScienceAnswer(i,entry){
  const key=scienceKey(),data=JSON.parse(localStorage.getItem(key+"-answers")||"{}");
  if(!data[i])data[i]={attempts:[]};data[i].attempts.push({...entry,at:new Date().toISOString()});data[i].latest=entry;
  localStorage.setItem(key+"-answers",JSON.stringify(data));
- if(!entry.correct){const wrong=JSON.parse(localStorage.getItem(key+"-wrong")||"{}");wrong[i]=entry;localStorage.setItem(key+"-wrong",JSON.stringify(wrong));}
+ const wrong=JSON.parse(localStorage.getItem(key+"-wrong")||"{}");if(entry.correct===false)wrong[i]=entry;else if(entry.correct===true)delete wrong[i];localStorage.setItem(key+"-wrong",JSON.stringify(wrong));
 }
 let activeLesson=0, activePart="explain";
 const completed=JSON.parse(localStorage.getItem("saif-7k-forces-completed")||"[]");
@@ -344,7 +344,7 @@ function renderHeader(){
  if(activeLesson===5){$("#lessonName").textContent="Achievement Test";$("#lessonSub").textContent="A mixed review built from the achievement-test pages you uploaded.";$("#lessonTag").textContent="FINAL REVIEW"}
  else{const l=lessons[activeLesson];$("#lessonName").textContent=l.id+" · "+l.name;$("#lessonSub").textContent=l.sub;$("#lessonTag").textContent=l.tag}
  $("#progressFill").style.width=(completed.length/5*100)+"%";$("#progressText").textContent=completed.length+" of 5 lessons complete";
- $("#markDone").textContent=activeLesson===5?"Review complete ✓":(completed.includes(lessons[activeLesson].id)?"Completed ✓":"Mark lesson complete ✓");
+ $("#markDone").textContent=activeLesson===5?"Review complete ✓":(completed.includes(lessons[activeLesson].id)?"Completed ✓":(localStorage.getItem("saif-science-"+lessons[activeLesson].id+"-read")==="true"?"Read ✓":"I read ✓"));
  $("#markDone").disabled=activeLesson===5;
 }
 function renderPartTabs(){
@@ -424,7 +424,7 @@ function renderContent(){
 }
 function renderAll(){renderNav();renderHeader();renderPartTabs();renderContent()}
 document.querySelectorAll(".section-tab").forEach(b=>b.addEventListener("click",()=>{activePart=b.dataset.part;renderPartTabs();renderContent()}));
-$("#markDone").addEventListener("click",()=>{if(activeLesson<5){const id=lessons[activeLesson].id;localStorage.setItem("saif-science-"+id+"-read","true");$("#markDone").textContent="Read ✓";renderAll()}});
+$("#markDone").addEventListener("click",()=>{if(activeLesson<5){const id=lessons[activeLesson].id;localStorage.setItem("saif-science-"+id+"-read","true");if(localStorage.getItem("saif-science-"+id+"-questions-submitted")==="true"&&!completed.includes(id)){completed.push(id);localStorage.setItem("saif-7k-forces-completed",JSON.stringify(completed));}renderAll()}});
 renderAll();
 </script>
 <script>lmsProgress.guard(["saif"]);</script>
