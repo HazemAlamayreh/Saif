@@ -20,7 +20,16 @@ function saveKoalaPractice(profile, set, started, questions, choices) {
     const topic = subject === 'science-language' ? 'Understanding question wording'
       : ['saif3', 'saif4'].includes(set) ? 'Speed and distance' : 'Mixed science practice';
     window.lmsProgress.record(profile, 'assignment', subject, set,
-      questions.map((question, i) => [topic, choices[i] === question.a]));
+      questions.map((question, i) => ({
+        topic,
+        question: question.q,
+        response: question.o?.[choices[i]] ?? 'No answer',
+        expected: question.o?.[question.a] ?? String(question.a),
+        status: choices[i] === question.a ? 'Correct' : 'Incorrect',
+        questionType: 'Multiple choice',
+        correct: choices[i] === question.a,
+        explanation: question.e
+      })));
     return true;
   } catch {
     return false;
