@@ -311,6 +311,13 @@ testQuestions[5] = {type:"explain",q:"Explain why doubling the contact area halv
 testQuestions[8] = {type:"fill",q:"A 6 kg object has a weight of ______ N on Earth when g = 10 N/kg.",answers:["60"],e:"Weight = mass × gravitational field strength = 6 × 10 = 60 N."};
 testQuestions[10] = {type:"explain",q:"Explain why an object can move at constant speed even when forces are acting on it.",e:"The forces can be balanced. Equal and opposite forces give a zero resultant force, so the moving object continues at constant speed in the same direction."};
 
+function scienceKey(){return "saif-science-"+(activeLesson===5?"achievement-test":lessons[activeLesson].id);}
+function saveScienceAnswer(i,entry){
+ const key=scienceKey(),data=JSON.parse(localStorage.getItem(key+"-answers")||"{}");
+ if(!data[i])data[i]={attempts:[]};data[i].attempts.push({...entry,at:new Date().toISOString()});data[i].latest=entry;
+ localStorage.setItem(key+"-answers",JSON.stringify(data));
+ if(!entry.correct){const wrong=JSON.parse(localStorage.getItem(key+"-wrong")||"{}");wrong[i]=entry;localStorage.setItem(key+"-wrong",JSON.stringify(wrong));}
+}
 let activeLesson=0, activePart="explain";
 const completed=JSON.parse(localStorage.getItem("saif-7k-forces-completed")||"[]");
 const $=s=>document.querySelector(s);
@@ -387,21 +394,21 @@ function renderContent(){
    const ok=q.answers.some(x=>x.toLowerCase().replace(/[.\\s]/g,"")===value);
    fb.textContent=ok?"Correct ✓":"Not quite — check the key term and try again.";
    fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;
-   if(!ok) lmsProgress.record("saif","assignment","science",(activeLesson===5?"achievement-test":lessons[activeLesson].id+"-practice")+"-q"+(i+1),[{topic:activeLesson===5?"7K Forces":lessons[activeLesson].id,question:q.q,response:$("#fill"+i).value.trim(),expected:q.answers.join(" / "),status:"Incorrect",questionType:"Fill in the blank",correct:false,explanation:q.e}],true);
-   btn.disabled=true;return;
+   saveScienceAnswer(i,{topic:activeLesson===5?"7K Forces":lessons[activeLesson].id,question:q.q,response:$("#fill"+i).value.trim(),expected:q.answers.join(" / "),status:ok?"Correct":"Incorrect",questionType:"Fill in the blank",correct:ok,explanation:q.e});
+   btn.disabled=ok;btn.textContent=ok?"Correct ✓":"Try Again ↻";return;
   }
   const chosen=target.querySelector('input[name="q'+i+'"]:checked');
   if(!chosen){fb.textContent="Choose an answer first.";fb.className="feedback bad";return}
   const ok=Number(chosen.value)===q.a;
   fb.textContent=ok?"Correct ✓":"Not quite — try again.";
   fb.className="feedback "+(ok?"good":"bad");why.hidden=!ok;
-  if(!ok) lmsProgress.record("saif","assignment","science",(activeLesson===5?"achievement-test":lessons[activeLesson].id+"-practice")+"-q"+(i+1),[{topic:activeLesson===5?"7K Forces":lessons[activeLesson].id,question:q.q,response:q.o[Number(chosen.value)],expected:q.o[q.a],status:"Incorrect",questionType:"Multiple choice",correct:false,explanation:q.e}],true);
-  btn.disabled=true;
+  saveScienceAnswer(i,{topic:activeLesson===5?"7K Forces":lessons[activeLesson].id,question:q.q,response:q.o[Number(chosen.value)],expected:q.o[q.a],status:ok?"Correct":"Incorrect",questionType:"Multiple choice",correct:ok,explanation:q.e});
+  btn.disabled=ok;btn.textContent=ok?"Correct ✓":"Try Again ↻";
  }));
 }
 function renderAll(){renderNav();renderHeader();renderPartTabs();renderContent()}
 document.querySelectorAll(".section-tab").forEach(b=>b.addEventListener("click",()=>{activePart=b.dataset.part;renderPartTabs();renderContent()}));
-$("#markDone").addEventListener("click",()=>{if(activeLesson<5){const id=lessons[activeLesson].id;if(!completed.includes(id))completed.push(id);localStorage.setItem("saif-7k-forces-completed",JSON.stringify(completed));renderAll()}});
+$("#markDone").addEventListener("click",()=>{if(activeLesson<5){const id=lessons[activeLesson].id;localStorage.setItem("saif-science-"+id+"-read","true");$("#markDone").textContent="Read ✓";renderAll()}});
 renderAll();
 </script>
 <script>lmsProgress.guard(["saif"]);</script>
