@@ -298,6 +298,7 @@ function renderHeader(){
  $("#markDone").disabled=activeLesson===5;
 }
 function renderPartTabs(){
+ document.querySelector(".section-tabs").style.display=activeLesson===5?"none":"grid";
  document.querySelectorAll(".section-tab").forEach(b=>{b.classList.toggle("active",b.dataset.part===activePart);b.setAttribute("aria-selected",b.dataset.part===activePart?"true":"false")});
 }
 function explanationHTML(l){
