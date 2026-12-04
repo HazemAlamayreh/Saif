@@ -47,7 +47,9 @@ button:disabled{cursor:default;opacity:.8}
  <div id="questionArea"></div>
 </section>
 </main>
+<script src="practice-history.js"></script>
 <script>
+let practiceStarted=0;
 const tests = [
 {title:"Practice Test 1",questions:[
 {q:"A student places two identical plants near a window. One plant receives water every day, while the other receives no water. What is the main factor being tested?",o:["The amount of water","The type of soil","The size of the pots","The amount of light"],a:0,h:"The phrase “main factor being tested” asks which condition the student deliberately changes. Look for the one difference between the two plants. It is asking you to identify the independent variable.",e:"The amount of water is the only condition changed between the plants."},
@@ -105,7 +107,7 @@ const tests = [
 ]}
 ];
 let testIndex=0,questionIndex=0,score=0,answered=false,results=[];
-function startTest(i){testIndex=i;questionIndex=0;score=0;answered=false;results=[];document.getElementById('home').style.display='none';document.getElementById('quiz').classList.add('active');document.getElementById('testTitle').textContent=tests[i].title;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
+function startTest(i){practiceStarted=Date.now();testIndex=i;questionIndex=0;score=0;answered=false;results=[];document.getElementById('home').style.display='none';document.getElementById('quiz').classList.add('active');document.getElementById('testTitle').textContent=tests[i].title;renderQuestion();window.scrollTo({top:0,behavior:'smooth'});}
 function backHome(){document.getElementById('quiz').classList.remove('active');document.getElementById('home').style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
 function renderQuestion(){
  const q=tests[testIndex].questions[questionIndex],total=tests[testIndex].questions.length;
@@ -124,6 +126,12 @@ function nextQuestion(){
  else showResult();
 }
 function showResult(){
+ const saved=saveKoalaPractice('saif','language'+(testIndex+1),practiceStarted,tests[testIndex].questions,results.map(result=>result.selected));
+ if(!saved){
+  const message=document.createElement('p');
+  message.textContent='Parent dashboard saving was unavailable in this browser.';
+  document.getElementById('quiz').appendChild(message);
+ }
  const total=tests[testIndex].questions.length,pct=Math.round(score/total*100);
  const review=tests[testIndex].questions.map((q,i)=>'<div><b>'+(i+1)+'. '+q.q+'</b><br>Selected: '+String.fromCharCode(65+results[i].selected)+' • Correct: '+String.fromCharCode(65+q.a)+'<br>'+q.e+'</div>').join('');
  document.getElementById('questionArea').innerHTML='<div class="result"><h2>'+tests[testIndex].title+' completed</h2><strong>'+score+' / '+total+'</strong><p>'+pct+'% correct. Review the explanations below and focus on understanding the wording of any question that felt difficult.</p><button class="primary" onclick="startTest('+testIndex+')">Try this test again</button> <button onclick="backHome()">Choose another test</button></div><div class="review">'+review+'</div>';
