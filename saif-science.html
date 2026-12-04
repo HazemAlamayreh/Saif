@@ -341,7 +341,7 @@ function finishScienceQuestions(){
   if(!completed.includes(lessons[activeLesson].id))completed.push(lessons[activeLesson].id);
   localStorage.setItem("saif-7k-forces-completed",JSON.stringify(completed));
  }
- const status=$("#submitStatus");if(status)status.textContent="Saved on this device. Incorrect answers submitted for review.";
+ const status=$("#submitStatus");if(status){const graded=submittedAnswers.filter(x=>typeof x.correct==="boolean");const correct=graded.filter(x=>x.correct).length;const first=graded.filter(x=>typeof x.firstAttemptCorrect==="boolean");const firstCorrect=first.filter(x=>x.firstAttemptCorrect).length;const firstPct=first.length?Math.round(firstCorrect/first.length*100):null;status.textContent="Submitted ✓ Final correct: "+correct+"/"+graded.length+" · Still wrong: "+(graded.length-correct)+" · First-attempt accuracy: "+(firstPct===null?"Not scored":firstPct+"%")+" · First-time misses: "+(first.length-firstCorrect)+".";}
  renderHeader();renderNav();
 }
 function saveScienceAnswer(i,entry){
@@ -360,11 +360,18 @@ function answersForDraft(data,qs){
    attemptCount:history.length,firstResponse:history[0]?.response??null,question:qs[Number(i)]?.q||latest.question};
  });
 }
+let serverProgressRows=[];
 function lessonProgress(lesson){
- const key="saif-science-"+lesson.id,read=localStorage.getItem(key+"-read")==="true";
- const submitted=localStorage.getItem(key+"-questions-submitted")==="true";
+ const key="saif-science-"+lesson.id;
+ const localRead=localStorage.getItem(key+"-read")==="true";
+ const localSubmitted=localStorage.getItem(key+"-questions-submitted")==="true";
  const data=JSON.parse(localStorage.getItem(key+"-answers")||"{}");
- const answered=Object.values(data).filter(item=>item?.latest).length;
+ const localAnswered=Object.values(data).filter(item=>item?.latest).length;
+ const activity=serverProgressRows.filter(x=>x.kind==="assignment"&&x.subject==="science"&&x.activity===lesson.id+"-practice").sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at))[0];
+ const summary=(activity?.answers||[]).find(x=>x&&x.__lmsSummary)||{};
+ const read=localRead||serverProgressRows.some(x=>x.kind==="lesson_read"&&x.subject==="science"&&x.activity===lesson.id);
+ const submitted=localSubmitted||Boolean(activity?.completed);
+ const answered=Math.max(localAnswered,summary.answeredCount||0);
  const questionPct=lesson.practice.length?Math.round(answered/lesson.practice.length*100):0;
  const percent=Math.min(100,Math.round((read?50:0)+(submitted?50:questionPct/2)));
  return {read,submitted,answered,total:lesson.practice.length,percent,complete:read&&submitted};
@@ -485,6 +492,15 @@ function renderContent(){
  }));
 }
 function renderAll(){renderNav();renderHeader();renderPartTabs();renderContent()}
+async function refreshScienceProgress(){
+ try{
+  serverProgressRows=await lmsProgress.load("saif");
+  renderNav();renderHeader();
+  if(activeLesson===-1)renderContent();
+ }catch(e){/* Local progress remains visible while remote progress is unavailable. */}
+}
+window.addEventListener("focus",refreshScienceProgress);
+window.addEventListener("lmsprogress",refreshScienceProgress);
 document.querySelectorAll(".section-tab").forEach(b=>b.addEventListener("click",()=>{activePart=b.dataset.part;renderPartTabs();renderContent()}));
 $("#showLessons").addEventListener("click",()=>{activeLesson=-1;activePart="explain";renderAll()});
 $("#markDone").addEventListener("click",()=>{if(activeLesson>=0&&activeLesson<5){
@@ -495,6 +511,7 @@ $("#markDone").addEventListener("click",()=>{if(activeLesson>=0&&activeLesson<5)
  renderAll();
 }});
 renderAll();
+refreshScienceProgress();
 </script>
 <script>lmsProgress.guard(["saif"]);</script>
 </body></html>
