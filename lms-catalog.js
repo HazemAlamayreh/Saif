@@ -1,7 +1,7 @@
 /* Assigned learning items. Add each new lesson or exam here so the student and admin dashboards list it before it is started. */
 window.lmsCatalog = {
   saif: [
-    {subject:"science",course:"Science",activity:"7Ka-practice",read:"7Ka",title:"7Ka · Different Forces"},
+    {subject:"science",course:"Science",url:"saif-science.html",activity:"7Ka-practice",read:"7Ka",title:"7Ka · Different Forces"},
     {subject:"science",course:"Science",activity:"7Kb-practice",read:"7Kb",title:"7Kb · Springs"},
     {subject:"science",course:"Science",activity:"7Kc-practice",read:"7Kc",title:"7Kc · Friction"},
     {subject:"science",course:"Science",activity:"7Kd-practice",read:"7Kd",title:"7Kd · Pressure"},
@@ -9,7 +9,7 @@ window.lmsCatalog = {
     {subject:"science",course:"Science",activity:"achievement-test",read:null,title:"Achievement Test"}
   ],
   sanad: [
-    {subject:"math",course:"Math",activity:"simple",read:null,title:"Simple"},
+    {subject:"math",course:"Math",url:"sanad-math.html",activity:"simple",read:null,title:"Simple"},
     {subject:"math",course:"Math",activity:"medium",read:null,title:"Medium"},
     {subject:"math",course:"Math",activity:"advanced",read:null,title:"Advanced"}
   ]
