@@ -11,6 +11,9 @@ window.lmsCatalog = {
   sanad: [
     {subject:"math",course:"Math",url:"sanad-math.html",activity:"simple",read:null,title:"Simple"},
     {subject:"math",course:"Math",activity:"medium",read:null,title:"Medium"},
-    {subject:"math",course:"Math",activity:"advanced",read:null,title:"Advanced"}
+    {subject:"math",course:"Math",activity:"advanced",read:null,title:"Advanced"},
+    {subject:"biology",course:"Biology",url:"sanad-biology.html",activity:"9b-9ba",read:null,title:"9Ba · Reactions in plants"},
+    {subject:"biology",course:"Biology",activity:"9b-9bb",read:null,title:"9Bb · Plant adaptations"},
+    {subject:"biology",course:"Biology",activity:"9b-9bc",read:null,title:"9Bc · Plant products"}
   ]
 };
