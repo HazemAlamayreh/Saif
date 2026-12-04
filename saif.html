@@ -35,16 +35,18 @@ async function renderSaifHubProgress(){
  try{
   const rows=await lmsProgress.load('saif');
   const ids=['7Ka','7Kb','7Kc','7Kd','7Ke'];
-  let done=0,partial=0;
+  let done=0,partial=0,progressSum=0;
   ids.forEach(id=>{
    const read=rows.some(x=>x.kind==='lesson_read'&&x.subject==='science'&&x.activity===id);
    const attempts=rows.filter(x=>x.kind==='assignment'&&x.subject==='science'&&x.activity===id+'-practice').sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at));
-   const submitted=Boolean(attempts[0]?.completed);
-   if(read&&submitted)done++;
-   else if(read||attempts.length)partial++;
+   const latest=attempts[0],summary=(latest?.answers||[]).find(x=>x&&x.__lmsSummary)||{};
+   const submitted=Boolean(latest?.completed),qPct=summary.questionCount?Math.round((summary.answeredCount||0)/summary.questionCount*100):0;
+   const progress=submitted&&read?100:Math.min(99,(read?50:0)+(submitted?50:Math.round(qPct/2)));
+   progressSum+=progress;
+   if(progress===100)done++;else if(progress>0)partial++;
   });
-  const percent=Math.round(done/ids.length*100);
-  host.innerHTML='<b>'+done+' of '+ids.length+' lessons completed · '+percent+'%</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(ids.length-done)+' not completed yet'+(partial?' · '+partial+' in progress':'')+'</span>';
+  const percent=Math.round(progressSum/ids.length);
+  host.innerHTML='<b>'+done+' of '+ids.length+' lessons completed · '+percent+'% average progress</b><div class="hub-track"><i style="width:'+percent+'%"></i></div><span>'+(ids.length-done)+' not completed yet'+(partial?' · '+partial+' in progress':'')+'</span>';
  }catch(e){host.textContent='Your lesson progress will appear after sign-in.';}
 }
 lmsProgress.guard(['saif']);renderSaifHubProgress();
