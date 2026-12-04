@@ -44,7 +44,7 @@ async function renderSanadHub(){
     const latest=rows.filter(x=>x.kind==='assignment'&&x.subject===item.subject&&x.activity===item.activity).sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at))[0];
     const summary=(latest?.answers||[]).find(x=>x&&x.__lmsSummary)||{};
     const pct=summary.questionCount?Math.round((summary.answeredCount||0)/summary.questionCount*100):(latest?.completed?100:0);
-    const progress=latest?.completed?100:pct;
+    const progress=latest?.completed?100:Math.min(99,pct);
     progressSum+=progress;if(progress===100)done++;else if(progress>0)partial++;
    });
    const percent=items.length?Math.round(progressSum/items.length):0;
