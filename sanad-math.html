@@ -21,7 +21,7 @@ input.answer{width:100%;padding:14px;border:1px solid #bdcfc1;border-radius:10px
 .feedback{padding:15px;border-radius:12px;margin:16px 0}.good{background:#e7f4e9;border:1px solid #a7d0af}.bad{background:#fff0ed;border:1px solid #e4b6af}
 .feedback strong{display:block;margin-bottom:4px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.secondary{background:#e9efea;color:var(--ink)}
 .reportgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report{border:1px solid var(--line);border-radius:12px;padding:14px}.report b{display:block}
-.score{font-size:38px;font-weight:bold;line-height:1.3}.hidden{display:none!important}.levelcount{font-weight:bold;color:var(--ink);margin-bottom:12px}
+.score{font-size:38px;font-weight:bold;line-height:1.3}.hidden{display:none!important}.levelcount{font-weight:bold;color:var(--ink);margin-bottom:5px}.level-progress{font-size:11px;color:var(--muted);min-height:34px;margin-bottom:10px}.level-progress .mini-track{height:6px;background:#e8eee7;border-radius:10px;overflow:hidden;margin-top:5px}.level-progress .mini-track span{display:block;height:100%;background:var(--green)}
 @media(max-width:720px){.levels{grid-template-columns:1fr}.level p{min-height:0}.reportgrid{grid-template-columns:1fr}.stem{font-size:19px}main{padding:18px 14px 40px}}
 </style>
 <script src="progress-config.js"></script><script src="progress.js"></script></head>
@@ -36,9 +36,9 @@ input.answer{width:100%;padding:14px;border:1px solid #bdcfc1;border-radius:10px
 <section id="home" class="card">
 <h2>Choose your exam</h2>
 <div class="levels">
-<div class="level simple"><span class="tag">LEVEL 1</span><h2>Simple</h2><p>Arithmetic and geometric sequences, basic expanding, factorising and straightforward equations.</p><div class="levelcount">30 questions</div><button onclick="start('simple')">Start Simple</button></div>
-<div class="level medium"><span class="tag">LEVEL 2</span><h2>Medium</h2><p>Quadratic sequences, more complex brackets, factorising with coefficients and solving quadratic equations.</p><div class="levelcount">30 questions</div><button onclick="start('medium')">Start Medium</button></div>
-<div class="level advanced"><span class="tag">LEVEL 3</span><h2>Advanced</h2><p>Multi-step algebra, triple brackets, harder factorising, modelling, age problems and motion formulae.</p><div class="levelcount">30 questions</div><button onclick="start('advanced')">Start Advanced</button></div>
+<div class="level simple"><span class="tag">LEVEL 1</span><h2>Simple</h2><p>Arithmetic and geometric sequences, basic expanding, factorising and straightforward equations.</p><div class="levelcount">30 questions</div><div class="level-progress" id="simple-progress">Progress will appear here.</div><button onclick="start('simple')">Start Simple</button></div>
+<div class="level medium"><span class="tag">LEVEL 2</span><h2>Medium</h2><p>Quadratic sequences, more complex brackets, factorising with coefficients and solving quadratic equations.</p><div class="levelcount">30 questions</div><div class="level-progress" id="medium-progress">Progress will appear here.</div><button onclick="start('medium')">Start Medium</button></div>
+<div class="level advanced"><span class="tag">LEVEL 3</span><h2>Advanced</h2><p>Multi-step algebra, triple brackets, harder factorising, modelling, age problems and motion formulae.</p><div class="levelcount">30 questions</div><div class="level-progress" id="advanced-progress">Progress will appear here.</div><button onclick="start('advanced')">Start Advanced</button></div>
 </div>
 <p class="small">Each level has its own result. Improvement areas are calculated from the topics answered incorrectly in that exam.</p>
 </section>
@@ -178,8 +178,12 @@ function checkAnswer(){
  if(locked)return;const q=BANK[level][index];let correct=false,answer='';
  if(q[0]==='mcq'){if(selected===null){alert('Choose an answer first.');return;}answer=currentChoices[selected];correct=answer===q[3];}
  else{answer=$('freeAnswer').value.trim();if(!answer){alert('Type your answer first.');return;}correct=equivalent(answer,q[3]);}
- locked=true;const result={topic:q[1],question:q[2],correct:correct,expected:q[3],entered:answer,response:answer,explanation:q[5]};results[index]=result;
- try{const key='sanad-math-attempts-'+level;const history=JSON.parse(localStorage.getItem(key)||'[]');history.push({questionIndex:index+1,...result,attemptedAt:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(history));localStorage.setItem('sanad-math-session-'+level,JSON.stringify({results:results,updatedAt:new Date().toISOString()}));}catch(e){}
+ locked=true;const previous=results[index]||null;const result={topic:q[1],question:q[2],correct:correct,expected:q[3],entered:answer,response:answer,explanation:q[5],
+ firstAttemptCorrect:previous?previous.firstAttemptCorrect:correct,firstResponse:previous?previous.firstResponse:answer,
+ attemptCount:(previous?.attemptCount||0)+1};results[index]=result;
+ try{const key='sanad-math-attempts-'+level;const history=JSON.parse(localStorage.getItem(key)||'[]');history.push({questionIndex:index+1,...result,attemptedAt:new Date().toISOString()});localStorage.setItem(key,JSON.stringify(history));localStorage.setItem('sanad-math-session-'+level,JSON.stringify({results:results,updatedAt:new Date().toISOString()}));
+ lmsProgress.record('sanad','assignment','math',level,results.filter(Boolean),false,BANK[level].length);
+ }catch(e){}
  const fb=$('feedback');fb.className='feedback '+(correct?'good':'bad');
  fb.innerHTML='<strong>'+(correct?'Correct! ✓':'Not quite — keep learning')+'</strong><div>'+(correct?'Your answer is correct.':'Correct answer: '+q[3])+'</div><div style="margin-top:7px">'+q[5]+'</div>';
  $('checkBtn').classList.add('hidden');$('nextBtn').textContent=correct?(index===BANK[level].length-1?'Submit exam and view score':'Next question →'):'Try Again ↻';$('nextBtn').onclick=correct?nextQuestion:retryCurrent;$('nextBtn').classList.remove('hidden');
@@ -190,8 +194,8 @@ function nextQuestion(){index++;if(index>=BANK[level].length){showReport();retur
 function showReport(){
  if(!progressRecorded && results.length===BANK[level].length){
   progressRecorded=true;
-  const incorrect=results.filter(result=>result&&!result.correct).map(result=>({topic:result.topic,question:result.question,response:result.response,expected:result.expected,explanation:result.explanation,correct:false}));
-  lmsProgress.record('sanad','assignment','math',level,incorrect,true);
+  const answers=results.map(result=>({...result}));
+  lmsProgress.record('sanad','assignment','math',level,answers,true,BANK[level].length);
   try{localStorage.setItem('sanad-math-completed-'+level,JSON.stringify({completed:true,at:new Date().toISOString(),score:results.filter(x=>x&&x.correct).length,total:results.length}));localStorage.removeItem('sanad-math-session-'+level);}catch(e){}
  }
  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
@@ -202,5 +206,22 @@ function showReport(){
  try{localStorage.setItem('sanad-math-'+level,JSON.stringify({score:total,total:count,percent:percent,completed:new Date().toISOString(),topics:rows}));}catch(e){}
  $('result').innerHTML='<span class="tag">'+LABELS[level].toUpperCase()+' · FINAL RESULT</span><h1>Exam complete</h1><div class="score">'+total+' / '+count+'</div><p><strong>'+percent+'% correct</strong></p><div class="bar"><span style="width:'+percent+'%"></span></div><h2>Topic performance</h2><div class="reportgrid">'+rows.map(x=>'<div class="report"><b>'+x.t+'</b><span>'+x.n+' / '+x.total+' correct · '+x.p+'%</span><div class="bar"><span style="width:'+x.p+'%"></span></div><span class="small">'+(x.p>=85?'Strong performance':x.p>=70?'Developing — a little revision will help':'Improvement area — needs focused practice')+'</span></div>').join('')+'</div><h2 style="margin-top:22px">Improvement areas</h2><div class="feedback '+(weak.length?'bad':'good')+'"><strong>'+(weak.length?'Topics to work on next:':'No major gap identified in this attempt.')+'</strong>'+(weak.length?weak.map(x=>x.t+' ('+x.p+'%)').join(' · '):'Keep practising to make these skills secure.')+'</div><p class="small">This score is based on all '+count+' questions in this completed attempt. Results are saved in this browser on this device.</p><div class="actions"><button onclick="start(level)">Retake this exam</button><button class="secondary" onclick="backHome()">Choose another level</button></div>';
 }
-function backHome(){$('result').classList.add('hidden');$('home').classList.remove('hidden');}
-</script></main><script>lmsProgress.guard(["sanad"]);</script></body></html>
+async function renderLevelProgress(){
+ try{
+  const rows=await lmsProgress.load('sanad');
+  const latest={};
+  rows.filter(x=>x.kind==='assignment'&&x.subject==='math').forEach(x=>{
+   if(!latest[x.activity]||new Date(x.happened_at)>new Date(latest[x.activity].happened_at))latest[x.activity]=x;
+  });
+  ['simple','medium','advanced'].forEach(level=>{
+   const host=$(level+'-progress'),row=latest[level];
+   if(!row){host.textContent='Not started';return;}
+   const summary=(row.answers||[]).find(x=>x&&x.__lmsSummary)||{};
+   const pct=summary.questionCount?Math.round((summary.answeredCount||0)/summary.questionCount*100):0;
+   const first=summary.firstTryPercent===null||summary.firstTryPercent===undefined?'—':summary.firstTryPercent+'%';
+   host.innerHTML='<b>'+(row.completed?'Completed':'In progress')+'</b> · '+(summary.answeredCount||0)+'/'+(summary.questionCount||30)+' answered · First-time accuracy: '+first+'<div class="mini-track"><span style="width:'+(row.completed?100:pct)+'%"></span></div>';
+  });
+ }catch(e){/* Progress summary will refresh after sign-in. */}
+}
+function backHome(){$('result').classList.add('hidden');$('home').classList.remove('hidden');renderLevelProgress();}
+</script></main><script>lmsProgress.guard(["sanad"]);renderLevelProgress();</script></body></html>
