@@ -199,7 +199,8 @@ function showReport(){
   try{localStorage.setItem('sanad-math-completed-'+level,JSON.stringify({completed:true,at:new Date().toISOString(),score:results.filter(x=>x&&x.correct).length,total:results.length}));localStorage.removeItem('sanad-math-session-'+level);}catch(e){}
  }
  $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
- const total=results.filter(x=>x.correct).length, count=results.length, percent=Math.round(total/count*100);\n const firstCount=results.filter(x=>typeof x.firstAttemptCorrect==='boolean').length,firstCorrect=results.filter(x=>x.firstAttemptCorrect===true).length,firstPercent=firstCount?Math.round(firstCorrect/firstCount*100):0;
+ const total=results.filter(x=>x.correct).length, count=results.length, percent=Math.round(total/count*100);
+ const firstCount=results.filter(x=>typeof x.firstAttemptCorrect==='boolean').length,firstCorrect=results.filter(x=>x.firstAttemptCorrect===true).length,firstPercent=firstCount?Math.round(firstCorrect/firstCount*100):0;
  const topics=[...new Set(results.map(x=>x.topic))];
  const rows=topics.map(t=>{const a=results.filter(x=>x.topic===t),n=a.filter(x=>x.correct).length,p=Math.round(n/a.length*100);return {t:t,n:n,total:a.length,p:p};}).sort((a,b)=>a.p-b.p);
  const weak=rows.filter(x=>x.p<70);
