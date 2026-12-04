@@ -121,7 +121,7 @@
     ).length;
     const summary = {
       __lmsSummary: true,
-      questionCount: Number.isFinite(Number(totalQuestions)) ? Number(totalQuestions) : answerItems.length,
+      questionCount: totalQuestions !== null && totalQuestions !== undefined && Number.isFinite(Number(totalQuestions)) ? Number(totalQuestions) : answerItems.length,
       answeredCount,
       correctCount: graded.filter(item => item.correct === true).length,
       wrongCount: graded.filter(item => item.correct === false).length,
