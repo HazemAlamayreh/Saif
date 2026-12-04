@@ -22,7 +22,7 @@ The learner study hubs retain their own browser history. Parent tracks newly com
 
 ### Shared Family progress
 
-Use a dedicated Supabase project. Run `supabase/family-progress.sql` once, provision the three accounts in Supabase Auth using email/password, and assign each account's Auth UUID to its role in `public.family_lms_access` (`saif`, `sanad`, or `parent`). Disable public sign-ups for the project. Populate `progress-config.js` with the project URL and publishable key only. Parent can read both learners' activity. The learner accounts can submit and read their own activity. Until configuration is provided, Parent shows only new activity from this browser.
+Use a dedicated Supabase project. Run `supabase/family-progress.sql` once, provision the three accounts in Supabase Auth using email/password, and assign each account's Auth UUID to its role in `public.family_lms_access` (`saif`, `sanad`, or `parent`). Disable public sign-ups for the project. Set the project URL and public browser API keys in `progress-config.js`. The family invitation page uses the public anon token for Edge gateway verification. The service-role key stays in the Edge environment. Apply `supabase/family-invites.sql` and deploy `supabase/functions/family-signup` for one-time learner invitations. Store only their SHA-256 hashes in the private schema, and pass the random 32-byte tokens in the invitation URL fragment. Invitations expire after seven days. Parent can read both learners' activity. The learner accounts can submit and read their own activity. Until configuration is provided, Parent shows only new activity from this browser.
 
 ## Research and scope
 

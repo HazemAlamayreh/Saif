@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Create your account | عمايرة LMS</title>
+<style>
+body{margin:0;background:#f6f6ef;color:#173c36;font:16px/1.55 Arial,sans-serif}
+main{max-width:440px;margin:40px auto;padding:24px;background:white;border:1px solid #dce4db;border-radius:18px}
+form[hidden]{display:none}form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:bold}input,button{font:inherit;padding:10px;border:1px solid #93ab9f;border-radius:8px}
+button{background:#176751;color:white;font-weight:bold}a{color:#176751}p{margin:8px 0}
+@media(max-width:520px){main{margin:16px}}
+</style>
+<script src="progress-config.js" defer></script>
+<script src="invite.js" defer></script>
+</head>
+<body>
+<main>
+<p><b>عمايرة LMS</b></p>
+<h1>Create your account</h1>
+<form hidden>
+  <label>Email <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+  <label>Password <input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+  <p>Use at least 12 characters.</p>
+  <button type="submit">Create account</button>
+</form>
+<p role="status"></p>
+<a href="index.html">Back to عمايرة LMS</a>
+</main>
+</body>
+</html>

@@ -1,2 +1,1 @@
-// Fill in the personal project's URL and publishable key when it is ready.
-window.lmsProgressConfig = {url: '', publishableKey: ''};
+window.lmsProgressConfig = {"url":"https://aodjxqlmsmvydpngbsgx.supabase.co","publishableKey":"sb_publishable_xIiFK0TsnbuUFzyQtelubg_UN_mUvwX","gatewayAnonKey":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFvZGp4cWxtc212eWRwbmdic2d4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODM3OTcsImV4cCI6MjExMTk1OTc5N30.Qw3kzIFdAYubU_dLoej0EBtGHI1cMYExTBACsHOVuAQ"};
