@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Saif's Grade 6 Math practice exam based on highlighted mistakes.">
+<title>Saif’s Math | Mistakes Only Exam</title>
+<script src="progress-config.js"></script><script src="progress.js"></script>
+<style>
+:root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db;--red:#a83b32;--gold:#eea23b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 18px 50px}.back{color:var(--green);font-weight:bold;text-decoration:none}
+.hero,.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);margin-top:18px}
+.hero{background:#e3eee3;border:0}.tag{display:inline-block;background:var(--mint);color:var(--green);padding:4px 12px;border-radius:30px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(29px,5vw,42px);line-height:1.2;margin:10px 0}h2{margin:8px 0}p{color:var(--muted)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.meta span{background:#ffffffbd;border:1px solid #dce4db;border-radius:30px;padding:5px 11px;font-size:12px}
+button{border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:bold;padding:12px 16px;cursor:pointer;font-size:15px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.bar{height:8px;background:#e8eee7;border-radius:10px;overflow:hidden;margin:14px 0}.bar span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+.topic{font-size:12px;letter-spacing:.5px;color:var(--muted);font-weight:bold}.stem{font-size:22px;font-weight:bold;margin:20px 0;line-height:1.5}
+.choices{display:grid;gap:10px}.choice{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:left;font-weight:normal;width:100%;padding:14px 16px}
+.choice:hover{border-color:var(--green)}.choice.selected{outline:2px solid var(--green);background:#eff6ef}.choice:disabled{cursor:default;opacity:1}
+.feedback{padding:15px;border-radius:12px;margin:16px 0}.good{background:#e7f4e9;border:1px solid #a7d0af}.bad{background:#fff0ed;border:1px solid #e4b6af}
+.feedback strong{display:block;margin-bottom:4px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.secondary{background:#e9efea;color:var(--ink)}
+.small{color:var(--muted);font-size:13px}.hidden{display:none!important}.score{font-size:38px;font-weight:bold;line-height:1.3}
+.reportgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.report{border:1px solid var(--line);border-radius:12px;padding:14px}.report b{display:block}
+.review-list{display:grid;gap:10px}.review-item{background:#fbfcf9;border:1px solid var(--line);border-radius:11px;padding:12px}.review-item b{display:block}
+@media(max-width:650px){main{padding:18px 13px 40px}.stem{font-size:19px}.reportgrid{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<a class="back" href="saif.html">← Back to Saif’s subjects</a>
+<section class="hero">
+<span class="tag">SAIF · GRADE 6 · MATH</span>
+<h1>Mistakes Only Exam</h1>
+<p>30 multiple-choice questions focused on the skills highlighted in your workbook corrections. Read each question carefully, choose one answer, and check your work.</p>
+<div class="meta"><span>30 questions</span><span>No timer</span><span>Instant feedback</span><span>Step-by-step explanations</span></div>
+<p class="small">You can retry a question after feedback. Your first answer is still recorded so we can see which skills need more practice.</p>
+</section>
+<section id="home" class="card">
+<h2>Ready to practise?</h2>
+<p>The exam covers fractions and decimals, time, percentages, fractions of amounts and areas, algebraic substitution, formulae, expanding brackets, and multiplication of algebraic terms.</p>
+<div id="saved-progress" class="small">Previous progress will appear here.</div>
+<div class="actions"><button onclick="startExam()">Start 30-question exam →</button><a class="back" href="saif.html" style="align-self:center">Back to subjects</a></div>
+</section>
+<section id="quiz" class="card hidden" aria-live="polite">
+<div class="qtop"><span class="tag">MISTAKES ONLY</span><b id="counter"></b></div>
+<div class="bar"><span id="progress"></span></div>
+<div class="topic" id="topic"></div>
+<div class="stem" id="stem"></div>
+<div id="answerArea"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="actions"><button id="checkBtn" onclick="checkAnswer()">Check answer</button><button id="nextBtn" class="secondary hidden" onclick="nextQuestion()">Next question →</button></div>
+</section>
+<section id="result" class="card hidden"></section>
+<script>
+const BANK = [
+{topic:"Fractions as decimals",text:"Write 13/5 as a decimal.",options:["2.6","1.6","0.26","2.06"],answer:"2.6",why:"Divide the numerator by the denominator: 13 ÷ 5 = 2.6."},
+{topic:"Fractions as decimals",text:"Write 24/60 as a decimal.",options:["0.04","0.4","2.4","0.6"],answer:"0.4",why:"24 ÷ 60 = 0.4. You can also simplify 24/60 to 2/5, which is 0.4."},
+{topic:"Fractions as decimals",text:"Write 12/16 as a decimal.",options:["0.75","0.12","0.6","1.25"],answer:"0.75",why:"12/16 simplifies to 3/4. Three quarters is 0.75."},
+{topic:"Fractions as decimals",text:"Write 3/8 as a decimal.",options:["0.375","0.38","0.35","3.8"],answer:"0.375",why:"Divide 3 by 8: 3 ÷ 8 = 0.375."},
+{topic:"Time: hours to minutes",text:"How many minutes are in 0.25 hour?",options:["15 minutes","25 minutes","20 minutes","10 minutes"],answer:"15 minutes",why:"To change hours into minutes, multiply by 60: 0.25 × 60 = 15."},
+{topic:"Time: hours to minutes",text:"How many minutes are in 0.15 hour?",options:["9 minutes","15 minutes","6 minutes","90 minutes"],answer:"9 minutes",why:"0.15 × 60 = 9 minutes."},
+{topic:"Time: hours to minutes",text:"How many minutes are in 1/4 hour?",options:["15 minutes","20 minutes","25 minutes","4 minutes"],answer:"15 minutes",why:"One quarter of 60 minutes is 60 ÷ 4 = 15 minutes."},
+{topic:"Fractions of amounts",text:"A recipe needs 2/3 cup of sugar for one batch. How much sugar is needed for 4 batches?",options:["2 2/3 cups","1 1/3 cups","8 cups","2 cups"],answer:"2 2/3 cups",why:"Multiply 2/3 by 4: 8/3 = 2 2/3 cups."},
+{topic:"Fractions of amounts",text:"A tank holds 200 litres. 3/8 of the water leaks out. How many litres leak out?",options:["75 litres","25 litres","60 litres","125 litres"],answer:"75 litres",why:"First find 1/8: 200 ÷ 8 = 25. Then multiply by 3: 25 × 3 = 75 litres."},
+{topic:"Fractions of area",text:"A rectangle is 18 cm long and 10 cm wide. Ali shades 2/5 of it. What area is shaded?",options:["72 cm²","36 cm²","90 cm²","180 cm²"],answer:"72 cm²",why:"Area = 18 × 10 = 180 cm². Shaded area = 2/5 × 180 = 72 cm²."},
+{topic:"Fractions of area",text:"A rectangle is 15 cm long and 8 cm wide. Layla shades 2/5 of it. What area does she shade?",options:["48 cm²","24 cm²","60 cm²","120 cm²"],answer:"48 cm²",why:"Find the whole area first: 15 × 8 = 120 cm². Then multiply by 2/5: 120 ÷ 5 × 2 = 48 cm²."},
+{topic:"Adding fractions",text:"Find 7/12 + 5/8.",options:["1 5/24","12/20","29/96","1 1/24"],answer:"1 5/24",why:"The common denominator is 24. 7/12 = 14/24 and 5/8 = 15/24. Their sum is 29/24 = 1 5/24."},
+{topic:"Comparing fractions",text:"Yousef completed 7/10 of his homework. Dana completed 3/4. Who completed more, and by how much?",options:["Dana by 1/20","Yousef by 1/20","Dana by 1/10","Yousef by 1/10"],answer:"Dana by 1/20",why:"Use denominator 40: 7/10 = 28/40 and 3/4 = 30/40. Dana completed 2/40 = 1/20 more."},
+{topic:"Decimals and percentages",text:"Which percentage is equal to the decimal 0.375?",options:["37.5%","3.75%","375%","0.375%"],answer:"37.5%",why:"To change a decimal to a percentage, multiply by 100: 0.375 × 100 = 37.5%."},
+{topic:"Decimals and percentages",text:"Write 3/8 as a percentage.",options:["37.5%","0.375%","3.8%","38%"],answer:"37.5%",why:"3/8 = 0.375. Multiply by 100 to get 37.5%."},
+{topic:"Decimals and percentages",text:"Write 1.6 as a percentage.",options:["160%","16%","1.6%","0.16%"],answer:"160%",why:"Multiply the decimal by 100: 1.6 × 100 = 160%."},
+{topic:"Decimals and percentages",text:"35% written as a decimal is…",options:["0.35","3.5","0.035","35.0"],answer:"0.35",why:"To change a percentage to a decimal, divide by 100: 35 ÷ 100 = 0.35."},
+{topic:"Writing formulae",text:"Amir has £11. He spends £n. Which formula gives the amount A he has left?",options:["A = 11 − n","A = n − 11","A = 11 + n","A = 11n"],answer:"A = 11 − n",why:"Start with £11 and subtract the amount spent, n. The money left is 11 − n."},
+{topic:"Algebra and age",text:"A man is n years old. How old was he 12 years ago?",options:["n − 12","12 − n","n + 12","12n"],answer:"n − 12",why:"Twelve years ago means subtract 12 from his current age: n − 12."},
+{topic:"Algebra and age",text:"A man is n years old. His wife is 6 years younger. How old is his wife?",options:["n − 6","6 − n","n + 6","6n"],answer:"n − 6",why:"Six years younger means subtract 6 from his age."},
+{topic:"Substitution with negative numbers",text:"Find 3a + b when a = 2 and b = −4.",options:["2","10","−2","−10"],answer:"2",why:"Substitute carefully: 3(2) + (−4) = 6 − 4 = 2."},
+{topic:"Substitution with negative numbers",text:"Find 5a − 2b when a = 2 and b = −4.",options:["18","2","−18","−2"],answer:"18",why:"5(2) − 2(−4) = 10 + 8 = 18. Subtracting a negative becomes addition."},
+{topic:"Substitution in formulae",text:"Find g + 2f when g = 22 and f = 8.",options:["38","30","60","46"],answer:"38",why:"Substitute the values: 22 + 2(8) = 22 + 16 = 38."},
+{topic:"Substitution in formulae",text:"Find n/5 when n = 85.",options:["17","80","425","15"],answer:"17",why:"Substitute n = 85: 85 ÷ 5 = 17."},
+{topic:"Expanding brackets",text:"Expand 4x(4 − x).",options:["16x − 4x²","16x − x²","8x − 4x²","16x + 4x²"],answer:"16x − 4x²",why:"Multiply 4x by each term: 4x × 4 = 16x, and 4x × (−x) = −4x²."},
+{topic:"Expanding brackets",text:"Expand 7(5 + g).",options:["35 + 7g","12 + 7g","35 + g","35g"],answer:"35 + 7g",why:"Multiply both terms inside the brackets by 7: 7 × 5 = 35 and 7 × g = 7g."},
+{topic:"Expanding brackets",text:"Expand 11(3s − 4).",options:["33s − 44","33s − 4","14s − 44","33s + 44"],answer:"33s − 44",why:"11 × 3s = 33s and 11 × (−4) = −44."},
+{topic:"Multiplying algebraic terms",text:"Work out 6m × (−2m).",options:["−12m²","12m²","−8m²","−12m"],answer:"−12m²",why:"Multiply the numbers: 6 × (−2) = −12. Then m × m = m²."},
+{topic:"Collecting like terms",text:"Simplify 4a + 9 + 6a − 3.",options:["10a + 6","10a + 12","2a + 6","10a − 6"],answer:"10a + 6",why:"Collect matching terms: 4a + 6a = 10a, and 9 − 3 = 6."},
+{topic:"Collecting like terms",text:"Simplify 11a + 6b − 4a + 2b.",options:["7a + 8b","15a + 8b","7a + 4b","17ab"],answer:"7a + 8b",why:"Combine the a terms: 11a − 4a = 7a. Combine the b terms: 6b + 2b = 8b."}
+];
+let index=0,results=[],selected=null,locked=false,currentChoices=[];
+const $=id=>document.getElementById(id);
+function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startExam(){index=0;results=[];selected=null;locked=false;$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');renderQuestion();}
+function renderQuestion(){
+ const q=BANK[index];locked=false;selected=null;currentChoices=shuffle(q.options);
+ $('counter').textContent='Question '+(index+1)+' of '+BANK.length;
+ $('progress').style.width=(index/BANK.length*100)+'%';
+ $('topic').textContent='SKILL: '+q.topic.toUpperCase();$('stem').textContent=q.text;
+ $('feedback').className='feedback hidden';$('feedback').textContent='';
+ $('checkBtn').classList.remove('hidden');$('nextBtn').classList.add('hidden');
+ const wrap=document.createElement('div');wrap.className='choices';
+ currentChoices.forEach((choice,i)=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+choice;b.onclick=()=>{if(locked)return;selected=choice;[...wrap.children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');};wrap.appendChild(b);});
+ $('answerArea').replaceChildren(wrap);
+}
+function checkAnswer(){
+ if(locked)return;
+ if(selected===null){alert('Choose an answer first.');return;}
+ const q=BANK[index],correct=selected===q.answer,previous=results[index]||{};
+ locked=true;
+ const result={topic:q.topic,question:q.text,correct,expected:q.answer,entered:selected,response:selected,explanation:q.why,
+ firstAttemptCorrect:typeof previous.firstAttemptCorrect==='boolean'?previous.firstAttemptCorrect:correct,
+ firstResponse:previous.firstResponse||selected,attemptCount:(previous.attemptCount||0)+1};
+ results[index]=result;
+ try{
+  localStorage.setItem('saif-math-mistakes-session',JSON.stringify({index,results,updatedAt:new Date().toISOString()}));
+  lmsProgress.record('saif','assignment','math','mistakes-only',results.filter(Boolean),false,BANK.length);
+ }catch(e){}
+ const fb=$('feedback');fb.className='feedback '+(correct?'good':'bad');
+ fb.innerHTML='<strong>'+(correct?'Correct! ✓':'Not quite — try again')+'</strong><div>'+(correct?'Your answer is correct.':'Correct answer: '+q.answer)+'</div><div style="margin-top:7px">'+q.why+'</div>';
+ $('checkBtn').classList.add('hidden');
+ $('nextBtn').textContent=correct?(index===BANK.length-1?'Finish exam and see results':'Next question →'):'Try this question again ↻';
+ $('nextBtn').onclick=correct?nextQuestion:retryQuestion;$('nextBtn').classList.remove('hidden');
+ document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+}
+function retryQuestion(){renderQuestion();}
+function nextQuestion(){index++;if(index>=BANK.length){finishExam();return;}renderQuestion();}
+function finishExam(){
+ $('quiz').classList.add('hidden');$('result').classList.remove('hidden');
+ $('progress').style.width='100%';
+ const firstCorrect=results.filter(x=>x&&x.firstAttemptCorrect).length,finalCorrect=results.filter(x=>x&&x.correct).length;
+ const topics=[...new Set(BANK.map(x=>x.topic))];
+ const rows=topics.map(t=>{const qs=BANK.map((q,i)=>({q,r:results[i]})).filter(x=>x.q.topic===t);const first=qs.filter(x=>x.r&&x.r.firstAttemptCorrect).length;const final=qs.filter(x=>x.r&&x.r.correct).length;return {topic:t,first,total:qs.length,final,pct:Math.round(first/qs.length*100)};}).sort((a,b)=>a.pct-b.pct);
+ const weak=rows.filter(x=>x.pct<70);
+ try{
+  localStorage.removeItem('saif-math-mistakes-session');
+  localStorage.setItem('saif-math-mistakes-result',JSON.stringify({firstCorrect,total:BANK.length,completed:new Date().toISOString(),topics:rows}));
+  lmsProgress.record('saif','assignment','math','mistakes-only',results,true,BANK.length);
+ }catch(e){}
+ $('result').innerHTML='<span class="tag">MATH · FINAL RESULT</span><h1>Exam complete!</h1><div class="score">'+firstCorrect+' / '+BANK.length+'</div><p><strong>First-attempt score: '+Math.round(firstCorrect/BANK.length*100)+'%</strong></p><p>You corrected '+(finalCorrect-firstCorrect)+' question(s) after feedback.</p><div class="bar"><span style="width:'+(firstCorrect/BANK.length*100)+'%"></span></div><h2>Skills to review</h2><div class="reportgrid">'+rows.map(x=>'<div class="report"><b>'+x.topic+'</b><span>'+x.first+'/'+x.total+' correct first time · '+x.pct+'%</span><div class="bar"><span style="width:'+x.pct+'%"></span></div><span class="small">'+(x.pct>=85?'Strong':x.pct>=70?'Nearly there':'Needs more practice')+'</span></div>').join('')+'</div><h2 style="margin-top:22px">Focus for the next practice</h2><div class="feedback '+(weak.length?'bad':'good')+'"><strong>'+(weak.length?'Review these skills:':'Great work!')+'</strong>'+(weak.length?weak.map(x=>x.topic+' ('+x.pct+'%)').join(' · '):'No major weak area appeared in this attempt. Keep practising to make the skills secure.')+'</div><h2>Questions to revisit</h2><div class="review-list">'+results.map((x,i)=>x.firstAttemptCorrect?'':('<div class="review-item"><b>Q'+(i+1)+'. '+x.question+'</b><span class="small">Correct answer: '+x.expected+'</span></div>')).filter(Boolean).join('')+'</div><p class="small">Your answers and incorrect attempts are saved to Saif’s learning progress for Parent review.</p><div class="actions"><button onclick="startExam()">Try the exam again</button><button class="secondary" onclick="goHome()">Back to Math</button></div>';
+}
+function goHome(){$('result').classList.add('hidden');$('home').classList.remove('hidden');renderSavedProgress();}
+function renderSavedProgress(){
+ try{const saved=JSON.parse(localStorage.getItem('saif-math-mistakes-result')||'null');if(saved)$('saved-progress').textContent='Last attempt: '+saved.firstCorrect+'/'+saved.total+' correct on the first try.';else $('saved-progress').textContent='No completed attempt yet.';}catch(e){}
+}
+renderSavedProgress();
+</script>
+</main><script>lmsProgress.guard(['saif']);</script></body></html>
