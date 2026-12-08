@@ -7,7 +7,7 @@ window.lmsCatalog = {
     {subject:"science",course:"Science",activity:"7Kd-practice",read:"7Kd",title:"7Kd · Pressure"},
     {subject:"science",course:"Science",activity:"7Ke-practice",read:"7Ke",title:"7Ke · Balanced and Unbalanced Forces"},
     {subject:"science",course:"Science",activity:"achievement-test",read:null,title:"Achievement Test"},
-    {subject:"math",course:"Math",url:"saif-math.html",activity:"mistakes-only",read:null,title:"Math · Mistakes Only Exam (30 questions)"}
+    {subject:"math",course:"Math",url:"saif-math.html",activity:"mistakes-only",read:null,title:"Math · Mistakes Only Exam (38 questions)"}
   ],
   sanad: [
     {subject:"math",course:"Math",url:"sanad-math.html",activity:"simple",read:null,title:"Simple"},
