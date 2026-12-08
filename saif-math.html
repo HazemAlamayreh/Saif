@@ -32,15 +32,15 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <section class="hero">
 <span class="tag">SAIF · GRADE 6 · MATH</span>
 <h1>Mistakes Only Exam</h1>
-<p>30 multiple-choice questions focused on the skills highlighted in your workbook corrections. Read each question carefully, choose one answer, and check your work.</p>
-<div class="meta"><span>30 questions</span><span>No timer</span><span>Instant feedback</span><span>Step-by-step explanations</span></div>
+<p>38 multiple-choice questions focused on the skills highlighted in your workbook corrections. Read each question carefully, choose one answer, and check your work.</p>
+<div class="meta"><span>38 questions</span><span>No timer</span><span>Instant feedback</span><span>Step-by-step explanations</span></div>
 <p class="small">You can retry a question after feedback. Your first answer is still recorded so we can see which skills need more practice.</p>
 </section>
 <section id="home" class="card">
 <h2>Ready to practise?</h2>
 <p>The exam covers fractions and decimals, time, percentages, fractions of amounts and areas, algebraic substitution, formulae, expanding brackets, and multiplication of algebraic terms.</p>
 <div id="saved-progress" class="small">Previous progress will appear here.</div>
-<div class="actions"><button onclick="startExam()">Start 30-question exam →</button><a class="back" href="saif.html" style="align-self:center">Back to subjects</a></div>
+<div class="actions"><button onclick="startExam()">Start 38-question exam →</button><a class="back" href="saif.html" style="align-self:center">Back to subjects</a></div>
 </section>
 <section id="quiz" class="card hidden" aria-live="polite">
 <div class="qtop"><span class="tag">MISTAKES ONLY</span><b id="counter"></b></div>
@@ -84,7 +84,15 @@ const BANK = [
 {topic:"Multiplying algebraic terms",text:"Work out 6m × (−2m).",options:["−12m²","12m²","−8m²","−12m"],answer:"−12m²",why:"Multiply the numbers: 6 × (−2) = −12. Then m × m = m²."},
 {topic:"Collecting like terms",text:"Simplify 4a + 9 + 6a − 3.",options:["10a + 6","10a + 12","2a + 6","10a − 6"],answer:"10a + 6",why:"Collect matching terms: 4a + 6a = 10a, and 9 − 3 = 6."},
 {topic:"Collecting like terms",text:"Simplify 11a + 6b − 4a + 2b.",options:["7a + 8b","15a + 8b","7a + 4b","17ab"],answer:"7a + 8b",why:"Combine the a terms: 11a − 4a = 7a. Combine the b terms: 6b + 2b = 8b."}
-];
+,
+{topic:"Order of operations and square roots",text:"Work out √64 + 2 × 6.",options:["20","60","84","16"],answer:"20",why:"Do the square root and multiplication before addition: √64 = 8 and 2 × 6 = 12. Then 8 + 12 = 20."},
+{topic:"Powers with negative numbers",text:"Work out (−3)³.",options:["−27","27","−9","9"],answer:"−27",why:"(−3)³ = (−3) × (−3) × (−3) = 9 × (−3) = −27."},
+{topic:"Multiplying positive and negative integers",text:"Work out −5 × +3.",options:["−15","15","−8","8"],answer:"−15",why:"A negative number multiplied by a positive number gives a negative answer. 5 × 3 = 15, so the answer is −15."},
+{topic:"Multiplying negative integers",text:"Work out −8 × −5.",options:["40","−40","−13","13"],answer:"40",why:"A negative multiplied by a negative gives a positive. 8 × 5 = 40."},
+{topic:"Multiplying positive and negative integers",text:"Work out −9 × +6.",options:["−54","54","−15","15"],answer:"−54",why:"Different signs give a negative answer. 9 × 6 = 54, so the answer is −54."},
+{topic:"Integer word problems",text:"An elevator starts at floor 0, goes down 6 floors, then goes up 11 floors. Which floor is it on?",options:["5","−17","−5","17"],answer:"5",why:"Going down 6 gives −6. Going up 11 means add 11: −6 + 11 = 5."},
+{topic:"Multiples",text:"Which list shows the first five positive multiples of 9?",options:["9, 18, 27, 36, 45","9, 18, 26, 36, 45","9, 18, 27, 35, 45","1, 9, 18, 27, 36"],answer:"9, 18, 27, 36, 45",why:"Keep adding 9: 9, then 18, 27, 36 and 45."},
+{topic:"Prime numbers",text:"Is 51 a prime number? Choose the best explanation.",options:["No. 51 = 3 × 17, so it has factors other than 1 and itself.","Yes. It is odd.","No. Every number ending in 1 is not prime.","Yes. It has exactly two factors."],answer:"No. 51 = 3 × 17, so it has factors other than 1 and itself.",why:"A prime number has exactly two positive factors: 1 and itself. Since 51 = 3 × 17, it is composite, not prime."}];
 let index=0,results=[],selected=null,locked=false,currentChoices=[];
 const $=id=>document.getElementById(id);
 function shuffle(list){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
