@@ -111,8 +111,10 @@ const activity='past-tense-worksheet';
 function collect(){const out=[];const els=[...form.elements].filter(e=>e.name);const grouped=new Map();for(const e of els){if(!grouped.has(e.name))grouped.set(e.name,[]);if((e.type==='radio'||e.type==='checkbox')&&!e.checked)continue;grouped.get(e.name).push(e.value||'');}
 for(const [name,values] of grouped){const response=values.join(' / ');if(response.trim())out.push({question:name,response,correct:null});}return out;}
 form.addEventListener('submit',async e=>{e.preventDefault();const answers=collect();if(!answers.length){statusBox.style.display='block';statusBox.textContent='لم تُدخل أي إجابة بعد.';return;}
-await lmsProgress.record('sanad','assignment','arabic',activity,answers,true,answers.length);
-statusBox.style.display='block';statusBox.textContent='تم حفظ إجاباتك وإنهاء الامتحان. هذا الامتحان كتابي، وستتم مراجعة الإجابات دون تحويلها إلى اختيار من متعدد. عدد الإجابات المحفوظة: '+answers.length+'.';
+const total= new Set([...form.elements].filter(e=>e.name).map(e=>e.name)).size;
+const completed=answers.length>=total;
+await lmsProgress.record('sanad','assignment','arabic',activity,answers,completed,total);
+statusBox.style.display='block';statusBox.textContent=completed?'تم حفظ إجاباتك وإنهاء الامتحان. هذا الامتحان كتابي، وستتم مراجعة الإجابات كما وردت في ورقة العمل.':'تم حفظ إجاباتك كعمل غير مكتمل. أكمل بقية الفراغات ثم اضغط حفظ الإجابات وإنهاء الامتحان. الإجابات المحفوظة: '+answers.length+' من '+total+'.';
 window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
 });
 document.getElementById('clear').addEventListener('click',()=>{if(confirm('هل تريد مسح جميع الإجابات؟')){form.reset();statusBox.style.display='none';}});
