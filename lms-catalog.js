@@ -15,6 +15,7 @@ window.lmsCatalog = {
     {subject:"math",course:"Math",activity:"advanced",read:null,title:"Advanced"},
     {subject:"biology",course:"Biology",url:"sanad-biology.html",activity:"9b-9ba",read:null,title:"9Ba · Reactions in plants"},
     {subject:"biology",course:"Biology",activity:"9b-9bb",read:null,title:"9Bb · Plant adaptations"},
-    {subject:"biology",course:"Biology",activity:"9b-9bc",read:null,title:"9Bc · Plant products"}
+    {subject:"biology",course:"Biology",activity:"9b-9bc",read:null,title:"9Bc · Plant products"},
+    {subject:"arabic",course:"Arabic",url:"sanad-arabic.html",activity:"past-tense-worksheet",read:null,title:"بناء الفعل الماضي · امتحان كتابي"}
   ]
 };
