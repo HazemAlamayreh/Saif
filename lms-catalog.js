@@ -16,6 +16,8 @@ window.lmsCatalog = {
     {subject:"biology",course:"Biology",url:"sanad-biology.html",activity:"9b-9ba",read:null,title:"9Ba · Reactions in plants"},
     {subject:"biology",course:"Biology",activity:"9b-9bb",read:null,title:"9Bb · Plant adaptations"},
     {subject:"biology",course:"Biology",activity:"9b-9bc",read:null,title:"9Bc · Plant products"},
-    {subject:"arabic",course:"Arabic",url:"sanad-arabic.html",activity:"past-tense-worksheet",read:null,title:"بناء الفعل الماضي · امتحان كتابي"}
+    {subject:"arabic",course:"Arabic",url:"sanad-arabic.html",activity:"past-tense-worksheet",read:null,title:"بناء الفعل الماضي · امتحان كتابي"},
+    {subject:"social-studies",course:"Social Studies",url:"sanad-social-studies-lesson3.html",activity:"social-lesson3",read:null,title:"الدرس الثالث · الأخطار والكوارث الطبيعية"},
+    {subject:"social-studies",course:"Social Studies",url:"sanad-social-studies-lesson4.html",activity:"social-lesson4",read:null,title:"الدرس الرابع · إدارة الكوارث الطبيعية"}
   ]
 };
