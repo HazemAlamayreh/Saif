@@ -16,8 +16,8 @@ a{color:var(--green);font-weight:bold;text-decoration:none}.hero,.panel,.result{
 @media(max-width:600px){main{padding:13px 9px}.hero,.panel,.result{padding:15px}.question{padding:13px}}
 </style></head><body><main>
 <a href="sanad-physics.html">← Back to Physics</a>
-<section class="hero"><div class="eyebrow">SANAD · GRADE 8 · PHYSICS</div><h1>School Exam Simulation</h1><h2>9Ib · Energy for Movement</h2><p class="muted">Achievement Test Questions from Study Sheet 2. The original question wording and question formats are retained. Answer each question, then check it to see the correct answer or model-answer guidance immediately.</p><div class="meta"><span class="pill">6 original questions</span><span class="pill">Immediate feedback</span><span class="pill">No hints</span><span class="pill">Saved progress</span></div></section>
-<section class="panel"><div class="qhead"><b>Your progress</b><span class="note" id="count">0 / 6 checked</span></div><div class="progress"><i id="bar"></i></div><p class="note">For written answers, the model answer is shown after checking. Mark whether your answer expresses the same scientific meaning; exact wording is not required.</p><div id="questions"></div><div class="actions"><button class="secondary" id="save" type="button">Save and continue later</button><button class="primary" id="finish" type="button">Finish simulation</button></div><div class="status" id="status"></div></section>
+<section class="hero"><div class="eyebrow">SANAD · GRADE 8 · PHYSICS</div><h1>School Exam Simulation</h1><h2>9Ib · Energy for Movement</h2><p class="muted">Achievement Test Questions from Study Sheet 2. The original question wording and question formats are retained. Answer each question, then check it to see the correct answer or model-answer guidance immediately.</p><div class="meta"><span class="pill">Achievement Test · Coursebook Q1–9 · Workbook page 78</span><span class="pill">Immediate feedback</span><span class="pill">No hints</span><span class="pill">Saved progress</span></div></section>
+<section class="panel"><div class="qhead"><b>Your progress</b><span class="note" id="count">0 checked</span></div><div class="progress"><i id="bar"></i></div><p class="note">For written answers, the model answer is shown after checking. Mark whether your answer expresses the same scientific meaning; exact wording is not required.</p><div id="questions"></div><div class="actions"><button class="secondary" id="save" type="button">Save and continue later</button><button class="primary" id="finish" type="button">Finish simulation</button></div><div class="status" id="status"></div></section>
 <section class="result hidden" id="result"></section></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -56,6 +56,57 @@ const data=[
 {id:"q6a",prompt:"This question is about energy conservation. a) Complete the sentence: The law of conservation of energy states that energy cannot be _________ or ___________.",kind:"fill",options:["created","destroyed","transferred","stored"],blanks:[{label:"Energy cannot be _________ or ___________.",answers:["created","destroyed"]}],answer:"created or destroyed.",explain:"Energy cannot be created or destroyed; it can be transferred and stored in different ways."},
 {id:"q6b",prompt:"b) The diagram shows the energy transfer in an electric lamp. (i) Calculate the energy transferred as heat to the surroundings.",kind:"number",answer:"20 J",accepted:["20","20j","20 joules"],explain:"Wasted energy transferred as heat = 80 J input − 60 J transferred as light = 20 J."},
 {id:"q6c",prompt:"(ii) Calculate the efficiency of the electric lamp.",kind:"number",answer:"75%",accepted:["75","75%"],explain:"Efficiency = (useful energy transferred ÷ total energy supplied) × 100 = (60 ÷ 80) × 100 = 75%."}
+]},
+{id:"cb1",title:"Coursebook · Question 1",parts:[
+{id:"cb1a",prompt:"Write down three examples of substances or objects that are stores of chemical energy.",kind:"text",answer:"Any three: food (for example fat or sugar), fuels (petrol, oil, wood or gas), cells/batteries, or muscles.",explain:"Chemical energy is stored in the chemicals in food, fuels, batteries and muscles."}
+]},
+{id:"cb2",title:"Coursebook · Question 2",parts:[
+{id:"cb2a",prompt:"Explain how the galley in photo B could be said to be using solar power.",kind:"text",answer:"The humans moving the oars get their energy from food. Energy in animals/meat came from energy stored in plants, which originally came from the Sun.",explain:"Trace the energy pathway: sunlight → plants → food (including meat) → people rowing the galley."}
+]},
+{id:"cb3",title:"Coursebook · Question 3",parts:[
+{id:"cb3a",prompt:"Write down one factor that affects the amount of kinetic energy stored in an object.",kind:"text",answer:"The mass of the object or its speed.",explain:"Kinetic energy depends on both mass and speed. One of these factors is enough for this question."}
+]},
+{id:"cb4",title:"Coursebook · Question 4",parts:[
+{id:"cb4a",prompt:"Explain how energy stored in coal originally came from the Sun.",kind:"text",answer:"Coal is made from the remains of plants. These plants originally got their energy from the Sun.",explain:"Plants stored energy from sunlight as chemical energy; ancient plant remains eventually formed coal."}
+]},
+{id:"cb5",title:"Coursebook · Question 5",parts:[
+{id:"cb5a",prompt:"An archer uses a bow to shoot an arrow. (a) How is energy stored just before she shoots?",kind:"text",answer:"As elastic potential (strain) energy in the bent bow.",explain:"A bent or stretched object stores elastic potential energy."},
+{id:"cb5b",prompt:"(b) What happens to this energy as she shoots?",kind:"text",answer:"It is transferred to the arrow, where it is stored as kinetic energy.",explain:"The stored elastic potential energy is transferred to the moving arrow as kinetic energy."}
+]},
+{id:"cb6",title:"Coursebook · Question 6",parts:[
+{id:"cb6a",prompt:"(a) Give two examples of objects or substances that store gravitational potential energy.",kind:"text",answer:"Any two objects in raised positions: a box on a shelf, a diver on a diving board, water behind a dam, or a boulder at the top of a hill.",explain:"Gravitational potential energy is stored by objects in raised positions."},
+{id:"cb6b",prompt:"(b) Describe two factors that affect the amount of gravitational potential energy stored in an object.",kind:"text",answer:"The height of the object and its mass. (Gravitational field strength is also relevant.)",explain:"A heavier object or an object at a greater height stores more gravitational potential energy in the same gravitational field."}
+]},
+{id:"cb7",title:"Coursebook · Question 7",parts:[
+{id:"cb7a",prompt:"Write down three energy resources that are renewable.",kind:"text",answer:"Any three: wind, moving water (including tides, waves or hydroelectricity), solar, or wood if grown sustainably.",explain:"Renewable resources can be replaced quickly and will not run out."},
+{id:"cb7b",prompt:"Write down three energy resources that are non-renewable.",kind:"text",answer:"Any three: fossil fuels (coal, oil or gas), nuclear fuel, or wood if it is not grown sustainably.",explain:"Non-renewable resources are used faster than they are produced and will eventually run out."}
+]},
+{id:"cb8",title:"Coursebook · Question 8",parts:[
+{id:"cb8a",prompt:"Early steam engines had efficiencies of only a few per cent. (a) What energy store did steam engines use?",kind:"text",answer:"Energy stored in the chemicals in coal.",explain:"Burning coal releases the chemical energy stored in the fuel."},
+{id:"cb8b",prompt:"(b) Was most of this energy transferred as wasted or useful energy? Explain your answer.",kind:"text",answer:"Wasted energy. A low efficiency means only a small amount of the total energy transferred was transferred to useful energy.",explain:"If efficiency is only a few per cent, most of the input energy is not transferred usefully."},
+{id:"cb8c",prompt:"(c) Suggest two ways in which energy might have been wasted.",kind:"text",answer:"Energy transferred to the engine or surroundings by heating, and energy transferred to the surroundings by sound.",explain:"Accept heating and sound as two forms of wasted energy."}
+]},
+{id:"cb9",title:"Coursebook · Question 9",parts:[
+{id:"cb9a",prompt:"A man pushes his daughter on a swing to make her start moving. (a) Draw an energy transfer diagram (similar to diagram A) to show the energy transfers.",kind:"text",answer:"Nuclear energy store in the Sun → energy transferred by light → chemical energy store in plants → chemical energy store in the man (food) → energy transferred by forces → kinetic energy store of the moving child and swing.",explain:"Some answers may also include an animal/meat stage before the energy is stored in the man. Include the Sun, food/chemical store, and movement of the swing."},
+{id:"cb9b",prompt:"(b) Explain why the swing eventually stops moving after the man stops pushing it.",kind:"text",answer:"Air resistance slows the swing. Some kinetic energy is transferred to the surroundings and ends up as thermal energy. Friction between moving and stationary parts of the swing also transfers energy to the surroundings.",explain:"The swing loses kinetic energy through air resistance and friction, so it eventually stops."}
+]},
+{id:"wb1",title:"Workbook · Page 78 · Question 1",parts:[
+{id:"wb1a",prompt:"Write the energy store for: food.",kind:"text",answer:"Chemical energy.",explain:"Chemical energy is stored in food."},
+{id:"wb1b",prompt:"Write the energy store for: a box on a high shelf.",kind:"text",answer:"Gravitational potential energy.",explain:"The box is raised above the ground."},
+{id:"wb1c",prompt:"Write the energy store for: a football flying through the air.",kind:"text",answer:"Kinetic energy.",explain:"Kinetic energy is the energy store of moving objects."},
+{id:"wb1d",prompt:"Write the energy store for: an elastic band.",kind:"text",answer:"Elastic potential (strain) energy.",explain:"An elastic band stores strain energy when stretched."},
+{id:"wb1e",prompt:"Write the energy store for: a pan of hot water.",kind:"text",answer:"Thermal energy.",explain:"Thermal energy is associated with the movement of particles; hot objects have more thermal energy."},
+{id:"wb1f",prompt:"Write the energy store for: energy stored inside atoms.",kind:"text",answer:"Nuclear energy.",explain:"Nuclear energy is stored in the nuclei of atoms."}
+]},
+{id:"wb2",title:"Workbook · Page 78 · Question 2",parts:[
+{id:"wb2a",prompt:"Coal is made from the remains of plants. These plants originally got their energy from the Sun. Explain how the energy stored in coal originally came from the Sun.",kind:"text",answer:"Plants absorbed energy from sunlight and stored it as chemical energy. Coal formed from the remains of these plants, so the energy in coal originally came from the Sun.",explain:"This follows the same energy pathway as the coursebook question about coal."}
+]},
+{id:"wb3",title:"Workbook · Page 78 · Question 3",parts:[
+{id:"wb3a",prompt:"(a) How is energy stored in the bent bow?",kind:"text",answer:"As elastic potential (strain) energy.",explain:"A bent bow stores elastic potential energy."},
+{id:"wb3b",prompt:"(b) What happens to this energy when the arrow is released?",kind:"text",answer:"It is transferred to the arrow, where it is stored as kinetic energy.",explain:"The moving arrow has a kinetic energy store."}
+]},
+{id:"wb4",title:"Workbook · Page 78 · Question 4",parts:[
+{id:"wb4a",prompt:"Classify each of the six resources in Workbook question 4 as renewable (R) or non-renewable (NR). Enter the classifications in order a–f.",kind:"text",answer:"a NR; b R; c R; d NR; e R; f NR.",explain:"The answer-key extract shows these six classifications. The names or pictures of resources a–f were not visible in the uploaded answer-key copy, so use the corresponding labels on the printed workbook page."}
 ]}
 ];
 const state={};
@@ -73,7 +124,7 @@ function renderPart(p){
  if(p.kind==="fill") control=p.blanks.map((b,i)=>'<div class="sub">'+esc(b.label)+'</div><div class="choices">'+p.options.map(o=>'<label class="choice"><input type="checkbox" name="ans-'+p.id+'-'+i+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>').join("")+'</div>').join("");
  return '<div class="part" id="part-'+p.id+'"><p class="stem">'+esc(p.prompt)+'</p>'+visual+control+'<button class="check" type="button" data-check="'+p.id+'">Check answer</button><div class="feedback" id="fb-'+p.id+'"></div></div>';
 }
-function render(){ $("questions").innerHTML=data.map((q,i)=>'<article class="question"><div class="qhead"><span class="qnum">'+esc(q.title.toUpperCase())+'</span><span class="note">'+(i+1)+' / 6</span></div>'+q.parts.map(renderPart).join("")+'</article>').join("");}
+function render(){ $("questions").innerHTML=data.map((q,i)=>'<article class="question"><div class="qhead"><span class="qnum">'+esc(q.title.toUpperCase())+'</span><span class="note">'+(i+1)+' / '+data.length+'</span></div>'+q.parts.map(renderPart).join("")+'</article>').join("");}
 function getResponse(p){
  if(p.kind==="number"||p.kind==="text")return $("ans-"+p.id).value.trim();
  if(p.kind==="single")return document.querySelector('input[name="ans-'+p.id+'"]:checked')?.value??"";
