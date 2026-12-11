@@ -16,6 +16,7 @@ window.lmsCatalog = {
     {subject:"physics",course:"Physics",url:"sanad-physics-lesson3-simulation.html",activity:"9ic-speed-simulation",read:null,title:"Simulation · Lesson 3 · Speed"},
     {subject:"physics",course:"Physics",url:"sanad-physics-lesson4-simulation.html",activity:"9id-turning-forces-simulation",read:null,title:"Simulation · Lesson 4 · Turning Forces"},
     {subject:"physics",course:"Physics",url:"sanad-physics-general-exam.html",activity:"physics-general-revision",read:null,title:"General Exam · Physics Revision"},
+    {subject:"physics",course:"Physics",url:"sanad-physics-understanding-exam.html",activity:"physics-comprehensive-understanding",read:null,title:"Comprehensive Understanding Exam · Modules 1–4"},
     {subject:"math",course:"Math",url:"sanad-math.html",activity:"simple",read:null,title:"Simple"},
     {subject:"math",course:"Math",activity:"medium",read:null,title:"Medium"},
     {subject:"math",course:"Math",activity:"advanced",read:null,title:"Advanced"},
