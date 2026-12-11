@@ -110,19 +110,24 @@ function renderOverview(){
 }
 function renderWrongAnswers(){
  const {assignments}=buildActivityRows();
- const groups=assignments.map(entry=>({entry,wrong:answersOf(entry).filter(item=>item.correct===false||item.firstAttemptCorrect===false)})).filter(group=>group.wrong.length);
- $('#subjects').innerHTML=`
-  <h2 class="table-title">Incorrect answers and first-attempt corrections</h2>
-  <p class="status">This section highlights answers missed initially or still incorrect when submitted. A corrected answer is clearly marked.</p>
-  ${groups.map(({entry,wrong})=>`<details class="subject">
-   <summary>${esc(niceActivity(entry.subject))} · ${esc(niceActivity(entry.activity))} · ${wrong.length} to review</summary>
-   <p class="attempt-meta">${timeLabel(entry.happened_at)} · ${entry.completed?'Submitted':'In progress'}</p>
-   <div class="answer-list">${wrong.map(item=>{
+ const groups=assignments.map(entry=>({
+  entry,
+  wrong:answersOf(entry).filter(item=>item.correct===false||item.firstAttemptCorrect===false),
+  written:answersOf(entry).filter(item=>item.correct===null&&item.response!==undefined&&item.response!==null&&String(item.response).trim()!=='')
+ })).filter(group=>group.wrong.length||group.written.length);
+ $('#subjects').innerHTML=
+  '<h2 class="table-title">Incorrect answers and written responses</h2>'+
+  '<p class="status">Review answers missed initially or still incorrect, alongside written responses that need a manual check.</p>'+
+  (groups.map(({entry,wrong,written})=>
+   '<details class="subject"><summary>'+esc(niceActivity(entry.subject))+' · '+esc(niceActivity(entry.activity))+' · '+wrong.length+' to review · '+written.length+' written</summary>'+
+   '<p class="attempt-meta">'+timeLabel(entry.happened_at)+' · '+(entry.completed?'Submitted':'In progress')+'</p>'+
+   '<div class="answer-list">'+wrong.map(item=>{
     const corrected=item.correct===true&&item.firstAttemptCorrect===false;
-    return `<article class="answer-card"><p><b>Question:</b> ${esc(item.question)}</p><p><b>First answer:</b> ${esc(item.firstResponse??item.response??'—')}</p><p><b>Latest answer:</b> ${esc(item.response||'—')} ${corrected?'<span class="status-tag done">Corrected after retry</span>':item.correct===false?'<span class="status-tag">Still incorrect</span>':''}</p><p><b>Correct answer:</b> ${esc(item.expected||'—')}</p>${item.explanation?`<p><b>Explanation:</b> ${esc(item.explanation)}</p>`:''}</article>`;
-   }).join('')}</div>
-  </details>`).join('')||'<p>No incorrect or first-time missed answers have been saved yet.</p>'}
- `;
+    return '<article class="answer-card"><p><b>Question:</b> '+esc(item.question)+'</p><p><b>First answer:</b> '+esc(item.firstResponse??item.response??'—')+'</p><p><b>Latest answer:</b> '+esc(item.response||'—')+' '+(corrected?'<span class="status-tag done">Corrected after retry</span>':item.correct===false?'<span class="status-tag">Still incorrect</span>':'')+'</p><p><b>Correct answer:</b> '+esc(item.expected||'—')+'</p>'+(item.explanation?'<p><b>Explanation:</b> '+esc(item.explanation)+'</p>':'')+'</article>';
+   }).join('')+written.map(item=>
+    '<article class="answer-card"><p><b>Question:</b> '+esc(item.question)+'</p><p><b>Sanad’s answer:</b> '+esc(item.response||'—')+'</p><p><b>Model answer / marking guidance:</b> '+esc(item.expected||'—')+'</p><p><span class="status-tag">Written response · manual review</span></p></article>'
+   ).join('')+'</div></details>'
+  ).join('')||'<p>No incorrect or written responses have been saved yet.</p>') ;
 }
 function render(){
  renderOverview();
