@@ -10,7 +10,8 @@ window.lmsCatalog = {
     {subject:"math",course:"Math",url:"saif-math.html",activity:"mistakes-only",read:null,title:"Math · Mistakes Only Exam (38 questions)"}
   ],
   sanad: [
-    {subject:"physics",course:"Physics",url:"sanad-physics.html",activity:"9a-forces-exam-1",read:null,title:"9A · Forces and Movement · Exam 1"},
+    {subject:"physics",course:"Physics",url:"sanad-physics.html",activity:"9a-forces-exam-1",read:null,title:"9Ia · Forces and Movement · Exam 1"},
+    {subject:"physics",course:"Physics",url:"sanad-physics-simulation.html",activity:"9a-forces-simulation",read:null,title:"Simulation · Lesson 1 · Forces and Movement"},
     {subject:"math",course:"Math",url:"sanad-math.html",activity:"simple",read:null,title:"Simple"},
     {subject:"math",course:"Math",activity:"medium",read:null,title:"Medium"},
     {subject:"math",course:"Math",activity:"advanced",read:null,title:"Advanced"},
