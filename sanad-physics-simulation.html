@@ -37,7 +37,7 @@ function showImmediate(q){
  const chosen=q.options.filter(o=>response.includes(o[0])).map(o=>o[2]).join(' ');
  fb.className='feedback '+(correct?'good':'bad');fb.style.display='block';
  fb.innerHTML='<b>'+(correct?'Correct. Well done.':'Not quite. The correct answer is: '+esc(right))+ '</b><p>'+esc(correct?why:chosen+' '+why)+'</p>';
- const rows=results().map((r,i)=>({...r,question:QUESTIONS[i].question,response:selected(QUESTIONS[i]),expected:QUESTIONS[i].correct.map(v=>QUESTIONS[i].options.find(o=>o[0]===v)?.[1]),explanation:r.explanation}));
+ const rows=results().map((r,i)=>{const answer=selected(QUESTIONS[i]);return {...r,question:QUESTIONS[i].question,response:answer,expected:QUESTIONS[i].correct.map(v=>QUESTIONS[i].options.find(o=>o[0]===v)?.[1]),correct:answer.length?r.correct:null,firstAttemptCorrect:answer.length?r.correct:null,firstResponse:answer,attemptCount:answer.length?1:0,explanation:r.explanation};});
  lmsProgress.record('sanad','assignment','physics','9a-forces-simulation',rows,false,20).catch(()=>{});
 }
 $('items').addEventListener('change',e=>{progress();const q=QUESTIONS.find(x=>x.id===e.target.name);if(q)showImmediate(q);});$('save').addEventListener('click',()=>save(false));$('submit').addEventListener('click',()=>{const missing=QUESTIONS.filter(q=>!selected(q).length).length;if(missing&&!confirm('You have '+missing+' unanswered question(s). Submit anyway?'))return;if(confirm('Submit the Lesson 1 Simulation and see your score?'))save(true);});render();progress();loadSaved();lmsProgress.guard(['sanad']);
