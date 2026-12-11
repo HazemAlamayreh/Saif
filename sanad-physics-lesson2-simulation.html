@@ -58,7 +58,7 @@ const data=[
 {id:"q6c",prompt:"(ii) Calculate the efficiency of the electric lamp.",kind:"number",answer:"75%",accepted:["75","75%"],explain:"Efficiency = (useful energy transferred ÷ total energy supplied) × 100 = (60 ÷ 80) × 100 = 75%."}
 ]},
 {id:"cb1",title:"Coursebook · Question 1",parts:[
-{id:"cb1a",prompt:"Write down three examples of substances or objects that are stores of chemical energy.",kind:"text",answer:"Any three: food (for example fat or sugar), fuels (petrol, oil, wood or gas), cells/batteries, or muscles.",keysAny:[["food"],["fuel"],["battery"],["batteries"],["muscles"]],explain:"Chemical energy is stored in the chemicals in food, fuels, batteries and muscles."}
+{id:"cb1a",prompt:"Write down three examples of substances or objects that are stores of chemical energy.",kind:"text",answer:"Any three: food (for example fat or sugar), fuels (petrol, oil, wood or gas), cells/batteries, or muscles.",keysAny:[["food"],["fuel"],["battery"],["batteries"],["muscles"]],minKeys:3,explain:"Chemical energy is stored in the chemicals in food, fuels, batteries and muscles."}
 ]},
 {id:"cb2",title:"Coursebook · Question 2",parts:[
 {id:"cb2a",prompt:"Explain how the galley in photo B could be said to be using solar power.",kind:"text",answer:"The humans moving the oars get their energy from food. Energy in animals/meat came from energy stored in plants, which originally came from the Sun.",keys:["food","plants","sun"],explain:"Trace the energy pathway: sunlight → plants → food (including meat) → people rowing the galley."}
@@ -74,12 +74,12 @@ const data=[
 {id:"cb5b",prompt:"(b) What happens to this energy as she shoots?",kind:"text",answer:"It is transferred to the arrow, where it is stored as kinetic energy.",keys:["arrow","kinetic"],explain:"The stored elastic potential energy is transferred to the moving arrow as kinetic energy."}
 ]},
 {id:"cb6",title:"Coursebook · Question 6",parts:[
-{id:"cb6a",prompt:"(a) Give two examples of objects or substances that store gravitational potential energy.",kind:"text",answer:"Any two objects in raised positions: a box on a shelf, a diver on a diving board, water behind a dam, or a boulder at the top of a hill.",keysAny:[["shelf"],["diver"],["dam"],["hill"]],explain:"Gravitational potential energy is stored by objects in raised positions."},
+{id:"cb6a",prompt:"(a) Give two examples of objects or substances that store gravitational potential energy.",kind:"text",answer:"Any two objects in raised positions: a box on a shelf, a diver on a diving board, water behind a dam, or a boulder at the top of a hill.",keysAny:[["shelf"],["diver"],["dam"],["hill"]],minKeys:2,explain:"Gravitational potential energy is stored by objects in raised positions."},
 {id:"cb6b",prompt:"(b) Describe two factors that affect the amount of gravitational potential energy stored in an object.",kind:"text",answer:"The height of the object and its mass. (Gravitational field strength is also relevant.)",keys:["height","mass"],explain:"A heavier object or an object at a greater height stores more gravitational potential energy in the same gravitational field."}
 ]},
 {id:"cb7",title:"Coursebook · Question 7",parts:[
-{id:"cb7a",prompt:"Write down three energy resources that are renewable.",kind:"text",answer:"Any three: wind, moving water (including tides, waves or hydroelectricity), solar, or wood if grown sustainably.",keysAny:[["wind"],["water"],["tides"],["waves"],["solar"],["wood"]],explain:"Renewable resources can be replaced quickly and will not run out."},
-{id:"cb7b",prompt:"Write down three energy resources that are non-renewable.",kind:"text",answer:"Any three: fossil fuels (coal, oil or gas), nuclear fuel, or wood if it is not grown sustainably.",keysAny:[["coal"],["oil"],["gas"],["nuclear"]],explain:"Non-renewable resources are used faster than they are produced and will eventually run out."}
+{id:"cb7a",prompt:"Write down three energy resources that are renewable.",kind:"text",answer:"Any three: wind, moving water (including tides, waves or hydroelectricity), solar, or wood if grown sustainably.",keysAny:[["wind"],["water"],["tides"],["waves"],["solar"],["wood"]],minKeys:3,explain:"Renewable resources can be replaced quickly and will not run out."},
+{id:"cb7b",prompt:"Write down three energy resources that are non-renewable.",kind:"text",answer:"Any three: fossil fuels (coal, oil or gas), nuclear fuel, or wood if it is not grown sustainably.",keysAny:[["coal"],["oil"],["gas"],["nuclear"]],minKeys:3,explain:"Non-renewable resources are used faster than they are produced and will eventually run out."}
 ]},
 {id:"cb8",title:"Coursebook · Question 8",parts:[
 {id:"cb8a",prompt:"Early steam engines had efficiencies of only a few per cent. (a) What energy store did steam engines use?",kind:"text",answer:"Energy stored in the chemicals in coal.",keys:["coal"],explain:"Burning coal releases the chemical energy stored in the fuel."},
@@ -91,22 +91,22 @@ const data=[
 {id:"cb9b",prompt:"(b) Explain why the swing eventually stops moving after the man stops pushing it.",kind:"text",answer:"Air resistance slows the swing. Some kinetic energy is transferred to the surroundings and ends up as thermal energy. Friction between moving and stationary parts of the swing also transfers energy to the surroundings.",keysAny:[["air resistance","friction"],["air resistance","thermal"],["friction","surroundings"]],explain:"The swing loses kinetic energy through air resistance and friction, so it eventually stops."}
 ]},
 {id:"wb1",title:"Workbook · Page 78 · Question 1",parts:[
-{id:"wb1a",prompt:"Write the energy store for: food.",kind:"text",answer:"Chemical energy.",explain:"Chemical energy is stored in food."},
-{id:"wb1b",prompt:"Write the energy store for: a box on a high shelf.",kind:"text",answer:"Gravitational potential energy.",explain:"The box is raised above the ground."},
-{id:"wb1c",prompt:"Write the energy store for: a football flying through the air.",kind:"text",answer:"Kinetic energy.",explain:"Kinetic energy is the energy store of moving objects."},
-{id:"wb1d",prompt:"Write the energy store for: an elastic band.",kind:"text",answer:"Elastic potential (strain) energy.",explain:"An elastic band stores strain energy when stretched."},
-{id:"wb1e",prompt:"Write the energy store for: a pan of hot water.",kind:"text",answer:"Thermal energy.",explain:"Thermal energy is associated with the movement of particles; hot objects have more thermal energy."},
-{id:"wb1f",prompt:"Write the energy store for: energy stored inside atoms.",kind:"text",answer:"Nuclear energy.",explain:"Nuclear energy is stored in the nuclei of atoms."}
+{id:"wb1a",prompt:"Write the energy store for: food.",kind:"text",answer:"Chemical energy.",keys:["chemical"],explain:"Chemical energy is stored in food."},
+{id:"wb1b",prompt:"Write the energy store for: a box on a high shelf.",kind:"text",answer:"Gravitational potential energy.",keys:["gravitational","potential"],explain:"The box is raised above the ground."},
+{id:"wb1c",prompt:"Write the energy store for: a football flying through the air.",kind:"text",answer:"Kinetic energy.",keys:["kinetic"],explain:"Kinetic energy is the energy store of moving objects."},
+{id:"wb1d",prompt:"Write the energy store for: an elastic band.",kind:"text",answer:"Elastic potential (strain) energy.",keys:["elastic"],explain:"An elastic band stores strain energy when stretched."},
+{id:"wb1e",prompt:"Write the energy store for: a pan of hot water.",kind:"text",answer:"Thermal energy.",keys:["thermal"],explain:"Thermal energy is associated with the movement of particles; hot objects have more thermal energy."},
+{id:"wb1f",prompt:"Write the energy store for: energy stored inside atoms.",kind:"text",answer:"Nuclear energy.",keys:["nuclear"],explain:"Nuclear energy is stored in the nuclei of atoms."}
 ]},
 {id:"wb2",title:"Workbook · Page 78 · Question 2",parts:[
-{id:"wb2a",prompt:"Coal is made from the remains of plants. These plants originally got their energy from the Sun. Explain how the energy stored in coal originally came from the Sun.",kind:"text",answer:"Plants absorbed energy from sunlight and stored it as chemical energy. Coal formed from the remains of these plants, so the energy in coal originally came from the Sun.",explain:"This follows the same energy pathway as the coursebook question about coal."}
+{id:"wb2a",prompt:"Coal is made from the remains of plants. These plants originally got their energy from the Sun. Explain how the energy stored in coal originally came from the Sun.",kind:"text",answer:"Plants absorbed energy from sunlight and stored it as chemical energy. Coal formed from the remains of these plants, so the energy in coal originally came from the Sun.",keys:["plants","sun"],explain:"This follows the same energy pathway as the coursebook question about coal."}
 ]},
 {id:"wb3",title:"Workbook · Page 78 · Question 3",parts:[
-{id:"wb3a",prompt:"(a) How is energy stored in the bent bow?",kind:"text",answer:"As elastic potential (strain) energy.",explain:"A bent bow stores elastic potential energy."},
-{id:"wb3b",prompt:"(b) What happens to this energy when the arrow is released?",kind:"text",answer:"It is transferred to the arrow, where it is stored as kinetic energy.",explain:"The moving arrow has a kinetic energy store."}
+{id:"wb3a",prompt:"(a) How is energy stored in the bent bow?",kind:"text",answer:"As elastic potential (strain) energy.",keys:["elastic"],explain:"A bent bow stores elastic potential energy."},
+{id:"wb3b",prompt:"(b) What happens to this energy when the arrow is released?",kind:"text",answer:"It is transferred to the arrow, where it is stored as kinetic energy.",keys:["arrow","kinetic"],explain:"The moving arrow has a kinetic energy store."}
 ]},
 {id:"wb4",title:"Workbook · Page 78 · Question 4",parts:[
-{id:"wb4a",prompt:"Classify each of the six resources in Workbook question 4 as renewable (R) or non-renewable (NR). Enter the classifications in order a–f.",kind:"text",answer:"a NR; b R; c R; d NR; e R; f NR.",explain:"The answer-key extract shows these six classifications. The names or pictures of resources a–f were not visible in the uploaded answer-key copy, so use the corresponding labels on the printed workbook page."}
+{id:"wb4a",prompt:"Classify each of the six resources in Workbook question 4 as renewable (R) or non-renewable (NR). Enter the classifications in order a–f.",kind:"text",answer:"a NR; b R; c R; d NR; e R; f NR.",keys:["a nr","b r","c r","d nr","e r","f nr"],explain:"The answer-key extract shows these six classifications. The names or pictures of resources a–f were not visible in the uploaded answer-key copy, so use the corresponding labels on the printed workbook page."}
 ]}
 ];
 const state={};
