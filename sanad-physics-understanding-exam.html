@@ -132,7 +132,7 @@ function isCorrect(p,response){
  }
  return false;
 }
-function mark(p){
+function mark(p,persist=true){
  const response=String(readResponse(p)).trim();
  if(!response){const fb=$("fb-"+p.id);fb.className="feedback bad";fb.style.display="block";fb.textContent="Please answer this question before checking.";return;}
  const prev=state[p.id]||{};
@@ -145,7 +145,7 @@ function mark(p){
  state[p.id]={...prev,response,working:readWorking(p),checked:true,checkedResponse:response,correct,firstResponse,firstAttemptCorrect,attemptCount:attempts};
  showFeedback(p);
  updateProgress();
- save(false);
+ if(persist)save(false);
 }
 function showFeedback(p){
  const s=state[p.id],fb=$("fb-"+p.id);
@@ -215,7 +215,7 @@ function submitExam(){
   const response=String(readResponse(p)).trim();
   if(response){
    const prev=state[p.id]||{};
-   if(!prev.checked||prev.response!==response)mark(p);
+   if(!prev.checked||prev.response!==response)mark(p,false);
   }
  }
  save(true).then(()=>{
