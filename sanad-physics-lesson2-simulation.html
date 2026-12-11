@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics · 9Ib Energy for Movement · School Exam Simulation | Sanad</title>
+<script src="progress-config.js"></script><script src="progress.js"></script>
+<style>
+:root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Arial,sans-serif}main{max-width:950px;margin:auto;padding:20px 14px 50px}
+a{color:var(--green);font-weight:bold;text-decoration:none}.hero,.panel,.result{background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;margin-top:16px}.hero{background:linear-gradient(120deg,#e3eee3,#f0f4e9)}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#618574;font-weight:bold}h1{font-size:clamp(27px,5vw,38px);line-height:1.2;margin:8px 0}h2{font-size:22px;margin:12px 0 8px}h3{font-size:18px;margin:12px 0 7px}.muted,.note{color:var(--muted)}.note{font-size:13px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{background:white;border:1px solid var(--line);padding:4px 10px;border-radius:30px;font-size:12px}
+.question{border:1px solid var(--line);border-radius:14px;background:white;padding:17px;margin:15px 0}.qhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.qnum{font-size:12px;color:var(--muted);font-weight:bold}.stem{font-weight:bold;margin:8px 0 12px}.sub{margin:13px 0 7px;font-weight:bold}.answer{width:100%;border:1px solid #bdcbbf;border-radius:9px;padding:10px 12px;font:inherit;color:var(--ink);background:#fff;min-height:42px}.answer.long{min-height:80px;resize:vertical}
+.choices{display:grid;gap:7px}.choice{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fcfdfb;cursor:pointer}.choice input{margin-top:5px;accent-color:var(--green)}
+.diagram{width:100%;max-width:590px;height:auto;display:block;margin:12px auto;border:1px solid var(--line);border-radius:9px;background:white;padding:7px}
+.check{margin-top:12px;background:var(--green);color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer}.feedback{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#f3f6f2}.feedback.good{display:block;background:#e9f5eb}.feedback.bad{display:block;background:#fff1eb}.model{margin-top:7px;border-top:1px solid #d9e4d8;padding-top:8px}.selfrate{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.selfrate button{border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:white;color:var(--ink);cursor:pointer}.selfrate button.selected{background:var(--green);color:white}
+.progress{height:8px;background:#e8eee7;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--green);width:0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}button.primary,button.secondary{border:0;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#e9f0e9;color:var(--green);border:1px solid var(--line)}.status{display:none;background:var(--mint);padding:12px;border-radius:9px;margin-top:12px}.score{font-size:36px;font-weight:bold;color:var(--green)}.hidden{display:none!important}
+@media(max-width:600px){main{padding:13px 9px}.hero,.panel,.result{padding:15px}.question{padding:13px}}
+</style></head><body><main>
+<a href="sanad-physics.html">← Back to Physics</a>
+<section class="hero"><div class="eyebrow">SANAD · GRADE 8 · PHYSICS</div><h1>School Exam Simulation</h1><h2>9Ib · Energy for Movement</h2><p class="muted">Achievement Test Questions from Study Sheet 2. The original question wording and question formats are retained. Answer each question, then check it to see the correct answer or model-answer guidance immediately.</p><div class="meta"><span class="pill">6 original questions</span><span class="pill">Immediate feedback</span><span class="pill">No hints</span><span class="pill">Saved progress</span></div></section>
+<section class="panel"><div class="qhead"><b>Your progress</b><span class="note" id="count">0 / 6 checked</span></div><div class="progress"><i id="bar"></i></div><p class="note">For written answers, the model answer is shown after checking. Mark whether your answer expresses the same scientific meaning; exact wording is not required.</p><div id="questions"></div><div class="actions"><button class="secondary" id="save" type="button">Save and continue later</button><button class="primary" id="finish" type="button">Finish simulation</button></div><div class="status" id="status"></div></section>
+<section class="result hidden" id="result"></section></main>
+<script>
+const $=id=>document.getElementById(id);
+const data=[
+{id:"q1",title:"Question 1",parts:[
+{id:"q1a",prompt:"A machine receives 5000 J of energy. Only 3500 J is transferred usefully. a) Calculate the amount of wasted energy.",kind:"number",answer:"1500 J",accepted:["1500","1500j","1500 joules"],explain:"Wasted energy = total energy − useful energy = 5000 J − 3500 J = 1500 J."},
+{id:"q1b",prompt:"b) Explain what is meant by the efficiency of a machine.",kind:"text",answer:"The percentage of the total input energy that is transferred usefully (or the percentage of useful energy produced by the machine).",keys:["percentage","useful"],explain:"The answer should explain that efficiency is the percentage of the supplied/input energy transferred usefully. Equivalent wording is accepted."},
+{id:"q1c",prompt:"c) Is the machine 100% efficient? Explain your answer.",kind:"text",answer:"No. Only 3500 J out of 5000 J is transferred usefully; 1500 J is wasted, so not all the input energy is useful.",keys:["no","1500"],explain:"It is not 100% efficient because 1500 J is wasted and not all the input energy is transferred usefully."}
+]},
+{id:"q2",title:"Question 2",parts:[
+{id:"q2a",prompt:"(a) Name the force that pulls the bungee jumper towards the ground.",kind:"text",answer:"Weight (the force of gravity).",keys:["weight","gravity"],explain:"Accept weight or gravitational force / force of gravity."},
+{id:"q2b",prompt:"(b) The box contains the names of six different types of energy. Use words from the box to complete the following sentences.",kind:"fill",options:["chemical","elastic","electrical","gravitational potential","kinetic","sound"],blanks:[
+{label:"When the bungee jumper falls from the platform his ______ energy is transferred as ______ energy.",answers:["gravitational potential","kinetic"]},
+{label:"When the bungee cord is stretched the energy is stored as ______ energy.",answers:["elastic"]}
+],answer:"gravitational potential → kinetic; elastic potential energy.",explain:"As the jumper falls, gravitational potential energy is transferred to kinetic energy. The stretched cord stores elastic potential (strain) energy."}
+]},
+{id:"q3",title:"Question 3",parts:[
+{id:"q3a",prompt:"Which two statements about the energy transfers that occur are true? Tick (✓) two boxes.",kind:"multi",options:[
+"in the upper reservoir energy is stored in the kinetic energy store of the water",
+"in the upper reservoir energy is stored in the gravitational potential energy store of the water",
+"as the water moves through the pipe it loses gravitational potential energy and gains kinetic energy",
+"as the water moves through the turbine generator it loses gravitational potential energy and gains electrical energy",
+"as the water moves through the turbine generator it gains gravitational potential energy and loses kinetic energy"
+],answers:[1,2],answer:"Statements 2 and 3.",explain:"Water high in the upper reservoir has gravitational potential energy. As it flows down the pipe, it loses gravitational potential energy and gains kinetic energy."}
+]},
+{id:"q4",title:"Question 4",parts:[
+{id:"q4a",prompt:"Solar cells absorb energy from the Sun. How is this energy transferred from the Sun to the solar cells?",kind:"single",options:["A · by electricity","B · by heating","C · by forces","D · by light waves"],answerIndex:3,answer:"D · by light waves",explain:"The energy is transferred from the Sun to the solar cells by light waves."}
+]},
+{id:"q5",title:"Question 5",parts:[
+{id:"q5a",prompt:"A country needs to generate more electricity and is considering using coal, wind turbines or solar cells. a) State whether each resource is renewable or non-renewable.",kind:"text",answer:"Coal: non-renewable. Wind turbines: renewable. Solar cells: renewable.",keys:["coal","non-renewable","wind","renewable","solar"],explain:"Coal is non-renewable. Wind and solar are renewable."},
+{id:"q5b",prompt:"b) Describe the energy transfer involved in generating electricity using wind turbines.",kind:"text",answer:"The kinetic energy stored in moving wind is transferred to the turbine blades and generator, and then transferred electrically as electricity.",keys:["kinetic","wind","electrical"],explain:"A good answer identifies the kinetic energy store of moving wind and explains that the turbine turns a generator to generate electricity."},
+{id:"q5c",prompt:"c) Explain one advantage of using a renewable energy resource.",kind:"text",answer:"Any one explained advantage: it will not run out / it produces no greenhouse gases or pollution during operation / no fuel cost and low running costs once built.",keysAny:[["not run out"],["never run out"],["renewable"],["greenhouse","pollution"],["no fuel cost"],["low running cost"]],explain:"Award the idea when the advantage is explained, for example renewable resources can be replaced and will not run out."},
+{id:"q5d",prompt:"d) Explain one disadvantage of using a fossil fuel.",kind:"text",answer:"Any one explained disadvantage: fossil fuels will run out; burning them produces greenhouse gases such as carbon dioxide which contribute to global warming; sulfur dioxide can cause acid rain.",keysAny:[["run out"],["non-renewable"],["greenhouse","gas"],["carbon dioxide"],["global warming"],["sulfur dioxide"],["acid rain"]],explain:"Accept a relevant disadvantage with an explanation, such as limited supply or pollution from burning."}
+]},
+{id:"q6",title:"Question 6",parts:[
+{id:"q6a",prompt:"This question is about energy conservation. a) Complete the sentence: The law of conservation of energy states that energy cannot be _________ or ___________.",kind:"fill",options:["created","destroyed","transferred","stored"],blanks:[{label:"Energy cannot be _________ or ___________.",answers:["created","destroyed"]}],answer:"created or destroyed.",explain:"Energy cannot be created or destroyed; it can be transferred and stored in different ways."},
+{id:"q6b",prompt:"b) The diagram shows the energy transfer in an electric lamp. (i) Calculate the energy transferred as heat to the surroundings.",kind:"number",answer:"20 J",accepted:["20","20j","20 joules"],explain:"Wasted energy transferred as heat = 80 J input − 60 J transferred as light = 20 J."},
+{id:"q6c",prompt:"(ii) Calculate the efficiency of the electric lamp.",kind:"number",answer:"75%",accepted:["75","75%"],explain:"Efficiency = (useful energy transferred ÷ total energy supplied) × 100 = (60 ÷ 80) × 100 = 75%."}
+]}
+];
+const state={};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderPart(p){
+ let control="";
+ if(p.kind==="number") control='<input class="answer" id="ans-'+p.id+'" type="text" inputmode="decimal" placeholder="Your answer">';
+ if(p.kind==="text") control='<textarea class="answer long" id="ans-'+p.id+'" placeholder="Write your answer"></textarea>';
+ if(p.kind==="single"||p.kind==="multi") control='<div class="choices">'+p.options.map((o,i)=>'<label class="choice"><input type="'+(p.kind==="multi"?"checkbox":"radio")+'" name="ans-'+p.id+'" value="'+i+'"><span>'+esc(o)+'</span></label>').join("")+'</div>';
+ if(p.kind==="fill") control=p.blanks.map((b,i)=>'<div class="sub">'+esc(b.label)+'</div><div class="choices">'+p.options.map(o=>'<label class="choice"><input type="checkbox" name="ans-'+p.id+'-'+i+'" value="'+esc(o)+'"><span>'+esc(o)+'</span></label>').join("")+'</div>').join("");
+ return '<div class="part" id="part-'+p.id+'"><p class="stem">'+esc(p.prompt)+'</p>'+control+'<button class="check" type="button" data-check="'+p.id+'">Check answer</button><div class="feedback" id="fb-'+p.id+'"></div></div>';
+}
+function render(){ $("questions").innerHTML=data.map((q,i)=>'<article class="question"><div class="qhead"><span class="qnum">'+esc(q.title.toUpperCase())+'</span><span class="note">'+(i+1)+' / 6</span></div>'+q.parts.map(renderPart).join("")+'</article>').join("");}
+function getResponse(p){
+ if(p.kind==="number"||p.kind==="text")return $("ans-"+p.id).value.trim();
+ if(p.kind==="single")return document.querySelector('input[name="ans-'+p.id+'"]:checked')?.value??"";
+ if(p.kind==="multi")return [...document.querySelectorAll('input[name="ans-'+p.id+'"]:checked')].map(x=>Number(x.value)).sort((a,b)=>a-b);
+ if(p.kind==="fill")return p.blanks.map((b,i)=>[...document.querySelectorAll('input[name="ans-'+p.id+'-'+i+'"]:checked')].map(x=>x.value));
+}
+function evaluate(p,r){
+ if(p.kind==="number"){const n=String(r).toLowerCase().replace(/,/g,"").replace(/\s/g,"");return p.accepted.includes(n);}
+ if(p.kind==="single")return Number(r)===p.answerIndex;
+ if(p.kind==="multi")return Array.isArray(r)&&r.length===p.answers.length&&r.every((v,i)=>v===p.answers[i]);
+ if(p.kind==="fill")return Array.isArray(r)&&r.length===p.blanks.length&&r.every((a,i)=>a.length===p.blanks[i].answers.length&&p.blanks[i].answers.every(x=>a.includes(x)));
+ if(p.kind==="text"){
+  const s=String(r).toLowerCase();
+  if(p.keys)return p.keys.every(k=>s.includes(k));
+  if(p.keysAny)return p.keysAny.some(group=>group.every(k=>s.includes(k)));
+  return false;
+ }
+ return false;
+}
+function showFeedback(p){
+ const r=getResponse(p),fb=$("fb-"+p.id);if(r===""||(Array.isArray(r)&&r.length===0)){fb.className="feedback bad";fb.innerHTML="Please answer this part before checking.";fb.style.display="block";return;}
+ let correct=evaluate(p,r),manual=p.kind==="text";state[p.id]={response:r,checked:true,correct:manual?null:correct,selfRating:state[p.id]?.selfRating??null};
+ const status=manual?"Compare your response with the model answer below.":correct?"Correct. Well done.":"Not quite. Review the correct answer below.";
+ fb.className="feedback "+(manual?"":correct?"good":"bad");fb.style.display="block";
+ fb.innerHTML='<b>'+status+'</b><div class="model"><b>Model answer:</b> '+esc(p.answer)+'<p class="note">'+esc(p.explain)+'</p></div>'+(manual?'<div class="selfrate"><span class="note">Does your answer express the same meaning?</span><button type="button" data-rate="'+p.id+'" data-value="yes">Yes, it does</button><button type="button" data-rate="'+p.id+'" data-value="no">I need to review</button></div>':'');
+ updateProgress();save(false);
+}
+function updateProgress(){const all=data.flatMap(q=>q.parts),n=all.filter(p=>state[p.id]?.checked).length;$("count").textContent=n+" / "+all.length+" parts checked";$("bar").style.width=(n/all.length*100)+"%";}
+function rows(){return data.flatMap(q=>q.parts.map(p=>{const s=state[p.id]||{};return {id:p.id,question:p.prompt,response:s.response??"",expected:p.answer,correct:s.correct===null?(s.selfRating==="yes"):s.correct,firstAttemptCorrect:s.correct===null?(s.selfRating==="yes"):s.correct,firstResponse:s.response??"",attemptCount:s.checked?1:0,explanation:p.explain,manualReview:p.kind==="text",selfRating:s.selfRating??null};}));}
+async function save(done){try{await lmsProgress.record("sanad","assignment","physics","9ib-energy-simulation",rows(),done,rows().length);$("status").textContent=done?"Simulation submitted and saved.":"Your answers have been saved. You can continue later.";$("status").style.display="block";}catch(e){$("status").textContent="Could not sync right now. Your answers remain on this page; please try saving again.";$("status").style.display="block";}}
+async function loadSaved(){try{const all=await lmsProgress.load("sanad"),latest=all.filter(x=>x.kind==="assignment"&&x.subject==="physics"&&x.activity==="9ib-energy-simulation").sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at))[0];if(!latest)return;(latest.answers||[]).filter(x=>x&&!x.__lmsSummary).forEach(x=>{const p=data.flatMap(q=>q.parts).find(y=>y.id===x.id);if(!p)return;state[p.id]={response:x.response,checked:Boolean(x.attemptCount),correct:x.correct,selfRating:x.selfRating??null};if(p.kind==="text"||p.kind==="number")$("ans-"+p.id).value=x.response||"";else if(p.kind==="single")document.querySelectorAll('input[name="ans-'+p.id+'"]').forEach(el=>el.checked=String(el.value)===String(x.response));else if(p.kind==="multi")document.querySelectorAll('input[name="ans-'+p.id+'"]').forEach(el=>el.checked=(x.response||[]).includes(Number(el.value)));else if(p.kind==="fill")(x.response||[]).forEach((arr,i)=>document.querySelectorAll('input[name="ans-'+p.id+'-'+i+'"]').forEach(el=>el.checked=arr.includes(el.value)));if(state[p.id].checked)showFeedback(p);});updateProgress();}catch(e){}}
+$("questions").addEventListener("click",e=>{const c=e.target.closest("[data-check]");if(c){const p=data.flatMap(q=>q.parts).find(x=>x.id===c.dataset.check);if(p)showFeedback(p);}const r=e.target.closest("[data-rate]");if(r){state[r.dataset.rate]=state[r.dataset.rate]||{};state[r.dataset.rate].selfRating=r.dataset.value;const fb=$("fb-"+r.dataset.rate);fb.querySelectorAll("[data-rate]").forEach(b=>b.classList.toggle("selected",b===r));save(false);}});
+$("save").addEventListener("click",()=>save(false));
+$("finish").addEventListener("click",async()=>{const pending=data.flatMap(q=>q.parts).filter(p=>!state[p.id]?.checked);if(pending.length){$("status").textContent="Check each part before finishing. Remaining: "+pending.length;$("status").style.display="block";return;}await save(true);const all=rows(),marked=all.filter(x=>x.correct===true).length,review=all.filter(x=>x.manualReview).length;$("result").classList.remove("hidden");$("result").innerHTML='<div class="eyebrow">SIMULATION COMPLETE</div><div class="score">'+marked+' / '+(all.length-review)+'</div><h2>Objective answers correct</h2><p>'+review+' written parts were self-reviewed against the model answers. These are saved for parent review.</p><a href="sanad.html">Back to Sanad’s subjects</a>';});
+render();loadSaved();lmsProgress.guard(["sanad"]);
+</script></body></html>
