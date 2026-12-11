@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics · Comprehensive Understanding Exam | Sanad</title>
+<script src="progress-config.js"></script><script src="progress.js"></script>
+<style>
+:root{--ink:#173c36;--green:#176751;--mint:#e5f1e9;--paper:#f6f6ef;--muted:#66756e;--line:#dce4db;--blue:#eaf1f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 Arial,sans-serif}
+main{max-width:980px;margin:auto;padding:22px 16px 52px}a{color:var(--green);font-weight:bold;text-decoration:none}
+.hero,.panel,.result{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:16px}
+.hero{background:linear-gradient(120deg,#e3eee3,#f0f4e9)}.eyebrow{font-size:11px;letter-spacing:2px;color:#618574;font-weight:bold}
+h1{font-size:clamp(27px,5vw,39px);line-height:1.2;margin:8px 0}h2{font-size:22px;margin:22px 0 8px}h3{font-size:17px;margin:0 0 8px}
+.muted,.note{color:var(--muted)}.note{font-size:13px}.section-intro{padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#e8eee7;border-radius:20px;overflow:hidden;margin:14px 0 8px}.progress i{display:block;height:100%;width:0;background:var(--green)}
+.question{border:1px solid var(--line);background:#fff;border-radius:13px;padding:16px;margin:13px 0;scroll-margin-top:18px}
+.qhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px}.qnum{font-size:11px;letter-spacing:1px;color:#618574;font-weight:bold}.tag{font-size:11px;color:var(--muted);background:#f3f6f2;border-radius:20px;padding:4px 8px}
+.stem{font-weight:bold;margin:5px 0 12px}.hint{margin:8px 0;color:var(--muted);font-size:13px}
+.options{display:grid;gap:8px}.option{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fbfcfa;cursor:pointer}.option input{margin-top:5px;accent-color:var(--green)}
+.answer,.working{width:100%;border:1px solid #bdcbbf;border-radius:9px;padding:10px 12px;font:inherit;background:white;color:var(--ink);min-height:44px}
+.working{min-height:76px;resize:vertical;margin-top:8px}.graph{display:block;width:100%;height:auto;max-width:620px;border:1px solid var(--line);border-radius:9px;background:#fff;margin:10px 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.check,.primary,.secondary{font:inherit;font-weight:bold;border:0;border-radius:9px;padding:9px 13px;cursor:pointer}.check,.primary{background:var(--green);color:#fff}.secondary{background:#e9f0e9;color:var(--green);border:1px solid var(--line)}
+.feedback{display:none;margin-top:12px;padding:12px;border-radius:9px;background:#f0f5ef;border:1px solid #d5e3d6}.feedback.bad{background:#fbf3ee;border-color:#ead7c8}.feedback b{display:block}.model{margin-top:7px}
+.status{display:none;padding:12px;border-radius:9px;background:var(--mint);margin-top:12px}.status.error{background:#fbf3ee}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.result .score{font-size:36px;font-weight:bold;margin:8px 0}.hidden{display:none!important}
+footer{color:var(--muted);font-size:12px;margin:20px 0}
+@media(max-width:650px){main{padding:14px 10px}.hero,.panel,.result{padding:16px}.question{padding:13px}.qhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<a href="sanad-physics.html">← Back to Physics Modules</a>
+<section class="hero">
+<div class="eyebrow">SANAD · GRADE 8 · PHYSICS</div>
+<h1>Comprehensive Understanding Exam</h1>
+<p class="muted">A full review of Modules 1–4. These questions use new situations to test whether you can apply the ideas, interpret information and choose the right method — not simply recall a definition.</p>
+<div class="meta"><span class="pill">34 questions</span><span class="pill">15 MCQ</span><span class="pill">5 Matching</span><span class="pill">5 One-word</span><span class="pill">9 Calculations</span><span class="pill">No timer</span></div>
+</section>
+<section class="panel" id="examPanel">
+<div class="progress"><i id="bar"></i></div>
+<p class="note" id="count">0 of 34 questions answered</p>
+<div class="section-intro"><h2>Section A · Multiple Choice</h2><p class="muted">Choose the best answer. Read each situation carefully before deciding.</p></div>
+<div id="mcqHost"></div>
+<div class="section-intro"><h2>Section B · Matching</h2><p class="muted">Choose the force that best matches each real-life situation. Use each term once.</p></div>
+<div id="matchHost"></div>
+<div class="section-intro"><h2>Section C · One-word Answers</h2><p class="muted">Complete each statement with one scientific word.</p></div>
+<div id="wordHost"></div>
+<div class="section-intro"><h2>Section D · Calculations and Application</h2><p class="muted">Choose the correct relationship, show your working, and enter the final answer with its unit where appropriate.</p></div>
+<div id="calcHost"></div>
+<div class="actions"><button class="secondary" type="button" id="saveBtn">Save and continue later</button><button class="primary" type="button" id="submitBtn">Submit complete exam</button></div>
+<p class="note">Your answers, working, first attempts and corrections are saved for the Parent dashboard. Written working is retained even when the final numerical answer is checked automatically.</p>
+<div id="status" class="status" role="status"></div>
+</section>
+<section id="result" class="result hidden"></section>
+<footer>Physics · Modules 1–4 · Comprehensive assessment</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const activity="physics-comprehensive-understanding";
+const bank=[
+{id:"mc01",section:"Multiple Choice",type:"mcq",topic:"Forces and Movement",prompt:"A student pushes a heavy box with a force of 28 N to the right. Friction acts with a force of 28 N to the left. The box was not moving before the push. What happens while these forces remain unchanged?",options:[["A","The box starts moving to the right."],["B","The box stays at rest because the forces are balanced."],["C","The box accelerates to the left."],["D","The box moves at a constant speed to the right."]],answer:"B",hint:"Compare the size and direction of the two forces, then consider that the box started at rest.",model:"The forces are equal and opposite, so the resultant force is zero. As the box was initially stationary, it remains stationary.",explain:"Balanced forces do not change the motion of an object. They do not make a stationary object start moving."},
+{id:"mc02",section:"Multiple Choice",type:"mcq",topic:"Forces and Movement",prompt:"A bicycle is travelling east. The rider stops pedalling, and the resultant force on the bicycle acts west. Which change should happen to the bicycle's motion?",options:[["A","It speeds up towards the east."],["B","It keeps exactly the same speed."],["C","It slows down because the resultant force is opposite to its motion."],["D","It immediately begins moving west at the same speed."]],answer:"C",hint:"Compare the direction of the resultant force with the direction in which the bicycle is already moving.",model:"The bicycle decelerates (slows down).",explain:"A resultant force opposite to the direction of motion causes deceleration; it does not mean the bicycle instantly reverses direction."},
+{id:"mc03",section:"Multiple Choice",type:"mcq",topic:"Forces and Movement",prompt:"A lantern hangs from a rope. The rope is taut and pulls on the lantern. Which description of the tension force is correct?",options:[["A","It acts downwards towards the centre of the Earth."],["B","It acts along the rope, pulling away from the lantern."],["C","It acts horizontally, whatever the rope's direction."],["D","It acts in the direction the lantern is moving."]],answer:"B",hint:"Tension follows the direction of the stretched rope or cable.",model:"Tension acts along the rope, away from the object on which the rope is pulling.",explain:"Tension is a contact force transmitted through a stretched rope, string or cable."},
+{id:"mc04",section:"Multiple Choice",type:"mcq",topic:"Forces and Movement",prompt:"A skydiver is falling faster and faster before reaching terminal velocity. Which statement best describes the forces during this part of the fall?",options:[["A","The weight increases as the skydiver speeds up."],["B","The weight stays constant while air resistance increases."],["C","Air resistance becomes zero as speed increases."],["D","The forces are balanced from the moment the skydiver jumps."]],answer:"B",hint:"The study material describes the weight as constant and drag as increasing with speed.",model:"The weight remains constant while air resistance increases as the skydiver's speed increases.",explain:"As speed rises, drag becomes larger. The resultant force decreases until air resistance balances weight at terminal velocity."},
+{id:"mc05",section:"Multiple Choice",type:"mcq",topic:"Forces and Movement",prompt:"A solid object is released from rest underwater. Its weight is 18 N downwards and the upthrust is 12 N upwards. What is the best prediction?",options:[["A","It accelerates upwards because upthrust is present."],["B","It remains at rest because both forces act vertically."],["C","It accelerates downwards because weight is greater than upthrust."],["D","It moves upwards at a constant speed."]],answer:"C",hint:"Find which vertical force is larger and identify the direction of the resultant force.",model:"The resultant force is 6 N downwards, so the object accelerates downwards.",explain:"The downward weight is greater than the upward upthrust. The forces are unbalanced, with a resultant downwards."},
+{id:"mc06",section:"Multiple Choice",type:"mcq",topic:"Energy for Movement",prompt:"A book is lifted from the floor onto a high shelf and then held still. Which energy store has increased because of the change in height?",options:[["A","Kinetic energy"],["B","Gravitational potential energy"],["C","Sound energy"],["D","Nuclear energy"]],answer:"B",hint:"Think about the energy store associated with an object being raised above the ground.",model:"The book's gravitational potential energy store has increased.",explain:"Raising an object increases its gravitational potential energy. Holding it still does not give it a kinetic energy store."},
+{id:"mc07",section:"Multiple Choice",type:"mcq",topic:"Energy for Movement",prompt:"An archer pulls a bowstring back and holds it before releasing the arrow. Which energy pathway best describes what happens next?",options:[["A","Elastic potential energy in the bow is transferred to kinetic energy in the arrow."],["B","Kinetic energy in the arrow is transferred into nuclear energy in the bow."],["C","Thermal energy in the air is transferred into gravitational potential energy in the arrow."],["D","The bow loses all its energy because energy is destroyed."]],answer:"A",hint:"First identify the store in a bent or stretched object, then the store of a moving arrow.",model:"Elastic potential (strain) energy in the bent bow is transferred to the arrow's kinetic energy store.",explain:"The stretched bow stores elastic potential energy. When released, energy is transferred to the moving arrow."},
+{id:"mc08",section:"Multiple Choice",type:"mcq",topic:"Energy for Movement",prompt:"A machine takes in 1000 J of energy and transfers 700 J usefully. Which explanation for the remaining energy is scientifically correct?",options:[["A","The remaining energy has been destroyed."],["B","The remaining energy must have changed into mass."],["C","The remaining energy has been transferred to the surroundings, for example by heating or sound."],["D","The machine has created extra energy."]],answer:"C",hint:"Use the law of conservation of energy: energy is transferred, not created or destroyed.",model:"The 300 J not transferred usefully is wasted to the surroundings, often by heating or sound.",explain:"Wasted energy has not disappeared. It has been transferred to less useful stores in the surroundings."},
+{id:"mc09",section:"Multiple Choice",type:"mcq",topic:"Energy for Movement",prompt:"Water is stored high behind a hydroelectric dam. It flows down a pipe and turns a turbine connected to a generator. Which sequence best describes the main energy changes?",options:[["A","Kinetic → nuclear → gravitational potential"],["B","Gravitational potential → kinetic → electrical"],["C","Chemical → sound → elastic potential"],["D","Thermal → gravitational potential → chemical"]],answer:"B",hint:"Consider the water's energy while it is high up, while it is moving, and after the generator produces electricity.",model:"Gravitational potential energy in the raised water is transferred to kinetic energy as it flows, then the generator transfers energy electrically.",explain:"The height of the reservoir gives the water gravitational potential energy. Moving water has kinetic energy and the generator produces electrical energy."},
+{id:"mc10",section:"Multiple Choice",type:"mcq",topic:"Energy for Movement",prompt:"A solar cell is placed in sunlight. How is energy transferred from the Sun to the solar cell before the cell produces electrical energy?",options:[["A","By light waves"],["B","By a stretched rope"],["C","By direct contact with the Sun"],["D","By water resistance"]],answer:"A",hint:"Choose the transfer pathway that can travel through space from the Sun to Earth.",model:"Energy is transferred from the Sun to the solar cell by light waves.",explain:"The Sun's energy reaches the solar cell by radiation (light waves), not by direct contact."},
+{id:"mc11",section:"Multiple Choice",type:"mcq",topic:"Energy for Movement",prompt:"A school compares a wind turbine with a coal-fired power station. Which statement is the most accurate?",options:[["A","Both wind and coal are non-renewable because both generate electricity."],["B","Coal is renewable, but wind is non-renewable."],["C","Wind is renewable; coal is non-renewable and will eventually run out."],["D","Wind is a fossil fuel because the air is always moving."]],answer:"C",hint:"A renewable resource can be replenished; a fossil fuel is a finite resource.",model:"Wind is renewable, while coal is a non-renewable fossil fuel.",explain:"Wind is naturally replenished. Coal takes extremely long periods to form and is used much faster than it is replaced."},
+{id:"mc12",section:"Multiple Choice",type:"mcq",topic:"Speed",prompt:"A runner's distance–time graph begins with a gently rising straight line and then changes to a steeper straight line. What does the second section show?",options:[["A","The runner has stopped."],["B","The runner is moving faster at a steady speed."],["C","The runner is moving backwards."],["D","The runner's distance is decreasing."]],answer:"B",hint:"On a distance–time graph, compare the gradients of the two straight sections.",model:"The runner is moving at a faster steady speed because the second straight line is steeper.",explain:"A straight rising line represents constant speed. A steeper gradient means a greater speed."},
+{id:"mc13",section:"Multiple Choice",type:"mcq",topic:"Speed",prompt:"A distance–time graph for a delivery van is horizontal between 10 s and 18 s. What is the van doing during this interval?",options:[["A","Moving at its fastest speed."],["B","Accelerating at a constant rate."],["C","Stationary; its distance is not changing."],["D","Returning to its starting point."]],answer:"C",hint:"A horizontal section means the distance remains unchanged as time passes.",model:"The van is stationary during this interval.",explain:"On a distance–time graph, a horizontal line has zero gradient, so the speed is zero."},
+{id:"mc14",section:"Multiple Choice",type:"mcq",topic:"Speed",prompt:"A speed–time graph shows a straight line rising steadily from zero speed. What does the shape tell you about the object's motion?",options:[["A","It has constant acceleration."],["B","It moves at a constant speed."],["C","It is stationary throughout."],["D","It is decelerating at a constant rate."]],answer:"A",hint:"Look at how speed changes as equal intervals of time pass.",model:"The object has constant acceleration.",explain:"A straight, upward-sloping line on a speed–time graph means speed increases at a constant rate."},
+{id:"mc15",section:"Multiple Choice",type:"mcq",topic:"Turning Forces",prompt:"A mechanic needs to turn a tight bolt but can apply only a small force. Which change would help produce a larger turning effect without increasing the force?",options:[["A","Apply the force closer to the pivot."],["B","Apply the force farther from the pivot, at the same perpendicular angle."],["C","Move the pivot closer to the point where the force is applied."],["D","Reduce the perpendicular distance to zero."]],answer:"B",hint:"Think about which change increases the perpendicular distance in the moment relationship.",model:"Apply the force farther from the pivot to increase the moment.",explain:"Moment = force × perpendicular distance. Increasing the distance increases the turning effect for the same force."},
+
+{id:"ma01",section:"Matching",type:"match",topic:"Forces and Movement",prompt:"A rope is stretched between a crane and a load. The rope pulls the load along its length.",options:["Weight","Friction","Tension","Upthrust","Drag"],answer:"Tension",hint:"This force is transmitted through a stretched rope or cable.",model:"Tension",explain:"Tension is the pulling force exerted through a stretched rope, string or cable."},
+{id:"ma02",section:"Matching",type:"match",topic:"Forces and Movement",prompt:"A diver is pushed upwards by the water surrounding the diver.",options:["Weight","Friction","Tension","Upthrust","Drag"],answer:"Upthrust",hint:"This is the upward force exerted by a fluid.",model:"Upthrust",explain:"Upthrust is the upward force exerted by a fluid on an object in it."},
+{id:"ma03",section:"Matching",type:"match",topic:"Forces and Movement",prompt:"A cyclist moves through the air and experiences a resistive force opposing the motion.",options:["Weight","Friction","Tension","Upthrust","Drag"],answer:"Drag",hint:"This includes air resistance and water resistance.",model:"Drag",explain:"Drag is a resistive force acting on an object moving through a fluid such as air or water."},
+{id:"ma04",section:"Matching",type:"match",topic:"Forces and Movement",prompt:"A suitcase slides across a rough floor and the contact between the surfaces opposes the sliding.",options:["Weight","Friction","Tension","Upthrust","Drag"],answer:"Friction",hint:"This force occurs between surfaces that are touching.",model:"Friction",explain:"Friction acts between surfaces in contact and opposes their relative motion."},
+{id:"ma05",section:"Matching",type:"match",topic:"Forces and Movement",prompt:"A moon is pulled towards a planet by gravity, even though the two bodies are not touching.",options:["Weight","Friction","Tension","Upthrust","Drag"],answer:"Weight",hint:"This is the gravitational force acting on an object.",model:"Weight",explain:"Weight is the force caused by gravity. It is a non-contact force."},
+
+{id:"wo01",section:"One-word Answers",type:"word",topic:"Forces and Movement",prompt:"The net force after all the forces on an object have been combined is the ______ force.",answer:"resultant",aliases:["resultant"],hint:"It describes the overall effect of all the forces acting together.",model:"resultant",explain:"The resultant force is the overall force after combining the forces and their directions."},
+{id:"wo02",section:"One-word Answers",type:"word",topic:"Energy for Movement",prompt:"The energy store of an object because it is moving is ______ energy.",answer:"kinetic",aliases:["kinetic"],hint:"A moving football has this energy store.",model:"kinetic",explain:"Kinetic energy is the energy store associated with movement."},
+{id:"wo03",section:"One-word Answers",type:"word",topic:"Energy for Movement",prompt:"The energy store gained when an object is raised is gravitational ______ energy.",answer:"potential",aliases:["potential"],hint:"Complete the name of the energy store associated with height.",model:"potential",explain:"The full term is gravitational potential energy."},
+{id:"wo04",section:"One-word Answers",type:"word",topic:"Speed",prompt:"Speed in a particular direction is called ______.",answer:"velocity",aliases:["velocity"],hint:"This quantity includes both speed and direction.",model:"velocity",explain:"Velocity is speed in a particular direction."},
+{id:"wo05",section:"One-word Answers",type:"word",topic:"Turning Forces",prompt:"The fixed point about which a lever turns is called the ______.",answer:"pivot",aliases:["pivot"],hint:"A seesaw turns around this point.",model:"pivot",explain:"The pivot is the fixed turning point of a lever."},
+
+{id:"ca01",section:"Calculations",type:"calc",topic:"Forces and Movement",prompt:"A powered scooter is moving forwards. Its motor pushes forwards with 420 N. Friction acts backwards with 250 N, and air resistance acts backwards with 70 N. Calculate the resultant force and state its direction.",numeric:100,unit:"N forwards",aliases:["100 n","100 newtons forwards","100 n forwards","100 N forwards"],hint:"Add the forces acting backwards first, then subtract their total from the forward force.",model:"Backward forces = 250 + 70 = 320 N. Resultant = 420 − 320 = 100 N forwards.",explain:"The forces are unbalanced. The resultant is 100 N forwards, so the scooter accelerates forwards.",working:"Show the total opposing force and then the difference, including direction."},
+{id:"ca02",section:"Calculations",type:"calc",topic:"Forces and Movement",prompt:"A science probe has a mass of 0.65 kg. On a planet where gravitational field strength is 10 N/kg, calculate the probe's weight.",numeric:6.5,unit:"N",aliases:["6.5 n","6.5 newtons"],hint:"Use weight = mass × gravitational field strength. Check that mass is in kilograms.",model:"Weight = mass × g = 0.65 kg × 10 N/kg = 6.5 N.",explain:"Weight is a force, so the answer is measured in newtons (N), not kilograms.",working:"Show the substitution into W = m × g and the unit."},
+{id:"ca03",section:"Calculations",type:"calc",topic:"Energy for Movement",prompt:"A device receives 3600 J of energy. It transfers 2700 J usefully. Calculate the energy transferred wastefully.",numeric:900,unit:"J",aliases:["900 j","900 joules"],hint:"Input energy is shared between useful and wasted transfers. Subtract the useful amount from the total input.",model:"Wasted energy = total input − useful energy = 3600 − 2700 = 900 J.",explain:"Energy is conserved. The 900 J is transferred in less useful ways, often to the surroundings by heating or sound.",working:"Show total input energy minus useful energy."},
+{id:"ca04",section:"Calculations",type:"calc",topic:"Energy for Movement",prompt:"A motor receives 600 J of energy and transfers 450 J usefully. Calculate its efficiency as a percentage.",numeric:75,unit:"%",aliases:["75%","75 percent"],hint:"Efficiency = (useful energy ÷ total input energy) × 100.",model:"Efficiency = (450 ÷ 600) × 100 = 75%.",explain:"The useful output is three quarters of the input, so the efficiency is 75%.",working:"Show useful energy ÷ input energy × 100."},
+{id:"ca05",section:"Calculations",type:"calc",topic:"Speed",prompt:"A runner covers 1.8 km in 6 minutes. Calculate the runner's average speed in km/h. Convert the time to hours before calculating.",numeric:18,unit:"km/h",aliases:["18 km/h","18km/h","18"],hint:"Six minutes is one tenth of an hour. Then use average speed = total distance ÷ total time.",model:"6 minutes = 0.1 h. Average speed = 1.8 km ÷ 0.1 h = 18 km/h.",explain:"Using minutes without converting would give the wrong unit. The requested unit is kilometres per hour.",working:"Show the time conversion and then distance ÷ time."},
+{id:"ca06",section:"Calculations",type:"calc",topic:"Speed",prompt:"A distance–time graph shows a vehicle at 12 m after 5 s and at 72 m after 15 s. Calculate its average speed between these two points.",numeric:6,unit:"m/s",aliases:["6 m/s","6m/s","6"],hint:"Use the gradient: change in distance ÷ change in time. Use the differences between the two readings, not the total values alone.",model:"Change in distance = 72 − 12 = 60 m. Change in time = 15 − 5 = 10 s. Speed = 60 ÷ 10 = 6 m/s.",explain:"The gradient of a distance–time graph gives speed. Here the average speed over this section is 6 m/s.",working:"Show both differences and divide change in distance by change in time."},
+{id:"ca07",section:"Calculations",type:"calc",topic:"Speed",prompt:"A cart accelerates uniformly from 0 to 10 m/s in 4 s. It then continues at 10 m/s for another 3 s. Calculate the total distance travelled during these 7 seconds using the area under the speed–time graph.",numeric:50,unit:"m",aliases:["50 m","50m","50"],hint:"Split the area into a triangle for the first 4 s and a rectangle for the next 3 s.",model:"Triangle area = ½ × 4 × 10 = 20 m. Rectangle area = 3 × 10 = 30 m. Total distance = 20 + 30 = 50 m.",explain:"The area under a speed–time graph represents distance travelled.",working:"Show the triangle area, rectangle area and their sum."},
+{id:"ca08",section:"Calculations",type:"calc",topic:"Turning Forces",prompt:"A mechanic applies a perpendicular force of 18 N to a spanner. The perpendicular distance from the pivot is 25 cm. Calculate the moment in N m.",numeric:4.5,unit:"N m",aliases:["4.5 nm","4.5 n m","4.5 newton metres","4.5 newton meters"],hint:"Convert 25 cm to metres before using moment = force × perpendicular distance.",model:"25 cm = 0.25 m. Moment = 18 × 0.25 = 4.5 N m.",explain:"The perpendicular distance must be in metres when the moment is expressed in N m.",working:"Show centimetres converted to metres and then force × distance."},
+{id:"ca09",section:"Calculations",type:"calc",topic:"Turning Forces",prompt:"A balanced lever has a 30 N force acting 0.4 m to the left of the pivot. An unknown downward force acts 0.6 m to the right. Calculate the unknown force needed to keep the lever balanced.",numeric:20,unit:"N",aliases:["20 n","20 newtons"],hint:"For balance, clockwise moment = anticlockwise moment. Set the two force × distance expressions equal.",model:"30 × 0.4 = F × 0.6. 12 = 0.6F. F = 12 ÷ 0.6 = 20 N.",explain:"The two moments must be equal for the lever to balance.",working:"Set the clockwise and anticlockwise moments equal, then rearrange to find F."}
+];
+
+const sections={mcq:"mcqHost",match:"matchHost",word:"wordHost",calc:"calcHost"};
+const state={};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s??"").toLowerCase().replace(/×/g,"x").replace(/[.,;:!?()[\]{}]/g,"").replace(/\s+/g," ").trim();
+function readResponse(p){
+ if(p.type==="mcq")return document.querySelector('input[name="'+p.id+'"]:checked')?.value??"";
+ const el=$("ans-"+p.id);return el?.value??"";
+}
+function readWorking(p){return p.type==="calc"?($("work-"+p.id)?.value??""):"";}
+function renderCard(p,index){
+ let control="";
+ if(p.type==="mcq"){
+  control='<div class="options">'+p.options.map(o=>'<label class="option"><input type="radio" name="'+p.id+'" value="'+esc(o[0])+'"><span><b>'+esc(o[0])+'.</b> '+esc(o[1])+'</span></label>').join("")+'</div>';
+ }else if(p.type==="match"){
+  control='<select class="answer" id="ans-'+p.id+'"><option value="">Choose a force…</option>'+p.options.map(o=>'<option value="'+esc(o)+'">'+esc(o)+'</option>').join("")+'</select>';
+ }else if(p.type==="word"){
+  control='<input class="answer" id="ans-'+p.id+'" type="text" autocomplete="off" placeholder="One word">';
+ }else{
+  control='<label class="note" for="ans-'+p.id+'">Final answer ('+esc(p.unit)+')</label><input class="answer" id="ans-'+p.id+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter the numerical answer"><label class="note" for="work-'+p.id+'">Your working</label><textarea class="working" id="work-'+p.id+'" placeholder="Write the formula, substitution and steps here"></textarea>';
+ }
+ return '<article class="question" id="card-'+p.id+'"><div class="qhead"><span class="qnum">QUESTION '+(index+1)+' / '+bank.length+'</span><span class="tag">'+esc(p.topic)+'</span></div><p class="stem">'+esc(p.prompt)+'</p>'+control+'<details class="hint"><summary>Need a hint?</summary><p>'+esc(p.hint)+'</p></details><div class="controls"><button class="check" type="button" data-check="'+p.id+'">Check answer</button></div><div class="feedback" id="fb-'+p.id+'"></div></article>';
+}
+function render(){
+ bank.forEach((p,i)=>$(sections[p.type]).insertAdjacentHTML("beforeend",renderCard(p,i)));
+}
+function isCorrect(p,response){
+ if(p.type==="mcq"||p.type==="match")return norm(response)===norm(p.answer);
+ if(p.type==="word")return [p.answer,...(p.aliases||[])].some(x=>norm(response)===norm(x));
+ if(p.type==="calc"){
+  const n=Number(String(response).replace(/,/g,"").match(/-?\d+(?:\.\d+)?/)?.[0]);
+  return Number.isFinite(n)&&Math.abs(n-p.numeric)<0.000001;
+ }
+ return false;
+}
+function mark(p){
+ const response=String(readResponse(p)).trim();
+ if(!response){const fb=$("fb-"+p.id);fb.className="feedback bad";fb.style.display="block";fb.textContent="Please answer this question before checking.";return;}
+ const prev=state[p.id]||{};
+ const correct=isCorrect(p,response);
+ const changed=prev.response!==undefined&&prev.response!==response;
+ let attempts=Number(prev.attemptCount||0);
+ if(!prev.checked||changed)attempts=attempts+1;
+ const firstResponse=prev.firstResponse||response;
+ const firstAttemptCorrect=typeof prev.firstAttemptCorrect==="boolean"?prev.firstAttemptCorrect:correct;
+ state[p.id]={...prev,response,working:readWorking(p),checked:true,checkedResponse:response,correct,firstResponse,firstAttemptCorrect,attemptCount:attempts};
+ showFeedback(p);
+ updateProgress();
+ save(false);
+}
+function showFeedback(p){
+ const s=state[p.id],fb=$("fb-"+p.id);
+ fb.style.display="block";fb.className="feedback "+(s.correct?"":"bad");
+ const result=s.correct?"Correct — your answer shows the right understanding.":"Not quite. Review the reasoning and try again.";
+ fb.innerHTML='<b>'+result+'</b><div class="model"><b>Answer / model reasoning:</b> '+esc(p.model)+'<p class="note">'+esc(p.explain)+'</p></div>';
+}
+function makeRows(){
+ return bank.map(p=>{
+  const s=state[p.id]||{};
+  return {
+   id:p.id,question:p.prompt,response:s.response??"",expected:p.model,correct:s.checked?Boolean(s.correct):null,
+   firstAttemptCorrect:typeof s.firstAttemptCorrect==="boolean"?s.firstAttemptCorrect:null,
+   firstResponse:s.firstResponse??"",attemptCount:Number(s.attemptCount||0),
+   explanation:p.explain,working:s.working??"",section:p.section,topic:p.topic,questionType:p.type,
+   hint:p.hint,manualReview:false,selfRating:null
+  };
+ });
+}
+function updateProgress(){
+ const rows=makeRows(),answered=rows.filter(x=>String(x.response).trim()!=="").length,checked=rows.filter(x=>x.attemptCount>0).length;
+ $("count").textContent=answered+" of "+bank.length+" questions answered · "+checked+" checked";
+ $("bar").style.width=(answered/bank.length*100)+"%";
+}
+let saveTimer=null,saving=false;
+async function save(done){
+ try{
+  const rows=makeRows();
+  await lmsProgress.record("sanad","assignment","physics",activity,rows,done,bank.length);
+  $("status").className="status";$("status").style.display="block";
+  $("status").textContent=done?"Submission saved. Progress synchronisation will continue automatically when online.":"Progress saved on this device; online synchronisation is handled automatically by the LMS.";
+ }catch(e){
+  $("status").className="status error";$("status").style.display="block";
+  $("status").textContent="Could not save this update. Check the connection and try again.";
+ }
+}
+function autosave(){
+ for(const p of bank){
+  const response=String(readResponse(p)).trim(),working=readWorking(p),prev=state[p.id]||{};
+  if(response!==String(prev.response??"")||working!==String(prev.working??"")){
+   const changed=response!==String(prev.response??"");
+   state[p.id]={...prev,response,working,...(changed&&prev.checked?{checked:false,correct:null}:{})};
+  }
+ }
+ updateProgress();clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),850);
+}
+async function loadSaved(){
+ try{
+  const all=await lmsProgress.load("sanad");
+  const last=all.filter(x=>x.kind==="assignment"&&x.subject==="physics"&&x.activity===activity).sort((a,b)=>new Date(b.happened_at)-new Date(a.happened_at)).at(-1);
+  if(!last)return;
+  (last.answers||[]).filter(x=>x&&!x.__lmsSummary).forEach(row=>{
+   const p=bank.find(q=>q.id===row.id);if(!p)return;
+   state[p.id]={response:row.response??"",working:row.working??"",correct:row.correct,checked:typeof row.correct==="boolean",checkedResponse:row.correct===null?"":row.response,firstResponse:row.firstResponse??"",firstAttemptCorrect:row.firstAttemptCorrect,attemptCount:Number(row.attemptCount||0)};
+   if(p.type==="mcq")document.querySelectorAll('input[name="'+p.id+'"]').forEach(el=>el.checked=el.value===row.response);
+   else if($("ans-"+p.id))$("ans-"+p.id).value=row.response??"";
+   if(p.type==="calc"&&$("work-"+p.id))$("work-"+p.id).value=row.working??"";
+   if(state[p.id].checked)showFeedback(p);
+  });
+  updateProgress();
+ }catch(e){
+  $("status").className="status error";$("status").style.display="block";$("status").textContent="Previous progress could not be loaded right now.";
+ }
+}
+function submitExam(){
+ for(const p of bank){
+  const response=String(readResponse(p)).trim();
+  if(response){
+   const prev=state[p.id]||{};
+   if(!prev.checked||prev.response!==response)mark(p);
+  }
+ }
+ save(true).then(()=>{
+  const rows=makeRows(),answered=rows.filter(x=>String(x.response).trim()!=="").length,checked=rows.filter(x=>typeof x.correct==="boolean"),correct=checked.filter(x=>x.correct).length;
+  $("examPanel").classList.add("hidden");$("result").classList.remove("hidden");
+  $("result").innerHTML='<div class="eyebrow">EXAM SUBMITTED</div><div class="score">'+correct+' / '+bank.length+'</div><h2>Understanding Exam Result</h2><p>'+answered+' of '+bank.length+' questions answered. '+correct+' correct answers were checked automatically. Written working for all calculation questions is saved for review.</p><p class="note">Unanswered questions are included in the total question count. You can return to the Physics page from below.</p><a href="sanad-physics.html">Back to Physics Modules →</a>';
+ });
+}
+$("saveBtn").addEventListener("click",()=>save(false));
+$("submitBtn").addEventListener("click",()=>{if(confirm("Submit the Comprehensive Understanding Exam? Your current answers will be saved."))submitExam();});
+document.addEventListener("input",e=>{if(e.target.closest("#examPanel"))autosave();});
+document.addEventListener("change",e=>{if(e.target.closest("#examPanel"))autosave();});
+$("examPanel").addEventListener("click",e=>{const b=e.target.closest("[data-check]");if(b){const p=bank.find(x=>x.id===b.dataset.check);if(p)mark(p);}});
+render();lmsProgress.guard(["sanad"]);loadSaved();updateProgress();
+</script>
+</body></html>
